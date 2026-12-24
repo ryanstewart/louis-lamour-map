@@ -1,0 +1,190 @@
+{
+  "books": [
+    {
+      "book_id": "sample-1",
+      "title": "Sample Book 1"
+    },
+    {
+      "book_id": "sample-2",
+      "title": "Sample Book 2"
+    },
+    {
+      "book_id": "sample-3",
+      "title": "Sample Book 3"
+    },
+    {
+      "book_id": "sample-4",
+      "title": "Sample Book 4"
+    },
+    {
+      "book_id": "sample-5",
+      "title": "Sample Book 5"
+    },
+    {
+      "book_id": "sample-6",
+      "title": "Sample Book 6"
+    }
+  ],
+  "places": [
+    {
+      "place_id": "tombstone",
+      "name": "Tombstone",
+      "state": "Arizona",
+      "country": "US",
+      "lat": 31.7129,
+      "lon": -110.0676,
+      "precision": "point",
+      "fictional": false
+    },
+    {
+      "place_id": "tucson",
+      "name": "Tucson",
+      "state": "Arizona",
+      "country": "US",
+      "lat": 32.2226,
+      "lon": -110.9747,
+      "precision": "point",
+      "fictional": false
+    },
+    {
+      "place_id": "durango",
+      "name": "Durango",
+      "state": "Colorado",
+      "country": "US",
+      "lat": 37.2753,
+      "lon": -107.8801,
+      "precision": "point",
+      "fictional": false
+    },
+    {
+      "place_id": "silverton",
+      "name": "Silverton",
+      "state": "Colorado",
+      "country": "US",
+      "lat": 37.8119,
+      "lon": -107.6645,
+      "precision": "point",
+      "fictional": false
+    },
+    {
+      "place_id": "mora",
+      "name": "Mora",
+      "state": "New Mexico",
+      "country": "US",
+      "lat": 35.9748,
+      "lon": -105.3303,
+      "precision": "point",
+      "fictional": false
+    },
+    {
+      "place_id": "lincoln",
+      "name": "Lincoln",
+      "state": "New Mexico",
+      "country": "US",
+      "lat": 33.4918,
+      "lon": -105.3836,
+      "precision": "point",
+      "fictional": false
+    },
+    {
+      "place_id": "fort-davis",
+      "name": "Fort Davis",
+      "state": "Texas",
+      "country": "US",
+      "lat": 30.5882,
+      "lon": -103.8946,
+      "precision": "point",
+      "fictional": false
+    }
+  ],
+  "mentions": [
+    {
+      "book_id": "sample-1",
+      "place_id": "tombstone",
+      "name_as_written": "Tombstone",
+      "type": "primary",
+      "chapter": 1,
+      "quote": "(placeholder)"
+    },
+    {
+      "book_id": "sample-1",
+      "place_id": "tucson",
+      "name_as_written": "Tucson",
+      "type": "passing",
+      "chapter": 1,
+      "quote": "(placeholder)"
+    },
+    {
+      "book_id": "sample-2",
+      "place_id": "durango",
+      "name_as_written": "Durango",
+      "type": "primary",
+      "chapter": 1,
+      "quote": "(placeholder)"
+    },
+    {
+      "book_id": "sample-2",
+      "place_id": "silverton",
+      "name_as_written": "Silverton",
+      "type": "scene",
+      "chapter": 1,
+      "quote": "(placeholder)"
+    },
+    {
+      "book_id": "sample-3",
+      "place_id": "mora",
+      "name_as_written": "Mora",
+      "type": "primary",
+      "chapter": 1,
+      "quote": "(placeholder)"
+    },
+    {
+      "book_id": "sample-3",
+      "place_id": "fort-davis",
+      "name_as_written": "Fort Davis",
+      "type": "backstory",
+      "chapter": 1,
+      "quote": "(placeholder)"
+    },
+    {
+      "book_id": "sample-4",
+      "place_id": "lincoln",
+      "name_as_written": "Lincoln",
+      "type": "scene",
+      "chapter": 1,
+      "quote": "(placeholder)"
+    },
+    {
+      "book_id": "sample-4",
+      "place_id": "tombstone",
+      "name_as_written": "Tombstone",
+      "type": "scene",
+      "chapter": 1,
+      "quote": "(placeholder)"
+    },
+    {
+      "book_id": "sample-5",
+      "place_id": "silverton",
+      "name_as_written": "Silverton",
+      "type": "primary",
+      "chapter": 1,
+      "quote": "(placeholder)"
+    },
+    {
+      "book_id": "sample-6",
+      "place_id": "fort-davis",
+      "name_as_written": "Fort Davis",
+      "type": "primary",
+      "chapter": 1,
+      "quote": "(placeholder)"
+    },
+    {
+      "book_id": "sample-6",
+      "place_id": "mora",
+      "name_as_written": "Mora",
+      "type": "passing",
+      "chapter": 1,
+      "quote": "(placeholder)"
+    }
+  ]
+}
