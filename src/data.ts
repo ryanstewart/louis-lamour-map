@@ -1,34 +1,61 @@
-export type MentionType = "primary" | "scene" | "passing" | "backstory";
-export type Precision = "point" | "area" | "region";
+export type MentionType = "main" | "scene" | "backstory" | "passing";
 
-export interface Book { book_id: string; title: string; series?: string; year?: number; cover?: string }
+export interface Book {
+  book_id: string; title: string; series?: string | null; series_no?: number | null; cover?: string;
+  chunks_total: number; chunks_labeled: number;
+}
 export interface Place {
-  place_id: string; name: string; state: string; country: string;
-  lat: number; lon: number; precision: Precision; fictional: boolean;
+  place_key: string; name: string; canonical: string; place_type: string;
+  states: string[]; fictional: boolean;
+  /** Missing until the place is matched to coordinates. Some never will be. */
+  lat?: number; lng?: number; match_quality?: string;
 }
-export interface Mention {
-  book_id: string; place_id: string; name_as_written: string;
-  type: MentionType; chapter: number; quote: string;
+/** How many of a book's chunks use a place in each way. */
+export interface BookPlace {
+  book_id: string; place_key: string;
+  n_primary: number; n_scene: number; n_passing: number; n_backstory: number;
+  chapters: number[]; quote: string;
 }
+/** A book/place pair with its type worked out from the counts. */
+export interface Mention extends BookPlace { type: MentionType }
 export interface Dataset { books: Book[]; places: Place[]; mentions: Mention[] }
+
+// Guesses to tune on real data. A place is a main setting if it's primary in at least
+// MAIN_MIN chunks and MAIN_SHARE of the book's labeled chunks, up to MAIN_CAP per book.
+export const MAIN_MIN = 2;
+export const MAIN_SHARE = 0.1;
+export const MAIN_CAP = 5;
+
+export function deriveMentions(books: Book[], bookPlaces: BookPlace[]): Mention[] {
+  return books.flatMap((book) => {
+    const own = bookPlaces.filter((bp) => bp.book_id === book.book_id);
+    const needed = Math.max(MAIN_MIN, Math.ceil(MAIN_SHARE * book.chunks_labeled));
+    const main = new Set(own.filter((bp) => bp.n_primary >= needed)
+      .sort((a, b) => b.n_primary - a.n_primary || b.n_scene - a.n_scene).slice(0, MAIN_CAP));
+    return own.map((bp): Mention => ({
+      ...bp,
+      type: main.has(bp) ? "main" : bp.n_primary + bp.n_scene ? "scene" : bp.n_backstory ? "backstory" : "passing",
+    }));
+  });
+}
 
 export async function loadData(): Promise<Dataset> {
   const res = await fetch(`${import.meta.env.BASE_URL}data/books.json`);
   if (!res.ok) throw new Error(`Could not load data: ${res.status}`);
-  return res.json();
+  const { books, places, book_places } = await res.json();
+  return { books, places, mentions: deriveMentions(books, book_places) };
 }
 
-const SETTING: MentionType[] = ["primary", "scene"];
+export interface Filters { passing: boolean; backstory: boolean; query: string }
 
-export function visibleMentions(data: Dataset, includePassing: boolean, query: string): Mention[] {
+export function visibleMentions(data: Dataset, { passing, backstory, query }: Filters): Mention[] {
   const q = query.trim().toLowerCase();
   const books = new Map(data.books.map((b) => [b.book_id, b]));
-  const places = new Map(data.places.map((p) => [p.place_id, p]));
+  const places = new Map(data.places.map((p) => [p.place_key, p]));
   return data.mentions.filter((m) => {
-    if (!includePassing && !SETTING.includes(m.type)) return false;
+    if ((m.type === "passing" && !passing) || (m.type === "backstory" && !backstory)) return false;
     if (!q) return true;
-    const b = books.get(m.book_id);
-    const p = places.get(m.place_id);
-    return [b?.title, p?.name, p?.state].some((s) => s?.toLowerCase().includes(q));
+    const p = places.get(m.place_key);
+    return [books.get(m.book_id)?.title, p?.name, p?.canonical].some((s) => s?.toLowerCase().includes(q));
   });
 }

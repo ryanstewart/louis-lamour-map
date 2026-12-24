@@ -1,190 +1,6194 @@
 {
-  "books": [
-    {
-      "book_id": "sample-1",
-      "title": "Sample Book 1"
-    },
-    {
-      "book_id": "sample-2",
-      "title": "Sample Book 2"
-    },
-    {
-      "book_id": "sample-3",
-      "title": "Sample Book 3"
-    },
-    {
-      "book_id": "sample-4",
-      "title": "Sample Book 4"
-    },
-    {
-      "book_id": "sample-5",
-      "title": "Sample Book 5"
-    },
-    {
-      "book_id": "sample-6",
-      "title": "Sample Book 6"
-    }
-  ],
-  "places": [
-    {
-      "place_id": "tombstone",
-      "name": "Tombstone",
-      "state": "Arizona",
-      "country": "US",
-      "lat": 31.7129,
-      "lon": -110.0676,
-      "precision": "point",
-      "fictional": false
-    },
-    {
-      "place_id": "tucson",
-      "name": "Tucson",
-      "state": "Arizona",
-      "country": "US",
-      "lat": 32.2226,
-      "lon": -110.9747,
-      "precision": "point",
-      "fictional": false
-    },
-    {
-      "place_id": "durango",
-      "name": "Durango",
-      "state": "Colorado",
-      "country": "US",
-      "lat": 37.2753,
-      "lon": -107.8801,
-      "precision": "point",
-      "fictional": false
-    },
-    {
-      "place_id": "silverton",
-      "name": "Silverton",
-      "state": "Colorado",
-      "country": "US",
-      "lat": 37.8119,
-      "lon": -107.6645,
-      "precision": "point",
-      "fictional": false
-    },
-    {
-      "place_id": "mora",
-      "name": "Mora",
-      "state": "New Mexico",
-      "country": "US",
-      "lat": 35.9748,
-      "lon": -105.3303,
-      "precision": "point",
-      "fictional": false
-    },
-    {
-      "place_id": "lincoln",
-      "name": "Lincoln",
-      "state": "New Mexico",
-      "country": "US",
-      "lat": 33.4918,
-      "lon": -105.3836,
-      "precision": "point",
-      "fictional": false
-    },
-    {
-      "place_id": "fort-davis",
-      "name": "Fort Davis",
-      "state": "Texas",
-      "country": "US",
-      "lat": 30.5882,
-      "lon": -103.8946,
-      "precision": "point",
-      "fictional": false
-    }
-  ],
-  "mentions": [
-    {
-      "book_id": "sample-1",
-      "place_id": "tombstone",
-      "name_as_written": "Tombstone",
-      "type": "primary",
-      "chapter": 1,
-      "quote": "(placeholder)"
-    },
-    {
-      "book_id": "sample-1",
-      "place_id": "tucson",
-      "name_as_written": "Tucson",
-      "type": "passing",
-      "chapter": 1,
-      "quote": "(placeholder)"
-    },
-    {
-      "book_id": "sample-2",
-      "place_id": "durango",
-      "name_as_written": "Durango",
-      "type": "primary",
-      "chapter": 1,
-      "quote": "(placeholder)"
-    },
-    {
-      "book_id": "sample-2",
-      "place_id": "silverton",
-      "name_as_written": "Silverton",
-      "type": "scene",
-      "chapter": 1,
-      "quote": "(placeholder)"
-    },
-    {
-      "book_id": "sample-3",
-      "place_id": "mora",
-      "name_as_written": "Mora",
-      "type": "primary",
-      "chapter": 1,
-      "quote": "(placeholder)"
-    },
-    {
-      "book_id": "sample-3",
-      "place_id": "fort-davis",
-      "name_as_written": "Fort Davis",
-      "type": "backstory",
-      "chapter": 1,
-      "quote": "(placeholder)"
-    },
-    {
-      "book_id": "sample-4",
-      "place_id": "lincoln",
-      "name_as_written": "Lincoln",
-      "type": "scene",
-      "chapter": 1,
-      "quote": "(placeholder)"
-    },
-    {
-      "book_id": "sample-4",
-      "place_id": "tombstone",
-      "name_as_written": "Tombstone",
-      "type": "scene",
-      "chapter": 1,
-      "quote": "(placeholder)"
-    },
-    {
-      "book_id": "sample-5",
-      "place_id": "silverton",
-      "name_as_written": "Silverton",
-      "type": "primary",
-      "chapter": 1,
-      "quote": "(placeholder)"
-    },
-    {
-      "book_id": "sample-6",
-      "place_id": "fort-davis",
-      "name_as_written": "Fort Davis",
-      "type": "primary",
-      "chapter": 1,
-      "quote": "(placeholder)"
-    },
-    {
-      "book_id": "sample-6",
-      "place_id": "mora",
-      "name_as_written": "Mora",
-      "type": "passing",
-      "chapter": 1,
-      "quote": "(placeholder)"
-    }
-  ]
+ "books": [
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "title": "To the Far Blue Mountains",
+   "series": "Sacketts",
+   "series_no": 2,
+   "chunks_total": 49,
+   "chunks_labeled": 14
+  },
+  {
+   "book_id": "flint",
+   "title": "Flint",
+   "series": null,
+   "series_no": null,
+   "chunks_total": 30,
+   "chunks_labeled": 14
+  },
+  {
+   "book_id": "the-walking-drum",
+   "title": "The Walking Drum",
+   "series": null,
+   "series_no": null,
+   "chunks_total": 60,
+   "chunks_labeled": 14
+  }
+ ],
+ "places": [
+  {
+   "place_key": "kaybar-ranch-new-mexico-usa-fictional",
+   "name": "Kaybar",
+   "canonical": "Kaybar Ranch, New Mexico, USA (fictional)",
+   "place_type": "ranch_or_site",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": true
+  },
+  {
+   "place_key": "alamitos-new-mexico-usa-fictional",
+   "name": "Alamitos",
+   "canonical": "Alamitos, New Mexico, USA (fictional)",
+   "place_type": "town",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": true
+  },
+  {
+   "place_key": "el-malpais-lava-field-new-mexico-usa",
+   "name": "the malpais",
+   "canonical": "El Malpais lava field, New Mexico, USA",
+   "place_type": "region",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false,
+   "lat": 34.88,
+   "lng": -108.05,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "divide-saloon-fictional",
+   "name": "Divide Saloon",
+   "canonical": "Divide Saloon (fictional)",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "hole-in-the-wall-lava-pasture-new-mexico-usa-fictional",
+   "name": "Hole-in-the-Wall",
+   "canonical": "Hole-in-the-Wall lava pasture, New Mexico, USA (fictional)",
+   "place_type": "ranch_or_site",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": true
+  },
+  {
+   "place_key": "horse-springs-new-mexico-usa",
+   "name": "Horse Springs",
+   "canonical": "Horse Springs, New Mexico, USA",
+   "place_type": "town",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "new-york-city-usa",
+   "name": "New York",
+   "canonical": "New York City, USA",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "the-grand-hotel-alamitos-area-fictional",
+   "name": "The Grand",
+   "canonical": "The Grand (hotel), Alamitos area, fictional",
+   "place_type": "other",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "cebolleta-mesa-new-mexico-usa",
+   "name": "Ceboletta Mesa",
+   "canonical": "Cebolleta Mesa, New Mexico, USA",
+   "place_type": "mountain",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "continental-divide-usa",
+   "name": "Continental Divide",
+   "canonical": "Continental Divide, USA",
+   "place_type": "mountain",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "divide-saloon-unknown-fictional",
+   "name": "Divide Saloon",
+   "canonical": "Divide Saloon, unknown/fictional",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "divide-saloon-alamitos-fictional",
+   "name": "Divide Saloon",
+   "canonical": "Divide Saloon, Alamitos (fictional)",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "grand-hotel-fictional",
+   "name": "Grand Hotel",
+   "canonical": "Grand Hotel (fictional)",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "grand-hotel-unknown-fictional",
+   "name": "Grand Hotel",
+   "canonical": "Grand Hotel, unknown/fictional",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "grand-hotel-alamitos-fictional",
+   "name": "Grand Hotel",
+   "canonical": "Grand Hotel, Alamitos (fictional)",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "hole-in-the-wall-unknown-fictional-new-mexico",
+   "name": "Hole-in-the-Wall",
+   "canonical": "Hole-in-the-Wall, unknown/fictional (New Mexico)",
+   "place_type": "ranch_or_site",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": true
+  },
+  {
+   "place_key": "kaybar-ranch-new-mexico-fictional",
+   "name": "Kaybar",
+   "canonical": "Kaybar Ranch, New Mexico (fictional)",
+   "place_type": "ranch_or_site",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": true
+  },
+  {
+   "place_key": "mangas-canyon-new-mexico-usa",
+   "name": "Mangas Canyon",
+   "canonical": "Mangas Canyon, New Mexico, USA",
+   "place_type": "pass_or_canyon",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "north-plain-new-mexico-usa-fictional",
+   "name": "North Plain",
+   "canonical": "North Plain, New Mexico, USA (fictional)",
+   "place_type": "region",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": true
+  },
+  {
+   "place_key": "patterson-canyon-new-mexico-usa",
+   "name": "Patterson Canyon",
+   "canonical": "Patterson Canyon, New Mexico, USA",
+   "place_type": "pass_or_canyon",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "plains-of-san-agustin-new-mexico-usa",
+   "name": "Plains of St. Augustine",
+   "canonical": "Plains of San Agustin, New Mexico, USA",
+   "place_type": "region",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "san-jose-creek-unknown-fictional",
+   "name": "San Jose",
+   "canonical": "San Jose (creek), unknown/fictional",
+   "place_type": "river",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "virginia-usa",
+   "name": "Virginia",
+   "canonical": "Virginia, USA",
+   "place_type": "state_or_country",
+   "states": [
+    "Virginia"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "zuni-mountains-new-mexico-usa",
+   "name": "Zuni Mountains",
+   "canonical": "Zuni Mountains, New Mexico, USA",
+   "place_type": "mountain",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "lava-beds-malpais-new-mexico-usa",
+   "name": "lava beds",
+   "canonical": "Lava beds (malpais), New Mexico, USA",
+   "place_type": "region",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "abilene-kansas-usa",
+   "name": "Abilene",
+   "canonical": "Abilene, Kansas, USA",
+   "place_type": "town",
+   "states": [
+    "Kansas"
+   ],
+   "fictional": false,
+   "lat": 38.917,
+   "lng": -97.214,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "baltimore-maryland-usa",
+   "name": "Baltimore",
+   "canonical": "Baltimore, Maryland, USA",
+   "place_type": "city",
+   "states": [
+    "Maryland"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "bull-s-ferry-new-jersey-usa",
+   "name": "Bull's Ferry",
+   "canonical": "Bull's Ferry, New Jersey, USA",
+   "place_type": "town",
+   "states": [
+    "New Jersey"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "colorado-river-country-usa",
+   "name": "Colorado River",
+   "canonical": "Colorado River country, USA",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "deadwood-south-dakota-usa",
+   "name": "Deadwood",
+   "canonical": "Deadwood, South Dakota, USA",
+   "place_type": "town",
+   "states": [
+    "South Dakota"
+   ],
+   "fictional": false,
+   "lat": 44.377,
+   "lng": -103.73,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "dodge-city-kansas-usa",
+   "name": "Dodge",
+   "canonical": "Dodge City, Kansas, USA",
+   "place_type": "town",
+   "states": [
+    "Kansas"
+   ],
+   "fictional": false,
+   "lat": 37.753,
+   "lng": -100.017,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "kansas-usa",
+   "name": "Kansas",
+   "canonical": "Kansas, USA",
+   "place_type": "state_or_country",
+   "states": [
+    "Kansas"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "kansas-city-missouri-usa",
+   "name": "Kansas City",
+   "canonical": "Kansas City, Missouri, USA",
+   "place_type": "city",
+   "states": [
+    "Missouri"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "leadville-colorado-usa",
+   "name": "Leadville",
+   "canonical": "Leadville, Colorado, USA",
+   "place_type": "town",
+   "states": [
+    "Colorado"
+   ],
+   "fictional": false,
+   "lat": 39.251,
+   "lng": -106.293,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "mccartys-new-mexico-usa",
+   "name": "McCartys",
+   "canonical": "McCartys, New Mexico, USA",
+   "place_type": "town",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "montana-usa",
+   "name": "Montana",
+   "canonical": "Montana, USA",
+   "place_type": "state_or_country",
+   "states": [
+    "Montana"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "new-york-city-new-york-usa",
+   "name": "New York",
+   "canonical": "New York City, New York, USA",
+   "place_type": "city",
+   "states": [
+    "New York"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "new-york-usa",
+   "name": "New York",
+   "canonical": "New York, USA",
+   "place_type": "city",
+   "states": [
+    "New York"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "fictional:flint:north-plain",
+   "name": "North Plain",
+   "canonical": "unknown/fictional",
+   "place_type": "region",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "north-plain-new-mexico-fictional",
+   "name": "North Plain",
+   "canonical": "North Plain, New Mexico (fictional)",
+   "place_type": "region",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": true
+  },
+  {
+   "place_key": "old-redondo-canyon-new-mexico-usa",
+   "name": "Old Redondo Canyon",
+   "canonical": "Old Redondo Canyon, New Mexico, USA",
+   "place_type": "pass_or_canyon",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "philadelphia-pennsylvania-usa",
+   "name": "Philadelphia",
+   "canonical": "Philadelphia, Pennsylvania, USA",
+   "place_type": "city",
+   "states": [
+    "Pennsylvania"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "post-office-flat-new-mexico-usa",
+   "name": "Post Office Flat",
+   "canonical": "Post Office Flat, New Mexico, USA",
+   "place_type": "region",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "santa-fe-new-mexico-usa",
+   "name": "Santa Fe",
+   "canonical": "Santa Fe, New Mexico, USA",
+   "place_type": "city",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false,
+   "lat": 35.687,
+   "lng": -105.938,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "saratoga-springs-new-york-usa",
+   "name": "Saratoga",
+   "canonical": "Saratoga Springs, New York, USA",
+   "place_type": "city",
+   "states": [
+    "New York"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "silver-city-new-mexico-usa",
+   "name": "Silver City",
+   "canonical": "Silver City, New Mexico, USA",
+   "place_type": "town",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false,
+   "lat": 32.77,
+   "lng": -108.28,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "sulphur-river-texas-usa",
+   "name": "Sulphur River",
+   "canonical": "Sulphur River, Texas, USA",
+   "place_type": "river",
+   "states": [
+    "Texas"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "tascosa-texas-usa",
+   "name": "Tascosa",
+   "canonical": "Tascosa, Texas, USA",
+   "place_type": "town",
+   "states": [
+    "Texas"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "the-crossing-kansas-usa-fictional",
+   "name": "The Crossing",
+   "canonical": "The Crossing, Kansas, USA (fictional)",
+   "place_type": "town",
+   "states": [
+    "Kansas"
+   ],
+   "fictional": true
+  },
+  {
+   "place_key": "the-crossing-fictional",
+   "name": "The Crossing",
+   "canonical": "The Crossing (fictional)",
+   "place_type": "town",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "the-crossing-unknown-fictional",
+   "name": "The Crossing",
+   "canonical": "The Crossing (unknown/fictional)",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "virginia-city-montana-usa",
+   "name": "Virginia City",
+   "canonical": "Virginia City, Montana, USA",
+   "place_type": "town",
+   "states": [
+    "Montana"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "alamitos-unknown-fictional-new-mexico",
+   "name": "Alamitos",
+   "canonical": "Alamitos, unknown/fictional (New Mexico)",
+   "place_type": "town",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": true
+  },
+  {
+   "place_key": "appalachian-mountains-usa",
+   "name": "Appalachians",
+   "canonical": "Appalachian Mountains, USA",
+   "place_type": "mountain",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "atlantic-ocean",
+   "name": "Atlantic",
+   "canonical": "Atlantic Ocean",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "blue-hole-waterhole-on-kaybar-range-fictional",
+   "name": "Blue Hole",
+   "canonical": "Blue Hole (waterhole on Kaybar range), fictional",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "california-usa",
+   "name": "California",
+   "canonical": "California, USA",
+   "place_type": "state_or_country",
+   "states": [
+    "California"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "cheyenne-wyoming-usa",
+   "name": "Cheyenne",
+   "canonical": "Cheyenne, Wyoming, USA",
+   "place_type": "town",
+   "states": [
+    "Wyoming"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "datil-mountains-new-mexico-usa",
+   "name": "Datil Mountains",
+   "canonical": "Datil Mountains, New Mexico, USA",
+   "place_type": "mountain",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "hole-in-the-wall-new-mexico-fictional-unknown",
+   "name": "Hole-in-the-Wall",
+   "canonical": "Hole-in-the-Wall, New Mexico (fictional/unknown)",
+   "place_type": "region",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": true
+  },
+  {
+   "place_key": "iron-springs-waterhole-on-kaybar-range-fictional",
+   "name": "Iron Springs",
+   "canonical": "Iron Springs (waterhole on Kaybar range), fictional",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "kaybar-ranch-unknown-fictional",
+   "name": "Kaybar",
+   "canonical": "Kaybar ranch, unknown/fictional",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "lincoln-county-new-mexico-usa",
+   "name": "Lincoln County",
+   "canonical": "Lincoln County, New Mexico, USA",
+   "place_type": "region",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "london-england",
+   "name": "London",
+   "canonical": "London, England",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "mexico",
+   "name": "Mexico",
+   "canonical": "Mexico",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "mississippi-river-usa",
+   "name": "Mississippi",
+   "canonical": "Mississippi River, USA",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "new-england-usa",
+   "name": "New England",
+   "canonical": "New England, USA",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "new-mexico-usa",
+   "name": "New Mexico",
+   "canonical": "New Mexico, USA",
+   "place_type": "state_or_country",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "new-mexico-territory-usa",
+   "name": "New Mexico",
+   "canonical": "New Mexico Territory, USA",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "new-york-new-york-usa",
+   "name": "New York",
+   "canonical": "New York, New York, USA",
+   "place_type": "city",
+   "states": [
+    "New York"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "nugent-s-range-new-mexico-usa-fictional",
+   "name": "Nugent range",
+   "canonical": "Nugent's range, New Mexico, USA (fictional)",
+   "place_type": "ranch_or_site",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": true
+  },
+  {
+   "place_key": "pacific-ocean",
+   "name": "Pacific Ocean",
+   "canonical": "Pacific Ocean",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "paris-france",
+   "name": "Paris",
+   "canonical": "Paris, France",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "plymouth-rock-massachusetts-usa",
+   "name": "Plymouth Rock",
+   "canonical": "Plymouth Rock, Massachusetts, USA",
+   "place_type": "other",
+   "states": [
+    "Massachusetts"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "rock-house-waterhole-on-kaybar-range-fictional",
+   "name": "Rock House",
+   "canonical": "Rock House (waterhole on Kaybar range), fictional",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "sonora-mexico",
+   "name": "Sonora",
+   "canonical": "Sonora, Mexico",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "texas-usa",
+   "name": "Texas",
+   "canonical": "Texas, USA",
+   "place_type": "state_or_country",
+   "states": [
+    "Texas"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "tonto-basin-arizona-usa",
+   "name": "Tonto Basin",
+   "canonical": "Tonto Basin, Arizona, USA",
+   "place_type": "region",
+   "states": [
+    "Arizona"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "vienna-austria",
+   "name": "Vienna",
+   "canonical": "Vienna, Austria",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "el-malpais-lava-beds-new-mexico-usa",
+   "name": "malpais",
+   "canonical": "El Malpais lava beds, New Mexico, USA",
+   "place_type": "region",
+   "states": [
+    "New Mexico"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "american-west",
+   "name": "the West",
+   "canonical": "American West",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "c-rdoba-spain",
+   "name": "Córdoba",
+   "canonical": "Córdoba, Spain",
+   "place_type": "city",
+   "states": [],
+   "fictional": false,
+   "lat": 37.888,
+   "lng": -4.779,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "alamut-castle-iran",
+   "name": "Alamut",
+   "canonical": "Alamut Castle, Iran",
+   "place_type": "fort",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "alamut-elburz-mountains-persia",
+   "name": "Alamut",
+   "canonical": "Alamut, Elburz Mountains, Persia",
+   "place_type": "fort",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "alamut-castle-elburz-mountains-iran",
+   "name": "Alamut",
+   "canonical": "Alamut Castle, Elburz Mountains, Iran",
+   "place_type": "fort",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "brittany-france",
+   "name": "Brittany",
+   "canonical": "Brittany, France",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "southern-bug-river-ukraine",
+   "name": "Bug River",
+   "canonical": "Southern Bug River, Ukraine",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "tykych-chicheklaya-river-ukraine",
+   "name": "Chicheklaya",
+   "canonical": "Tykych/Chicheklaya River, Ukraine",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "constantinople-byzantine-empire",
+   "name": "Constantinople",
+   "canonical": "Constantinople, Byzantine Empire",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "constantinople-byzantium-turkey",
+   "name": "Constantinople",
+   "canonical": "Constantinople (Byzantium), Turkey",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "c-diz-spain",
+   "name": "Cádiz",
+   "canonical": "Cádiz, Spain",
+   "place_type": "city",
+   "states": [],
+   "fictional": false,
+   "lat": 36.527,
+   "lng": -6.289,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "alborz-mountains-iran",
+   "name": "Elburz Mountains",
+   "canonical": "Alborz Mountains, Iran",
+   "place_type": "mountain",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "inn-of-the-white-horse-c-diz-spain-fictional",
+   "name": "Inn of the White Horse",
+   "canonical": "Inn of the White Horse, Cádiz, Spain (fictional)",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "kyiv-ukraine",
+   "name": "Kiev",
+   "canonical": "Kyiv, Ukraine",
+   "place_type": "city",
+   "states": [],
+   "fictional": false,
+   "lat": 50.45,
+   "lng": 30.523,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "provins-france",
+   "name": "Provins",
+   "canonical": "Provins, France",
+   "place_type": "town",
+   "states": [],
+   "fictional": false,
+   "lat": 48.56,
+   "lng": 3.299,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "vilaine-river-brittany-france",
+   "name": "Vilaine",
+   "canonical": "Vilaine River, Brittany, France",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "bagh-dasht-meadow-near-alamut-iran",
+   "name": "Bagh Dasht",
+   "canonical": "Bagh Dasht meadow, near Alamut, Iran",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "black-sea",
+   "name": "Black Sea",
+   "canonical": "Black Sea",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "bosphorus-strait",
+   "name": "Bosphorus",
+   "canonical": "Bosphorus Strait",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "bosphorus-strait-turkey",
+   "name": "Bosphorus",
+   "canonical": "Bosphorus Strait, Turkey",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "castle-blandy-france-fictional",
+   "name": "Castle Blandy",
+   "canonical": "Castle Blandy, France (fictional)",
+   "place_type": "fort",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "tournemine-s-castle-brittany-france-fictional",
+   "name": "Castle of Tournemine",
+   "canonical": "Tournemine's castle, Brittany, France (fictional)",
+   "place_type": "fort",
+   "states": [],
+   "fictional": true
+  },
+  {
+   "place_key": "hagia-sophia-constantinople",
+   "name": "Cathedral of St. Sophia",
+   "canonical": "Hagia Sophia, Constantinople",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "chalus-pass-chala-derbend-iran",
+   "name": "Chala Pass",
+   "canonical": "Chalus Pass (Chala derbend), Iran",
+   "place_type": "pass_or_canyon",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "dnieper-river-ukraine",
+   "name": "Dnieper",
+   "canonical": "Dnieper River, Ukraine",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "golden-horn-constantinople",
+   "name": "Golden Horn",
+   "canonical": "Golden Horn, Constantinople",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "hippodrome-constantinople",
+   "name": "Hippodrome",
+   "canonical": "Hippodrome, Constantinople",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "house-of-lights-silk-market-constantinople",
+   "name": "House of Lights",
+   "canonical": "House of Lights silk market, Constantinople",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "royal-portico-constantinople",
+   "name": "Royal Portico",
+   "canonical": "Royal Portico, Constantinople",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "shahrud-river-iran",
+   "name": "Shah Rud",
+   "canonical": "Shahrud River, Iran",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "street-of-the-spices-constantinople",
+   "name": "Street of the Spices",
+   "canonical": "Street of the Spices, Constantinople",
+   "place_type": "trail_or_road",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "takht-i-suleiman-alborz-iran",
+   "name": "Takht-i-Suleiman",
+   "canonical": "Takht-i-Suleiman, Alborz, Iran",
+   "place_type": "mountain",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "takht-i-suleiman-throne-of-solomon-persia",
+   "name": "Throne of Solomon",
+   "canonical": "Takht-i-Suleiman (Throne of Solomon), Persia",
+   "place_type": "mountain",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "trebizond-trabzon-turkey",
+   "name": "Trebizond",
+   "canonical": "Trebizond (Trabzon), Turkey",
+   "place_type": "city",
+   "states": [],
+   "fictional": false,
+   "lat": 41.005,
+   "lng": 39.717,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "valley-of-the-assassins-persia",
+   "name": "Valley of the Assassins",
+   "canonical": "Valley of the Assassins, Persia",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "volyn-podillia-upland-ukraine",
+   "name": "Volyno-Podolak upland",
+   "canonical": "Volyn-Podillia Upland, Ukraine",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "le-de-br-hat-brittany-france",
+   "name": "Brehat",
+   "canonical": "Île-de-Bréhat, Brittany, France",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "brignogan-plages-brittany-france",
+   "name": "Brignogan",
+   "canonical": "Brignogan-Plages, Brittany, France",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "dnieper-river-ukraine-russia",
+   "name": "Dnieper",
+   "canonical": "Dnieper River, Ukraine/Russia",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "mantes-la-jolie-france",
+   "name": "Mantes",
+   "canonical": "Mantes-la-Jolie, France",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "taxila-pakistan",
+   "name": "Taxila",
+   "canonical": "Taxila, Pakistan",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "adriatic-sea",
+   "name": "Adriatic",
+   "canonical": "Adriatic Sea",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "africa",
+   "name": "Africa",
+   "canonical": "Africa",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "aleppo-syria",
+   "name": "Aleppo",
+   "canonical": "Aleppo, Syria",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "alexandria-egypt",
+   "name": "Alexandria",
+   "canonical": "Alexandria, Egypt",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "anatolia-turkey",
+   "name": "Anatolia",
+   "canonical": "Anatolia, Turkey",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "andalusia-spain",
+   "name": "Andalusia",
+   "canonical": "Andalusia, Spain",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "antioch-turkey-syria",
+   "name": "Antioch",
+   "canonical": "Antioch, Turkey/Syria",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "armorica-brittany-france",
+   "name": "Armorica",
+   "canonical": "Armorica, Brittany, France",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "athens-greece",
+   "name": "Athens",
+   "canonical": "Athens, Greece",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "ile-de-brehat-brittany-france",
+   "name": "Brehat",
+   "canonical": "Ile de Brehat, Brittany, France",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "brignogan-brittany-france",
+   "name": "Brignogan",
+   "canonical": "Brignogan, Brittany, France",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "byzantine-empire",
+   "name": "Byzantine Empire",
+   "canonical": "Byzantine Empire",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "byzantine-empire-constantinople",
+   "name": "Byzantium",
+   "canonical": "Byzantine Empire / Constantinople",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "caspian-sea",
+   "name": "Caspian Sea",
+   "canonical": "Caspian Sea",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "castile-spain",
+   "name": "Castile",
+   "canonical": "Castile, Spain",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "castle-sa-ne-syria",
+   "name": "Castle Saône",
+   "canonical": "Castle Saône, Syria",
+   "place_type": "fort",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "cathay-china",
+   "name": "Cathay",
+   "canonical": "Cathay (China)",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "central-asia",
+   "name": "Central Asia",
+   "canonical": "Central Asia",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "china",
+   "name": "China",
+   "canonical": "China",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "constantinople-istanbul-turkey",
+   "name": "Constantinople",
+   "canonical": "Constantinople (Istanbul), Turkey",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "crete-greece",
+   "name": "Crete",
+   "canonical": "Crete, Greece",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "crimea",
+   "name": "Crimea",
+   "canonical": "Crimea",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "cyprus",
+   "name": "Cyprus",
+   "canonical": "Cyprus",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "cordoba-spain",
+   "name": "Córdoba",
+   "canonical": "Cordoba, Spain",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "dalmatia-croatia",
+   "name": "Dalmatia",
+   "canonical": "Dalmatia, Croatia",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "damascus-syria",
+   "name": "Damascus",
+   "canonical": "Damascus, Syria",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "danube-river",
+   "name": "Danube",
+   "canonical": "Danube River",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "daylam-northern-iran",
+   "name": "Daylam",
+   "canonical": "Daylam, northern Iran",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "daylam-iran",
+   "name": "Daylam",
+   "canonical": "Daylam, Iran",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "ireland",
+   "name": "Eire",
+   "canonical": "Ireland",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "alborz-elburz-mountains-iran",
+   "name": "Elburz Mountains",
+   "canonical": "Alborz (Elburz) Mountains, Iran",
+   "place_type": "mountain",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "england",
+   "name": "England",
+   "canonical": "England",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "europe",
+   "name": "Europe",
+   "canonical": "Europe",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "eyup-cemetery-constantinople",
+   "name": "Eyoub",
+   "canonical": "Eyup cemetery, Constantinople",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "flanders-belgium-france",
+   "name": "Flanders",
+   "canonical": "Flanders, Belgium/France",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "france",
+   "name": "France",
+   "canonical": "France",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "greece",
+   "name": "Greece",
+   "canonical": "Greece",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "greenland",
+   "name": "GreenLand",
+   "canonical": "Greenland",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "gurgan-persia",
+   "name": "Gurgan",
+   "canonical": "Gurgan, Persia",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "hind-india",
+   "name": "Hind",
+   "canonical": "Hind (India)",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "holy-land-palestine-levant",
+   "name": "Holy Land",
+   "canonical": "Holy Land (Palestine/Levant)",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "huelgoat-forest-brittany-france",
+   "name": "Huelgoat",
+   "canonical": "Huelgoat forest, Brittany, France",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "iceland",
+   "name": "Iceland",
+   "canonical": "Iceland",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "iconium-konya-turkey",
+   "name": "Iconium",
+   "canonical": "Iconium (Konya), Turkey",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "india",
+   "name": "India",
+   "canonical": "India",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "italy",
+   "name": "Italy",
+   "canonical": "Italy",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "lebanon",
+   "name": "Lebanon",
+   "canonical": "Lebanon",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "kingdom-of-le-n-spain",
+   "name": "León",
+   "canonical": "Kingdom of León, Spain",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "macedon",
+   "name": "Macedon",
+   "canonical": "Macedon",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "magadha-india",
+   "name": "Magadha",
+   "canonical": "Magadha, India",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "mazandaran-iran",
+   "name": "Mazanderan",
+   "canonical": "Mazandaran, Iran",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "merv-turkmenistan",
+   "name": "Merv Oasis",
+   "canonical": "Merv, Turkmenistan",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "montauban-france",
+   "name": "Montauban",
+   "canonical": "Montauban, France",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "al-andalus-spain",
+   "name": "Moorish Spain",
+   "canonical": "Al-Andalus, Spain",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "m-laga-spain",
+   "name": "Málaga",
+   "canonical": "Málaga, Spain",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "kingdom-of-navarre-spain",
+   "name": "Navarre",
+   "canonical": "Kingdom of Navarre, Spain",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "nile-river",
+   "name": "Nile",
+   "canonical": "Nile River",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "north-africa",
+   "name": "North Africa",
+   "canonical": "North Africa",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "novgorod-russia",
+   "name": "Novgorod",
+   "canonical": "Novgorod, Russia",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "persia-sassanian-empire",
+   "name": "Persia",
+   "canonical": "Persia (Sassanian Empire)",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "persia",
+   "name": "Persia",
+   "canonical": "Persia",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "persian-gulf",
+   "name": "Persian Gulf",
+   "canonical": "Persian Gulf",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "rajagriha-india",
+   "name": "Rajagriha",
+   "canonical": "Rajagriha, India",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "rennes-france",
+   "name": "Rennes",
+   "canonical": "Rennes, France",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "rome-italy",
+   "name": "Rome",
+   "canonical": "Rome, Italy",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "sa-ne-sahyun-castle-syria",
+   "name": "Saône",
+   "canonical": "Saône (Sahyun) Castle, Syria",
+   "place_type": "fort",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "sea-of-marmara",
+   "name": "Sea of Marmora",
+   "canonical": "Sea of Marmara",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "seine-river-france",
+   "name": "Seine",
+   "canonical": "Seine River, France",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "seville-spain",
+   "name": "Seville",
+   "canonical": "Seville, Spain",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "sicily-italy",
+   "name": "Sicily",
+   "canonical": "Sicily, Italy",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "spain",
+   "name": "Spain",
+   "canonical": "Spain",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "strait-of-gibraltar",
+   "name": "Strait of Gibraltar",
+   "canonical": "Strait of Gibraltar",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "tabriz-iran",
+   "name": "Tabriz",
+   "canonical": "Tabriz, Iran",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "tabriz-persia",
+   "name": "Tabriz",
+   "canonical": "Tabriz, Persia",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "thule-northern-lands",
+   "name": "Thule",
+   "canonical": "Thule (northern lands)",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "toledo-spain",
+   "name": "Toledo",
+   "canonical": "Toledo, Spain",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "troy-turkey",
+   "name": "Troy",
+   "canonical": "Troy, Turkey",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "turkestan-central-asia",
+   "name": "Turkestan",
+   "canonical": "Turkestan, Central Asia",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "ur-iraq",
+   "name": "Ur of the Chaldees",
+   "canonical": "Ur, Iraq",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "valley-of-the-assassins-hidden-valley-near-alamut-iran",
+   "name": "Valley of the Assassins",
+   "canonical": "Valley of the Assassins (hidden valley near Alamut), Iran",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "venice-italy",
+   "name": "Venice",
+   "canonical": "Venice, Italy",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "falmouth-cornwall-england",
+   "name": "Falmouth",
+   "canonical": "Falmouth, Cornwall, England",
+   "place_type": "town",
+   "states": [],
+   "fictional": false,
+   "lat": 50.155,
+   "lng": -5.071,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "glandore-bay-county-cork-ireland",
+   "name": "Glandore Bay",
+   "canonical": "Glandore Bay, County Cork, Ireland",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "jamestown-virginia-usa",
+   "name": "Jamestown",
+   "canonical": "Jamestown, Virginia, USA",
+   "place_type": "town",
+   "states": [
+    "Virginia"
+   ],
+   "fictional": false,
+   "lat": 37.209,
+   "lng": -76.778,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "kinsale-ireland",
+   "name": "Kinsale",
+   "canonical": "Kinsale, Ireland",
+   "place_type": "town",
+   "states": [],
+   "fictional": false,
+   "lat": 51.706,
+   "lng": -8.522,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "lick-fork-dan-river-virginia-north-carolina-usa",
+   "name": "Lick Fork of the Dan",
+   "canonical": "Lick Fork, Dan River, Virginia/North Carolina, USA",
+   "place_type": "river",
+   "states": [
+    "Virginia",
+    "North Carolina"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "newgate-prison-london-england",
+   "name": "Newgate Prison",
+   "canonical": "Newgate Prison, London, England",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "pamber-forest-hampshire-england",
+   "name": "Pamber forest",
+   "canonical": "Pamber Forest, Hampshire, England",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "shooting-creek-north-carolina-usa",
+   "name": "Shooting Creek",
+   "canonical": "Shooting Creek, North Carolina, USA",
+   "place_type": "water",
+   "states": [
+    "North Carolina"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "st-john-s-newfoundland-canada",
+   "name": "St. John's",
+   "canonical": "St. John's, Newfoundland, Canada",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "the-prospect-inn-thames-riverside-london",
+   "name": "The Prospect",
+   "canonical": "The Prospect (inn), Thames riverside, London",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "the-fens-england",
+   "name": "the fens",
+   "canonical": "The Fens, England",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "adam-island-glandore-ireland",
+   "name": "Adam Island",
+   "canonical": "Adam Island, Glandore, Ireland",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "arwennack-falmouth-england",
+   "name": "Arwennack",
+   "canonical": "Arwennack, Falmouth, England",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "broad-river-south-carolina-north-carolina-usa",
+   "name": "Broad",
+   "canonical": "Broad River, South Carolina/North Carolina, USA",
+   "place_type": "river",
+   "states": [
+    "South Carolina",
+    "North Carolina"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "donovan-s-castle-glandore-ireland",
+   "name": "Castle Donovan",
+   "canonical": "Donovan's Castle, Glandore, Ireland",
+   "place_type": "fort",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "coldwater-creek-north-carolina-usa",
+   "name": "Coldwater Creek",
+   "canonical": "Coldwater Creek, North Carolina, USA",
+   "place_type": "river",
+   "states": [
+    "North Carolina"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "foilnashark-head-county-cork-ireland",
+   "name": "Foilsnashark Head",
+   "canonical": "Foilnashark Head, County Cork, Ireland",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "galley-head-county-cork-ireland",
+   "name": "Galley Head",
+   "canonical": "Galley Head, County Cork, Ireland",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "holyhead-anglesey-wales",
+   "name": "Holyhead",
+   "canonical": "Holyhead, Anglesey, Wales",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "horse-bank-horseshoe-bank-irish-sea",
+   "name": "Horse Shoe Bank",
+   "canonical": "Horse Bank / Horseshoe Bank, Irish Sea",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "irish-sea",
+   "name": "Irish Sea",
+   "canonical": "Irish Sea",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "limehouse-london-england",
+   "name": "Limehouse",
+   "canonical": "Limehouse, London, England",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "long-creek-north-carolina-usa",
+   "name": "Long Creek",
+   "canonical": "Long Creek, North Carolina, USA",
+   "place_type": "river",
+   "states": [
+    "North Carolina"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "newfoundland-canada",
+   "name": "Newfoundland",
+   "canonical": "Newfoundland, Canada",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "odiham-hampshire-england",
+   "name": "Odiham",
+   "canonical": "Odiham, Hampshire, England",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "pendennis-castle-falmouth-england",
+   "name": "Pendennis Castle",
+   "canonical": "Pendennis Castle, Falmouth, England",
+   "place_type": "fort",
+   "states": [],
+   "fictional": false,
+   "lat": 50.147,
+   "lng": -5.048,
+   "match_quality": "approximate"
+  },
+  {
+   "place_key": "rockbourne-hampshire-england",
+   "name": "Rockbourne",
+   "canonical": "Rockbourne, Hampshire, England",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "rocky-river-north-carolina-usa",
+   "name": "Rocky River",
+   "canonical": "Rocky River, North Carolina, USA",
+   "place_type": "river",
+   "states": [
+    "North Carolina"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "southwark-london-england",
+   "name": "Southwark",
+   "canonical": "Southwark, London, England",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "st-paul-s-cathedral-london",
+   "name": "St. Paul's",
+   "canonical": "St. Paul's Cathedral, London",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "river-thames-england",
+   "name": "Thames",
+   "canonical": "River Thames, England",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "the-grapes-limehouse-london",
+   "name": "The Grapes",
+   "canonical": "The Grapes, Limehouse, London",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "wales",
+   "name": "Wales",
+   "canonical": "Wales",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "wateree-river-south-carolina-usa",
+   "name": "Wateree",
+   "canonical": "Wateree River, South Carolina, USA",
+   "place_type": "river",
+   "states": [
+    "South Carolina"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "wicklow-head-ireland",
+   "name": "Wicklow Head",
+   "canonical": "Wicklow Head, Ireland",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "witless-bay-newfoundland-canada",
+   "name": "Witless Bay",
+   "canonical": "Witless Bay, Newfoundland, Canada",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "wolf-rock-wicklow-coast-ireland",
+   "name": "Wolf Rock",
+   "canonical": "Wolf Rock, Wicklow coast, Ireland",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "yadkin-river-north-carolina-usa",
+   "name": "Yadkin",
+   "canonical": "Yadkin River, North Carolina, USA",
+   "place_type": "river",
+   "states": [
+    "North Carolina"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "baghdad-iraq",
+   "name": "Baghdad",
+   "canonical": "Baghdad, Iraq",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "devil-s-dyke-cambridgeshire-england",
+   "name": "Devil's Dyke",
+   "canonical": "Devil's Dyke, Cambridgeshire, England",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "isfahan-iran",
+   "name": "Isfahan",
+   "canonical": "Isfahan, Iran",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "khurasan-persia",
+   "name": "Khurasan",
+   "canonical": "Khurasan, Persia",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "mashhad-iran",
+   "name": "Meshed",
+   "canonical": "Mashhad, Iran",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "moluccas-maluku-islands-indonesia",
+   "name": "Moluccas",
+   "canonical": "Moluccas (Maluku Islands), Indonesia",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "newgate-prison-london",
+   "name": "Newgate",
+   "canonical": "Newgate Prison, London",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "nishapur-khurasan-persia",
+   "name": "Nisphapur",
+   "canonical": "Nishapur, Khurasan, Persia",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "pamir-mountains-central-asia",
+   "name": "Pamirs",
+   "canonical": "Pamir Mountains, Central Asia",
+   "place_type": "mountain",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "reach-cambridgeshire-england",
+   "name": "Reach",
+   "canonical": "Reach, Cambridgeshire, England",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "roanoke-island-north-carolina-usa",
+   "name": "Roanoke",
+   "canonical": "Roanoke Island, North Carolina, USA",
+   "place_type": "region",
+   "states": [
+    "North Carolina"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "swineshead-lincolnshire-england",
+   "name": "Swineshead",
+   "canonical": "Swineshead, Lincolnshire, England",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "taklamakan-desert-china",
+   "name": "Taklamakan",
+   "canonical": "Taklamakan Desert, China",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "the-wash-england",
+   "name": "The Wash",
+   "canonical": "The Wash, England",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "tripoli-libya",
+   "name": "Tripoli",
+   "canonical": "Tripoli, Libya",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "wisbech-england",
+   "name": "Weisbeck",
+   "canonical": "Wisbech, England",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "wellstream-river-wash-england",
+   "name": "Willestrem",
+   "canonical": "Wellstream (river), Wash, England",
+   "place_type": "river",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "america-north-america",
+   "name": "America",
+   "canonical": "America (North America)",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "north-america",
+   "name": "America",
+   "canonical": "North America",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "anglesey-wales",
+   "name": "Anglesey",
+   "canonical": "Anglesey, Wales",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "arklow-bank-irish-sea",
+   "name": "Arklow Bank",
+   "canonical": "Arklow Bank, Irish Sea",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "asia",
+   "name": "Asia",
+   "canonical": "Asia",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "portland-bill-dorset-england",
+   "name": "Bill of Portland",
+   "canonical": "Portland Bill, Dorset, England",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "blackwater-bank-irish-sea",
+   "name": "Blackwater",
+   "canonical": "Blackwater Bank, Irish Sea",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "blue-ridge-mountains-usa",
+   "name": "Blue Ridge",
+   "canonical": "Blue Ridge Mountains, USA",
+   "place_type": "mountain",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "boston-lincolnshire-england",
+   "name": "Boston",
+   "canonical": "Boston, Lincolnshire, England",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "boxley-abbey-kent-england",
+   "name": "Boxley Abbey",
+   "canonical": "Boxley Abbey, Kent, England",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "bristol-england",
+   "name": "Bristol",
+   "canonical": "Bristol, England",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "great-britain",
+   "name": "Britain",
+   "canonical": "Great Britain",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "cambridgeshire-england",
+   "name": "Cambridgeshire",
+   "canonical": "Cambridgeshire, England",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "castlehaven-county-cork-ireland",
+   "name": "Castlehaven",
+   "canonical": "Castlehaven, County Cork, Ireland",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "catawba-territory-carolinas-usa",
+   "name": "Catawba",
+   "canonical": "Catawba territory, Carolinas, USA",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "catawba-river-north-south-carolina-usa",
+   "name": "Catawba River",
+   "canonical": "Catawba River, North/South Carolina, USA",
+   "place_type": "river",
+   "states": [
+    "South Carolina"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "cornwall-england",
+   "name": "Cornwall",
+   "canonical": "Cornwall, England",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "dogger-bank-irish-coast-bank",
+   "name": "Dogger",
+   "canonical": "Dogger Bank (Irish coast bank)",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "dublin-ireland",
+   "name": "Dublin",
+   "canonical": "Dublin, Ireland",
+   "place_type": "city",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "durdle-door-dorset-england",
+   "name": "Durdle Door",
+   "canonical": "Durdle Door, Dorset, England",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "filey-yorkshire-england",
+   "name": "Filey",
+   "canonical": "Filey, Yorkshire, England",
+   "place_type": "town",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "florida-usa",
+   "name": "Florida",
+   "canonical": "Florida, USA",
+   "place_type": "state_or_country",
+   "states": [
+    "Florida"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "glassgorman-banks-irish-sea",
+   "name": "Glassgorman",
+   "canonical": "Glassgorman Banks, Irish Sea",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "indian-ocean",
+   "name": "Indian Ocean",
+   "canonical": "Indian Ocean",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "lincolnshire-england",
+   "name": "Lincolnshire",
+   "canonical": "Lincolnshire, England",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "mexico-gulf-of-mexico-coast",
+   "name": "Mexico",
+   "canonical": "Mexico / Gulf of Mexico coast",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "north-america-new-world",
+   "name": "New World",
+   "canonical": "North America (New World)",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "nova-scotia-canada",
+   "name": "Nova Scotia",
+   "canonical": "Nova Scotia, Canada",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "old-head-of-kinsale-ireland",
+   "name": "Old Head",
+   "canonical": "Old Head of Kinsale, Ireland",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "peru",
+   "name": "Peru",
+   "canonical": "Peru",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "isle-of-portland-dorset-england",
+   "name": "Portland isle",
+   "canonical": "Isle of Portland, Dorset, England",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "roanoke-virginia-colony-north-america",
+   "name": "Raleigh's land",
+   "canonical": "Roanoke/Virginia colony, North America",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "red-sea",
+   "name": "Red Sea",
+   "canonical": "Red Sea",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "santee-river-south-carolina-usa",
+   "name": "Santee",
+   "canonical": "Santee River, South Carolina, USA",
+   "place_type": "river",
+   "states": [
+    "South Carolina"
+   ],
+   "fictional": false
+  },
+  {
+   "place_key": "tartary-central-asia",
+   "name": "Tartary",
+   "canonical": "Tartary, Central Asia",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "tyburn-london-england",
+   "name": "Tyburn",
+   "canonical": "Tyburn, London, England",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "tyburn-london",
+   "name": "Tyburn",
+   "canonical": "Tyburn, London",
+   "place_type": "ranch_or_site",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "virginia-colony-usa",
+   "name": "Virginia",
+   "canonical": "Virginia colony, USA",
+   "place_type": "state_or_country",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "west-indies",
+   "name": "West Indies",
+   "canonical": "West Indies",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "wicklow-point-ireland",
+   "name": "Wicklow Point",
+   "canonical": "Wicklow Point, Ireland",
+   "place_type": "other",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "yorkshire-england",
+   "name": "Yorkshire",
+   "canonical": "Yorkshire, England",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "britain",
+   "name": "isles of Britain",
+   "canonical": "Britain",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "antilles-caribbean",
+   "name": "the Antilles",
+   "canonical": "Antilles, Caribbean",
+   "place_type": "region",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "grand-banks-newfoundland",
+   "name": "the Banks",
+   "canonical": "Grand Banks, Newfoundland",
+   "place_type": "water",
+   "states": [],
+   "fictional": false
+  },
+  {
+   "place_key": "blue-ridge-appalachian-mountains-virginia-carolina-usa",
+   "name": "the blue mountains",
+   "canonical": "Blue Ridge / Appalachian Mountains, Virginia-Carolina, USA",
+   "place_type": "mountain",
+   "states": [],
+   "fictional": false
+  }
+ ],
+ "book_places": [
+  {
+   "book_id": "flint",
+   "place_key": "kaybar-ranch-new-mexico-usa-fictional",
+   "n_primary": 3,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    2,
+    8,
+    10
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "alamitos-new-mexico-usa-fictional",
+   "n_primary": 2,
+   "n_scene": 2,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    2,
+    6,
+    8,
+    17,
+    19
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "el-malpais-lava-field-new-mexico-usa",
+   "n_primary": 2,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    17,
+    19
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "divide-saloon-fictional",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    15
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "hole-in-the-wall-lava-pasture-new-mexico-usa-fictional",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    8,
+    10
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "horse-springs-new-mexico-usa",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 3,
+   "n_backstory": 3,
+   "chapters": [
+    2,
+    4,
+    6,
+    8,
+    13,
+    17
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "new-york-city-usa",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    9
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "the-grand-hotel-alamitos-area-fictional",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "cebolleta-mesa-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    17
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "continental-divide-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    2,
+    8,
+    15
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "divide-saloon-unknown-fictional",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    16
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "divide-saloon-alamitos-fictional",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    17,
+    19
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "grand-hotel-fictional",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    15
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "grand-hotel-unknown-fictional",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    16
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "grand-hotel-alamitos-fictional",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "hole-in-the-wall-unknown-fictional-new-mexico",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    16
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "kaybar-ranch-new-mexico-fictional",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    15,
+    17,
+    19
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "mangas-canyon-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "north-plain-new-mexico-usa-fictional",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 2,
+   "chapters": [
+    6,
+    8,
+    10
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "patterson-canyon-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "plains-of-san-agustin-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "san-jose-creek-unknown-fictional",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    16
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "virginia-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 2,
+   "chapters": [
+    1,
+    9
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "zuni-mountains-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    8,
+    17
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "lava-beds-malpais-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    8
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "abilene-kansas-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 2,
+   "chapters": [
+    1,
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "baltimore-maryland-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 1,
+   "chapters": [
+    1,
+    6
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "bull-s-ferry-new-jersey-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "colorado-river-country-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "deadwood-south-dakota-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 1,
+   "chapters": [
+    2,
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "dodge-city-kansas-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "kansas-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "kansas-city-missouri-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "leadville-colorado-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "mccartys-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 1,
+   "chapters": [
+    13,
+    17
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "montana-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "new-york-city-new-york-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 2,
+   "chapters": [
+    1,
+    4
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "new-york-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 1,
+   "chapters": [
+    1,
+    15
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "fictional:flint:north-plain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    6
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "north-plain-new-mexico-fictional",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    17
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "old-redondo-canyon-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    17
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "philadelphia-pennsylvania-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 2,
+   "chapters": [
+    4,
+    9
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "post-office-flat-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    17
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "santa-fe-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 1,
+   "chapters": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "saratoga-springs-new-york-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 2,
+   "chapters": [
+    1,
+    9
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "silver-city-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "sulphur-river-texas-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "tascosa-texas-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "the-crossing-kansas-usa-fictional",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "the-crossing-fictional",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 2,
+   "chapters": [
+    1,
+    17
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "the-crossing-unknown-fictional",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 2,
+   "chapters": [
+    8,
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "virginia-city-montana-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "alamitos-unknown-fictional-new-mexico",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    4
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "appalachian-mountains-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "atlantic-ocean",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "blue-hole-waterhole-on-kaybar-range-fictional",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "california-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    16
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "cheyenne-wyoming-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "datil-mountains-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "hole-in-the-wall-new-mexico-fictional-unknown",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "iron-springs-waterhole-on-kaybar-range-fictional",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "kaybar-ranch-unknown-fictional",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "lincoln-county-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "london-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "mexico",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "mississippi-river-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "new-england-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    6
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "new-mexico-territory-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "new-york-new-york-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 3,
+   "n_backstory": 0,
+   "chapters": [
+    6,
+    8,
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "nugent-s-range-new-mexico-usa-fictional",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    6
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "pacific-ocean",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "paris-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "plymouth-rock-massachusetts-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "rock-house-waterhole-on-kaybar-range-fictional",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "sonora-mexico",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    15
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "texas-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    15
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "tonto-basin-arizona-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "vienna-austria",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    13
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "el-malpais-lava-beds-new-mexico-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "flint",
+   "place_key": "american-west",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    9
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "c-rdoba-spain",
+   "n_primary": 2,
+   "n_scene": 0,
+   "n_passing": 4,
+   "n_backstory": 1,
+   "chapters": [
+    1,
+    2,
+    3,
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "alamut-castle-iran",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "alamut-elburz-mountains-persia",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "alamut-castle-elburz-mountains-iran",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "brittany-france",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "southern-bug-river-ukraine",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "tykych-chicheklaya-river-ukraine",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "constantinople-byzantine-empire",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "constantinople-byzantium-turkey",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "c-diz-spain",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "alborz-mountains-iran",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "inn-of-the-white-horse-c-diz-spain-fictional",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "kyiv-ukraine",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "provins-france",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "vilaine-river-brittany-france",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "bagh-dasht-meadow-near-alamut-iran",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "black-sea",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    3,
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "bosphorus-strait",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "bosphorus-strait-turkey",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "castle-blandy-france-fictional",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "tournemine-s-castle-brittany-france-fictional",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "hagia-sophia-constantinople",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "chalus-pass-chala-derbend-iran",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "dnieper-river-ukraine",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "golden-horn-constantinople",
+   "n_primary": 0,
+   "n_scene": 2,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "hippodrome-constantinople",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "house-of-lights-silk-market-constantinople",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "royal-portico-constantinople",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "shahrud-river-iran",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "street-of-the-spices-constantinople",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "takht-i-suleiman-alborz-iran",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "takht-i-suleiman-throne-of-solomon-persia",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "trebizond-trabzon-turkey",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "valley-of-the-assassins-persia",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "volyn-podillia-upland-ukraine",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "le-de-br-hat-brittany-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "brignogan-plages-brittany-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "dnieper-river-ukraine-russia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "mantes-la-jolie-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "taxila-pakistan",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "adriatic-sea",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "africa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "aleppo-syria",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "alexandria-egypt",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "anatolia-turkey",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "andalusia-spain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "antioch-turkey-syria",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    3,
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "armorica-brittany-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 4,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "athens-greece",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "ile-de-brehat-brittany-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "brignogan-brittany-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "byzantine-empire",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    3,
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "byzantine-empire-constantinople",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "caspian-sea",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "castile-spain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "castle-sa-ne-syria",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "cathay-china",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 3,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    2,
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "central-asia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "china",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "constantinople-istanbul-turkey",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "crete-greece",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "crimea",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "cyprus",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "cordoba-spain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "dalmatia-croatia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "damascus-syria",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "danube-river",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "daylam-northern-iran",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "daylam-iran",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "ireland",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "alborz-elburz-mountains-iran",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    2,
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "europe",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "eyup-cemetery-constantinople",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "flanders-belgium-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "greece",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "greenland",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "gurgan-persia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "hind-india",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    2,
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "holy-land-palestine-levant",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    2,
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "huelgoat-forest-brittany-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "iceland",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "iconium-konya-turkey",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "india",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "italy",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "lebanon",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "kingdom-of-le-n-spain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "macedon",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "magadha-india",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "mazandaran-iran",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "merv-turkmenistan",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "montauban-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "al-andalus-spain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "m-laga-spain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "kingdom-of-navarre-spain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "nile-river",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "north-africa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "novgorod-russia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "paris-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "persia-sassanian-empire",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "persia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "persian-gulf",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "rajagriha-india",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "rennes-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "rome-italy",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "sa-ne-sahyun-castle-syria",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 4,
+   "n_backstory": 0,
+   "chapters": [
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "sea-of-marmara",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "seine-river-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "seville-spain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 3,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "sicily-italy",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "spain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 3,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    2,
+    3
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "strait-of-gibraltar",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "tabriz-iran",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "tabriz-persia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "thule-northern-lands",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "toledo-spain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 3,
+   "n_backstory": 0,
+   "chapters": [
+    1,
+    2
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "troy-turkey",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "turkestan-central-asia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "ur-iraq",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "valley-of-the-assassins-hidden-valley-near-alamut-iran",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "the-walking-drum",
+   "place_key": "venice-italy",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    1
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "falmouth-cornwall-england",
+   "n_primary": 2,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "glandore-bay-county-cork-ireland",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "jamestown-virginia-usa",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    31,
+    33
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "kinsale-ireland",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "lick-fork-dan-river-virginia-north-carolina-usa",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    31
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "newgate-prison-london-england",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    2,
+    8,
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "pamber-forest-hampshire-england",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    5
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "shooting-creek-north-carolina-usa",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    34
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "st-john-s-newfoundland-canada",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "the-prospect-inn-thames-riverside-london",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "the-fens-england",
+   "n_primary": 1,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "adam-island-glandore-ireland",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "arwennack-falmouth-england",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "broad-river-south-carolina-north-carolina-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    31
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "donovan-s-castle-glandore-ireland",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "coldwater-creek-north-carolina-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    31
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "foilnashark-head-county-cork-ireland",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "galley-head-county-cork-ireland",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "holyhead-anglesey-wales",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "horse-bank-horseshoe-bank-irish-sea",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "iceland",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11,
+    34
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "ireland",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11,
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "irish-sea",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "limehouse-london-england",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "long-creek-north-carolina-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    31
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "newfoundland-canada",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11,
+    18
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "odiham-hampshire-england",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    5
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "pendennis-castle-falmouth-england",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "rockbourne-hampshire-england",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    5
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "rocky-river-north-carolina-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    31
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "southwark-london-england",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    8
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "st-paul-s-cathedral-london",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    8
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "river-thames-england",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "the-grapes-limehouse-london",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "wales",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "wateree-river-south-carolina-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    31
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "wicklow-head-ireland",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "witless-bay-newfoundland-canada",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "wolf-rock-wicklow-coast-ireland",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "yadkin-river-north-carolina-usa",
+   "n_primary": 0,
+   "n_scene": 1,
+   "n_passing": 0,
+   "n_backstory": 0,
+   "chapters": [
+    31
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "baghdad-iraq",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "constantinople-byzantine-empire",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "devil-s-dyke-cambridgeshire-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    5
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "isfahan-iran",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "khurasan-persia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "merv-turkmenistan",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "mashhad-iran",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "moluccas-maluku-islands-indonesia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "new-england-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    31
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "newgate-prison-london",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 1,
+   "chapters": [
+    4,
+    5,
+    33
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "nishapur-khurasan-persia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "pamir-mountains-central-asia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "persia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "reach-cambridgeshire-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 2,
+   "chapters": [
+    4,
+    5
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "roanoke-island-north-carolina-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    33
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "swineshead-lincolnshire-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "taklamakan-desert-china",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "the-wash-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "tripoli-libya",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "wisbech-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "wellstream-river-wash-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 0,
+   "n_backstory": 1,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "america-north-america",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 3,
+   "n_backstory": 0,
+   "chapters": [
+    4,
+    8,
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "north-america",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "anglesey-wales",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "arklow-bank-irish-sea",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "asia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    34
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "portland-bill-dorset-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    4,
+    5
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "blackwater-bank-irish-sea",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "blue-ridge-mountains-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    31
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "boston-lincolnshire-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "boxley-abbey-kent-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    33
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "bristol-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 3,
+   "n_backstory": 0,
+   "chapters": [
+    5,
+    18,
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "great-britain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "cambridgeshire-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "castlehaven-county-cork-ireland",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "catawba-territory-carolinas-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    33
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "catawba-river-north-south-carolina-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "cornwall-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    5
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "dogger-bank-irish-coast-bank",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "dublin-ireland",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "durdle-door-dorset-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    5
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 9,
+   "n_backstory": 0,
+   "chapters": [
+    2,
+    4,
+    5,
+    11,
+    19,
+    22,
+    31,
+    33,
+    34
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "europe",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    34
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "filey-yorkshire-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "florida-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    18
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "glassgorman-banks-irish-sea",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "indian-ocean",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "lincolnshire-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "london-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 6,
+   "n_backstory": 0,
+   "chapters": [
+    2,
+    4,
+    5,
+    22,
+    31,
+    33
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "mexico-gulf-of-mexico-coast",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "mexico",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    34
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "north-america-new-world",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    5
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "nova-scotia-canada",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    4
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "old-head-of-kinsale-ireland",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "paris-france",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    31
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "peru",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    34
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "isle-of-portland-dorset-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    5
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "roanoke-virginia-colony-north-america",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "red-sea",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    19
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "santee-river-south-carolina-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    34
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "tartary-central-asia",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "tyburn-london-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    2
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "tyburn-london",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 2,
+   "n_backstory": 0,
+   "chapters": [
+    4,
+    5
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "virginia-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 3,
+   "n_backstory": 0,
+   "chapters": [
+    11,
+    18
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "virginia-colony-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    33
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "west-indies",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    34
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "wicklow-point-ireland",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "yorkshire-england",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    22
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "britain",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "antilles-caribbean",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "grand-banks-newfoundland",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    11
+   ]
+  },
+  {
+   "book_id": "to-the-far-blue-mountains",
+   "place_key": "blue-ridge-appalachian-mountains-virginia-carolina-usa",
+   "n_primary": 0,
+   "n_scene": 0,
+   "n_passing": 1,
+   "n_backstory": 0,
+   "chapters": [
+    24
+   ]
+  }
+ ]
 }

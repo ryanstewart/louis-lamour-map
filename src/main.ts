@@ -7,7 +7,7 @@ import statesTopo from "us-atlas/states-10m.json";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./style.css";
-import { loadData, visibleMentions, type Book, type Mention } from "./data";
+import { loadData, visibleMentions, type Book, type Mention, type MentionType, type Place } from "./data";
 import { blank, themes } from "./themes";
 
 // Below STATE_MAX: state counts. Above it: places. Above COVERS_MIN: covers.
@@ -20,9 +20,12 @@ maplibregl.addProtocol("pmtiles", new Protocol().tile);
 const states = feature(statesTopo as any, (statesTopo as any).objects.states) as any;
 const data = await loadData();
 const books = new Map(data.books.map((b) => [b.book_id, b]));
+const places = new Map(data.places.map((p) => [p.place_key, p]));
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const select = $<HTMLSelectElement>("theme");
 const passing = $<HTMLInputElement>("passing");
+const backstory = $<HTMLInputElement>("backstory");
+const unplaced = $<HTMLButtonElement>("unplaced");
 const search = $<HTMLInputElement>("search");
 const panel = $("panel");
 
@@ -75,33 +78,73 @@ function cover(book: Book): HTMLElement {
   return div;
 }
 
-function showPanel(title: string, list: Book[]) {
-  const heading = document.createElement("h2");
-  heading.textContent = `${title} (${list.length})`;
-  panel.replaceChildren(heading, ...list.map((b) => {
-    const row = document.createElement("div");
-    row.className = "book";
-    const name = document.createElement("span");
-    name.textContent = b.title;
-    row.append(cover(b), name);
-    return row;
-  }));
+// Strongest first: this is also the sort order in the panel.
+const TYPE_LABELS: Record<MentionType, string> = {
+  main: "Main setting", scene: "Scene", backstory: "Backstory", passing: "Passing mention",
+};
+const TYPE_ORDER = Object.keys(TYPE_LABELS) as MentionType[];
+const byStrength = (a: Mention, b: Mention) =>
+  TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || b.n_primary - a.n_primary || b.n_scene - a.n_scene;
+const hasPoint = (p?: Place): p is Place & { lat: number; lng: number } => p?.lat != null && p.lng != null;
+
+function el(tag: string, className: string, ...children: (Node | string)[]): HTMLElement {
+  const node = document.createElement(tag);
+  node.className = className;
+  node.append(...children);
+  return node;
+}
+
+function mentionRow(m: Mention, showPlace: boolean): HTMLElement {
+  const row = el("div", "mention", el("span", `tag ${m.type}`, TYPE_LABELS[m.type]));
+  const place = places.get(m.place_key);
+  const more = m.chapters.length > 5 ? ` +${m.chapters.length - 5}` : "";
+  const where = el("span", "where", [
+    showPlace && place?.name, m.chapters.length && `Ch. ${m.chapters.slice(0, 5).join(", ")}${more}`,
+    showPlace && !hasPoint(place) && "no map point",
+  ].filter(Boolean).join(" · "));
+  if (place) where.title = place.canonical;
+  row.append(where);
+  if (m.quote) row.append(el("blockquote", "", m.quote));
+  return row;
+}
+
+/** What the panel is showing, so it can be redrawn when the filters change. */
+let selection: { title: string; showPlace: boolean; matches: (m: Mention) => boolean } | undefined;
+
+function renderPanel() {
+  if (!selection) return;
+  const { title, showPlace, matches } = selection;
+  const shown = mentions.filter(matches).sort(byStrength);
+  const list = unique(shown); // keeps the order, so main settings come first
+  panel.replaceChildren(el("h2", "", `${title} (${list.length})`), ...list.map((b) =>
+    el("div", "book", cover(b), el("div", "details", el("strong", "", b.title),
+      ...shown.filter((m) => m.book_id === b.book_id).map((m) => mentionRow(m, showPlace))))));
+  if (!list.length) panel.append("No books match the current filters.");
   panel.hidden = false;
 }
 
+function showState(name: string) {
+  selection = { title: name, showPlace: true, matches: (m) => !!places.get(m.place_key)?.states.includes(name) };
+  renderPanel();
+}
+
+function showPlace(id: string) {
+  selection = { title: places.get(id)!.name, showPlace: false, matches: (m) => m.place_key === id };
+  renderPanel();
+}
+
 const inState = (name: string) => {
-  const ids = new Set(data.places.filter((p) => p.state === name).map((p) => p.place_id));
-  return unique(mentions.filter((m) => ids.has(m.place_id)));
+  return unique(mentions.filter((m) => places.get(m.place_key)?.states.includes(name)));
 };
 
 function placeFeatures() {
-  const used = new Set(mentions.map((m) => m.place_id));
+  const used = new Set(mentions.map((m) => m.place_key));
   return {
     type: "FeatureCollection" as const,
-    features: data.places.filter((p) => used.has(p.place_id)).map((p) => ({
+    features: data.places.filter(hasPoint).filter((p) => used.has(p.place_key)).map((p) => ({
       type: "Feature" as const,
-      properties: { place_id: p.place_id, name: p.name },
-      geometry: { type: "Point" as const, coordinates: [p.lon, p.lat] },
+      properties: { place_key: p.place_key, name: p.name },
+      geometry: { type: "Point" as const, coordinates: [p.lng, p.lat] },
     })),
   };
 }
@@ -137,7 +180,9 @@ function addOverlays() {
 }
 
 function render() {
-  mentions = visibleMentions(data, passing.checked, search.value);
+  mentions = visibleMentions(data, { passing: passing.checked, backstory: backstory.checked, query: search.value });
+  const missing = new Set(mentions.map((m) => m.place_key).filter((k) => !hasPoint(places.get(k))));
+  unplaced.textContent = `Places with no map point (${missing.size})`;
   (map.getSource("places") as GeoJSONSource | undefined)?.setData(placeFeatures());
 
   markers.forEach((m) => m.remove());
@@ -154,7 +199,7 @@ function render() {
     const el = document.createElement("div");
     el.className = "count";
     el.textContent = String(list.length);
-    el.onclick = () => showPanel(name, list);
+    el.onclick = () => showState(name);
     markers.push(new maplibregl.Marker({ element: el }).setLngLat(geoCentroid(f)).addTo(map));
   }
   if (map.getLayer("state-fill")) {
@@ -162,14 +207,14 @@ function render() {
   }
 
   if (zoom < COVERS_MIN) return;
-  for (const p of data.places) {
-    const list = unique(mentions.filter((m) => m.place_id === p.place_id));
-    if (!list.length || !map.getBounds().contains([p.lon, p.lat])) continue;
+  for (const p of data.places.filter(hasPoint)) {
+    const list = unique(mentions.filter((m) => m.place_key === p.place_key));
+    if (!list.length || !map.getBounds().contains([p.lng, p.lat])) continue;
     const el = document.createElement("div");
     el.className = "stack";
     el.append(...list.slice(0, 3).map(cover));
-    el.onclick = () => showPanel(p.name, list);
-    markers.push(new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -10] }).setLngLat([p.lon, p.lat]).addTo(map));
+    el.onclick = () => showPlace(p.place_key);
+    markers.push(new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -10] }).setLngLat([p.lng, p.lat]).addTo(map));
   }
 }
 
@@ -182,7 +227,7 @@ map.on("click", "places", async (e) => {
     map.easeTo({ center: f.geometry.coordinates, zoom });
     return;
   }
-  showPanel(f.properties.name, unique(mentions.filter((m) => m.place_id === f.properties.place_id)));
+  showPlace(f.properties.place_key);
 });
 
 select.onchange = async () => {
@@ -191,6 +236,9 @@ select.onchange = async () => {
   // Skip if another theme was picked while this one was loading.
   if (style && select.value === id) map.setStyle(style, { diff: false });
 };
-passing.onchange = render;
-search.oninput = render;
+unplaced.onclick = () => {
+  selection = { title: "No map point", showPlace: true, matches: (m) => !hasPoint(places.get(m.place_key)) };
+  renderPanel();
+};
+passing.onchange = backstory.onchange = search.oninput = () => { render(); renderPanel(); };
 if (map.isStyleLoaded()) addOverlays();

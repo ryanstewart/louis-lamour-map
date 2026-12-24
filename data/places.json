@@ -1,0 +1,18 @@
+[
+  {"place_key": "santa-fe-new-mexico-usa", "lat": 35.687, "lng": -105.938, "match_quality": "approximate"},
+  {"place_key": "silver-city-new-mexico-usa", "lat": 32.770, "lng": -108.280, "match_quality": "approximate"},
+  {"place_key": "abilene-kansas-usa", "lat": 38.917, "lng": -97.214, "match_quality": "approximate"},
+  {"place_key": "dodge-city-kansas-usa", "lat": 37.753, "lng": -100.017, "match_quality": "approximate"},
+  {"place_key": "leadville-colorado-usa", "lat": 39.251, "lng": -106.293, "match_quality": "approximate"},
+  {"place_key": "deadwood-south-dakota-usa", "lat": 44.377, "lng": -103.730, "match_quality": "approximate"},
+  {"place_key": "el-malpais-lava-field-new-mexico-usa", "lat": 34.88, "lng": -108.05, "match_quality": "approximate"},
+  {"place_key": "jamestown-virginia-usa", "lat": 37.209, "lng": -76.778, "match_quality": "approximate"},
+  {"place_key": "falmouth-cornwall-england", "lat": 50.155, "lng": -5.071, "match_quality": "approximate"},
+  {"place_key": "pendennis-castle-falmouth-england", "lat": 50.147, "lng": -5.048, "match_quality": "approximate"},
+  {"place_key": "kinsale-ireland", "lat": 51.706, "lng": -8.522, "match_quality": "approximate"},
+  {"place_key": "c-rdoba-spain", "lat": 37.888, "lng": -4.779, "match_quality": "approximate"},
+  {"place_key": "c-diz-spain", "lat": 36.527, "lng": -6.289, "match_quality": "approximate"},
+  {"place_key": "provins-france", "lat": 48.560, "lng": 3.299, "match_quality": "approximate"},
+  {"place_key": "kyiv-ukraine", "lat": 50.450, "lng": 30.523, "match_quality": "approximate"},
+  {"place_key": "trebizond-trabzon-turkey", "lat": 41.005, "lng": 39.717, "match_quality": "approximate"}
+]
