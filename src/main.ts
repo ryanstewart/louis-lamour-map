@@ -49,9 +49,22 @@ async function loadTheme(id: string) {
   }
 }
 
+// The URL looks like #map=6.5/37.3/-5.5&theme=road. MapLibre keeps the "map" part up to date.
+const hashParams = () => new URLSearchParams(location.hash.slice(1));
+function themeFromUrl(): string {
+  const id = hashParams().get("theme") ?? "";
+  return Object.hasOwn(themes, id) && !themes[id].disabled ? id : "frontier";
+}
+function saveTheme(id: string) {
+  const parts = location.hash.slice(1).split("&").filter((p) => p && !p.startsWith("theme="));
+  history.replaceState(history.state, "", `#${[...parts, `theme=${id}`].join("&")}`);
+}
+select.value = themeFromUrl();
+
 const map = new maplibregl.Map({
   container: "map",
-  style: (await loadTheme("frontier")) ?? blank,
+  style: (await loadTheme(select.value)) ?? blank,
+  hash: "map",
   center: [-105, 38],
   zoom: 3.8,
 });
@@ -230,12 +243,21 @@ map.on("click", "places", async (e) => {
   showPlace(f.properties.place_key);
 });
 
-select.onchange = async () => {
+async function switchTheme() {
   const id = select.value;
   const style = await loadTheme(id);
   // Skip if another theme was picked while this one was loading.
-  if (style && select.value === id) map.setStyle(style, { diff: false });
-};
+  if (!style || select.value !== id) return;
+  map.setStyle(style, { diff: false });
+  saveTheme(id);
+}
+select.onchange = switchTheme;
+// Back, forward, or a link pasted into this tab.
+window.addEventListener("hashchange", () => {
+  if (themeFromUrl() === select.value) return;
+  select.value = themeFromUrl();
+  switchTheme();
+});
 unplaced.onclick = () => {
   selection = { title: "No map point", showPlace: true, matches: (m) => !hasPoint(places.get(m.place_key)) };
   renderPanel();
