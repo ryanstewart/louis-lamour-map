@@ -150,13 +150,21 @@ const inState = (name: string) => {
   return unique(mentions.filter((m) => places.get(m.place_key)?.states.includes(name)));
 };
 
+// Each place carries a 1 for every book that uses it. A cluster keeps the max per book, so a
+// book found at several of its places counts once, and the sum is the number of different books.
+const bookFlag = (id: string) => `book:${id}`;
+const clusterBooks = Object.fromEntries(data.books.map((b) =>
+  [bookFlag(b.book_id), ["max", ["coalesce", ["get", bookFlag(b.book_id)], 0]]]));
+const clusterBookCount = ["+", 0, ...data.books.map((b) => ["get", bookFlag(b.book_id)])];
+
 function placeFeatures() {
-  const used = new Set(mentions.map((m) => m.place_key));
+  const used = new Map<string, Record<string, number>>();
+  for (const m of mentions) used.set(m.place_key, { ...used.get(m.place_key), [bookFlag(m.book_id)]: 1 });
   return {
     type: "FeatureCollection" as const,
     features: data.places.filter(hasPoint).filter((p) => used.has(p.place_key)).map((p) => ({
       type: "Feature" as const,
-      properties: { place_key: p.place_key, name: p.name },
+      properties: { place_key: p.place_key, name: p.name, ...used.get(p.place_key) },
       geometry: { type: "Point" as const, coordinates: [p.lng, p.lat] },
     })),
   };
@@ -166,7 +174,8 @@ function placeFeatures() {
 function addOverlays() {
   if (map.getSource("states")) return;
   map.addSource("states", { type: "geojson", data: states });
-  map.addSource("places", { type: "geojson", data: placeFeatures(), cluster: true, clusterRadius: 45, clusterMaxZoom: COVERS_MIN - 1 });
+  map.addSource("places", { type: "geojson", data: placeFeatures(), cluster: true, clusterRadius: 45, clusterMaxZoom: COVERS_MIN - 1,
+    clusterProperties: clusterBooks });
   map.addLayer({ id: "state-fill", type: "fill", source: "states", maxzoom: STATE_MAX,
     paint: { "fill-color": "#7a3b1d", "fill-opacity": 0 } });
   map.addLayer({ id: "state-line", type: "line", source: "states",
@@ -183,7 +192,7 @@ function addOverlays() {
     paint: { "text-opacity": 0 } });
   map.addLayer({ id: "place-labels", type: "symbol", source: "places", minzoom: STATE_MAX,
     layout: {
-      "text-field": ["case", ["has", "point_count"], ["to-string", ["get", "point_count"]], ["get", "name"]],
+      "text-field": ["case", ["has", "point_count"], ["to-string", clusterBookCount as any], ["get", "name"]],
       "text-font": ["Noto Sans Regular"], "text-size": 12,
       "text-offset": ["case", ["has", "point_count"], ["literal", [0, 0]], ["literal", [0, 1.4]]],
     },
