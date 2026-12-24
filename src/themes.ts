@@ -21,6 +21,7 @@ function frontier(style: StyleSpecification): StyleSpecification {
     const paint = (l.paint ??= {});
     const isWater = /water|river|stream/.test(l.id);
     delete paint["fill-pattern"];
+    delete paint["fill-outline-color"]; // otherwise parks keep the base style's green edge
     if (l.type === "background") paint["background-color"] = paper;
     if (l.type === "fill") {
       paint["fill-color"] = isWater ? water : /wood|forest|park|grass/.test(l.id) ? wood : "#cfbb91";
@@ -71,6 +72,14 @@ function satellite(): StyleSpecification {
     layers: [{ id: "imagery", type: "raster", source: "imagery" }],
   };
 }
+
+/** Plain background, so the books still show when a base map can't be loaded. */
+export const blank: StyleSpecification = {
+  version: 8,
+  glyphs: `${OFM}/fonts/{fontstack}/{range}.pbf`,
+  sources: {},
+  layers: [{ id: "background", type: "background", paint: { "background-color": "#e9e2d0" } }],
+};
 
 export const themes: Record<string, { label: string; load: () => Promise<StyleSpecification>; disabled?: boolean }> = {
   frontier: { label: "Frontier (RDR2-inspired)", load: async () => withHillshade(frontier(await ofm("liberty")), 0.35) },

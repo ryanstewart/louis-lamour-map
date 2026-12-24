@@ -9,3 +9,4 @@ body { font: 14px/1.4 system-ui, sans-serif; }
 .count { background: #7a3b1d; color: #fff; border: 2px solid #fffdf7; border-radius: 999px; min-width: 30px; height: 30px; display: grid; place-items: center; font-weight: 700; cursor: pointer; }
 .stack { display: flex; gap: 2px; cursor: pointer; }
 .stack .cover { width: 22px; height: 34px; font-size: 11px; border: 1px solid #fff; }
+#status { margin: 0; color: #8b1a1a; }

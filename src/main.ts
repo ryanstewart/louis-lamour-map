@@ -8,7 +8,7 @@ import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./style.css";
 import { loadData, visibleMentions, type Book, type Mention } from "./data";
-import { themes } from "./themes";
+import { blank, themes } from "./themes";
 
 // Below STATE_MAX: state counts. Above it: places. Above COVERS_MIN: covers.
 const STATE_MAX = 5.5;
@@ -32,9 +32,23 @@ for (const [id, t] of Object.entries(themes)) {
   select.add(option);
 }
 
+const status = $("status");
+/** Loads a theme's style, or reports the failure and returns undefined. */
+async function loadTheme(id: string) {
+  try {
+    const style = await themes[id].load();
+    status.hidden = true;
+    return style;
+  } catch (err) {
+    console.error(err);
+    status.textContent = `Could not load the ${themes[id].label} map. Check your connection, or try again.`;
+    status.hidden = false;
+  }
+}
+
 const map = new maplibregl.Map({
   container: "map",
-  style: await themes.frontier.load(),
+  style: (await loadTheme("frontier")) ?? blank,
   center: [-105, 38],
   zoom: 3.8,
 });
@@ -104,6 +118,13 @@ function addOverlays() {
   map.addLayer({ id: "places", type: "circle", source: "places", minzoom: STATE_MAX,
     paint: { "circle-color": "#7a3b1d", "circle-radius": ["case", ["has", "point_count"], 16, 7],
              "circle-stroke-color": "#fffdf7", "circle-stroke-width": 2 } });
+  // Invisible text on each dot. MapLibre places labels from the top layer down and drops any
+  // that collide, so this hides the base map's own label for the same town.
+  map.addLayer({ id: "place-label-mask", type: "symbol", source: "places", minzoom: STATE_MAX,
+    filter: ["!", ["has", "point_count"]],
+    layout: { "text-field": ["get", "name"], "text-font": ["Noto Sans Regular"], "text-size": 14,
+              "text-padding": 6, "text-allow-overlap": true },
+    paint: { "text-opacity": 0 } });
   map.addLayer({ id: "place-labels", type: "symbol", source: "places", minzoom: STATE_MAX,
     layout: {
       "text-field": ["case", ["has", "point_count"], ["to-string", ["get", "point_count"]], ["get", "name"]],
@@ -164,7 +185,12 @@ map.on("click", "places", async (e) => {
   showPanel(f.properties.name, unique(mentions.filter((m) => m.place_id === f.properties.place_id)));
 });
 
-select.onchange = async () => map.setStyle(await themes[select.value].load(), { diff: false });
+select.onchange = async () => {
+  const id = select.value;
+  const style = await loadTheme(id);
+  // Skip if another theme was picked while this one was loading.
+  if (style && select.value === id) map.setStyle(style, { diff: false });
+};
 passing.onchange = render;
 search.oninput = render;
 if (map.isStyleLoaded()) addOverlays();
