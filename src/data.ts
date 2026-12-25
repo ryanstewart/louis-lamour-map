@@ -18,7 +18,9 @@ export interface Place {
 export interface BookPlace {
   book_id: string; place_key: string;
   n_primary: number; n_scene: number; n_passing: number; n_backstory: number;
-  chapters: number[]; quote: string;
+  chapters: number[];
+  /** Only on the local dev server; the public build has no book text. */
+  quote?: string;
 }
 /** A book/place pair with its type worked out from the counts. */
 export interface Mention extends BookPlace { type: MentionType }
@@ -45,10 +47,21 @@ export function deriveMentions(books: Book[], bookPlaces: BookPlace[]): Mention[
   });
 }
 
+/** Adds quotes from data/quotes.json, if this machine has it. */
+async function addQuotes(bookPlaces: BookPlace[]) {
+  try {
+    const quotes = await (await fetch("/data/quotes.json")).json();
+    for (const bp of bookPlaces) bp.quote = quotes[`${bp.book_id}|${bp.place_key}`];
+  } catch {
+    console.info("No local quotes file; showing places without quotes.");
+  }
+}
+
 export async function loadData(): Promise<Dataset> {
   const res = await fetch(`${import.meta.env.BASE_URL}data/books.json`);
   if (!res.ok) throw new Error(`Could not load data: ${res.status}`);
   const { books, places, book_places } = await res.json();
+  if (import.meta.env.DEV) await addQuotes(book_places); // dropped from the public build
   return { books, places, mentions: deriveMentions(books, book_places) };
 }
 

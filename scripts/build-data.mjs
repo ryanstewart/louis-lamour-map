@@ -1,4 +1,4 @@
-// Turns the extraction output into the app's public/data/books.json.  Usage: npm run data
+// Turns the extraction output into the app's public/data/books.json, plus data/quotes.json for local use.  Usage: npm run data
 //   data/place_mentions.jsonl  one row per place per chunk (counts are rebuilt from this)
 //   data/book_places.json      book list with chunk totals
 //   data/places.json           gazetteer matches by place_key
@@ -142,10 +142,12 @@ for (const r of used) {
   const score = (x) => STRENGTH.indexOf(x.mention_type) * 10 + CONFIDENCE.indexOf(x.confidence);
   if (score(r) < score(pair.best)) pair.best = r;
 }
+const quotes = {};
 const book_places = [...pairs.values()].map(({ book_id, place_key, chunks, chapters, best }) => {
   const n = (type) => [...chunks.values()].filter((t) => t === type).length;
+  if (best.quote) quotes[`${book_id}|${place_key}`] = best.quote;
   return { book_id, place_key, n_primary: n("primary"), n_scene: n("scene"), n_passing: n("passing"), n_backstory: n("backstory"),
-    chapters: [...chapters].sort((a, b) => a - b), quote: best.quote ?? "" };
+    chapters: [...chapters].sort((a, b) => a - b) };
 });
 
 // ---- Output ----
@@ -174,6 +176,8 @@ if (new Set(books.map((b) => b.book_id)).size !== books.length) throw new Error(
 
 const json = JSON.stringify({ books, places, book_places });
 writeFileSync(new URL("public/data/books.json", root), json + "\n");
+// Book text stays out of git and out of the public build. Only the local dev server reads this file.
+writeFileSync(new URL("data/quotes.json", root), JSON.stringify(quotes) + "\n");
 const pts = places.filter((p) => p.lat != null);
 console.log(`${books.length} books (${files.length - kept.size} files skipped), ${places.length} places, ${book_places.length} book/place pairs, ${(json.length / 1e6).toFixed(1)} MB`);
 console.log(`${pts.length} places have a point (${pts.filter((p) => p.approx).length} approximate); ${rows.filter((r) => kept.has(fileOf(r))).length - used.length} foreword/afterword rows dropped`);

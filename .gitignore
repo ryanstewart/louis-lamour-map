@@ -6,3 +6,6 @@ dist
 /data/place_mentions.jsonl
 /data/book_places.json
 /data/places.json
+/data/quotes.json
+/data/app_sample/*.json
+/data/app_sample/*.jsonl

@@ -20,6 +20,7 @@ MapLibre GL JS, TypeScript, Vite. Static site, no backend. OpenStreetMap vector 
 - `npm run data` (scripts/build-data.mjs) builds public/data/books.json. It recounts from the raw mentions,
   drops forewords/afterwords, merges place name variants, and keeps only trustworthy gazetteer matches.
   `npm run data -- --rejected` lists the matches it refused
+- Quotes go to data/quotes.json (gitignored), read only by the dev server. public/ and `npm run build` must stay free of book text
 - src/data.ts derives main, scene, backstory or passing from the counts; the thresholds are constants there
 - Places can have no coordinates. `whole` places (states, countries) are counted in badges, not drawn as dots
 - Map counts use main and scene unless passing or backstory is ticked
