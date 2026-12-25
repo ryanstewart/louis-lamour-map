@@ -42,3 +42,35 @@ body { font: 14px/1.4 system-ui, sans-serif; }
   .more summary { padding: 8px 0; }
   .maplibregl-ctrl-bottom-left { display: none; } /* the map credits need the room, and phones can pinch */
 }
+
+/* Fixing a place */
+.fix { margin-left: 6px; padding: 0 6px; border: 0; background: none; font: inherit; font-size: 12px; text-decoration: underline; color: #1f6f8b; cursor: pointer; }
+.subtitle { margin: -4px 0 10px; color: #6b5a48; }
+.report { display: grid; gap: 12px; }
+.report h2, .report p { margin: 0; }
+.report fieldset { margin: 0; padding: 0; border: 0; min-width: 0; display: grid; gap: 6px; }
+.report [hidden], .report fieldset[hidden] { display: none; }
+.report legend { padding: 0 0 4px; font-weight: 600; }
+.choice { display: flex; gap: 6px; align-items: baseline; }
+.field { display: grid; gap: 4px; }
+.report input:not([type="radio"]), .report textarea { font: inherit; width: 100%; box-sizing: border-box; padding: 5px; }
+.search-row { display: flex; gap: 6px; }
+.results { display: grid; gap: 4px; max-height: 220px; overflow: auto; }
+.result { display: grid; text-align: left; padding: 6px 8px; font: inherit; border: 1px solid #d9c7a0; border-radius: 6px; background: #fff; color: inherit; cursor: pointer; }
+.result span { font-size: 12px; color: #6b5a48; }
+.result.picked { border-color: #1f6f8b; background: #e6f1f4; }
+.hint { font-size: 12px; color: #6b5a48; }
+.chosen { font-weight: 600; color: #1f6f8b; }
+.form-message { color: #8b1a1a; }
+.form-buttons { display: flex; gap: 8px; }
+.form-buttons button { font: inherit; padding: 7px 14px; border: 1px solid #7a3b1d; border-radius: 6px; background: none; color: #7a3b1d; cursor: pointer; }
+.form-buttons .primary { background: #7a3b1d; color: #fff; }
+.form-buttons button:disabled { opacity: 0.5; }
+.maplibregl-marker.hidden { display: none; }
+/* While choosing a spot, clicks on badges and covers should reach the map. */
+.reporting .count, .reporting .stack { pointer-events: none; opacity: 0.5; }
+
+@media (max-width: 640px) {
+  .fix { padding: 8px; }
+  .report input:not([type="radio"]), .report textarea { font-size: 16px; }
+}

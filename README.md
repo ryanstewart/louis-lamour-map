@@ -12,6 +12,18 @@ The raw extraction files are not in git, so a fresh clone uses the built file as
 
 `npm run dev` shows book quotes if `data/quotes.json` exists. `npm run build` makes the public site in `dist/`, without quotes.
 
+## Fixing places
+
+Click **Fix** next to any place. On the local dev server the fix applies right away. On the public site it's stored for review:
+
+    npx wrangler login                     # once
+    npm run corrections -- pull            # fetch new reports
+    npm run corrections                    # list them
+    npm run corrections -- accept <id>     # or reject <id>
+
+Then commit `data/corrections.jsonl` and `public/data/books.json`. `npm run data` also writes `data/training/corrections.jsonl`
+with the before and after of every affected mention.
+
 ## Hosting
 
 Cloudflare Workers serves `dist/` as a static site, set up in `wrangler.jsonc`.

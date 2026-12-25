@@ -7,6 +7,7 @@ dist
 /data/book_places.json
 /data/places.json
 /data/quotes.json
+/data/training/
 /data/app_sample/*.json
 /data/app_sample/*.jsonl
 .wrangler

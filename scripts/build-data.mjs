@@ -3,8 +3,13 @@
 //   data/book_places.json      book list with chunk totals
 //   data/places.json           gazetteer matches by place_key
 //   data/book_fixes.json       hand edits: titles, and editions to leave out
-import { readFileSync, writeFileSync } from "node:fs";
+//   data/corrections.jsonl     place corrections; the accepted ones win over everything else
+// Also writes data/training/corrections.jsonl: every raw mention an accepted correction covers, before and after.
+import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
+import { geoContains } from "d3-geo";
+import { feature } from "topojson-client";
+import { readCorrections } from "./corrections.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = (path) => readFileSync(new URL(path, root), "utf8");
@@ -126,7 +131,18 @@ for (const [g, keys] of groups) {
     if (!st.length || !home.length || st.some((s) => home.includes(s))) local.set(`${g.split("|")[0]}|${k}`, ranked[0]);
   }
 }
-const finalKey = (r) => { const k = target.get(r.place_key); return local.get(`${fileOf(r)}|${k}`) ?? k; };
+const mergedKey = (r) => { const k = target.get(r.place_key); return local.get(`${fileOf(r)}|${k}`) ?? k; };
+
+// ---- Corrections: the newest accepted one wins, and one for a single book beats one for every book ----
+const fixFor = new Map();
+for (const c of readCorrections()) {
+  if (c.status === "accepted" && c.kind !== "other") {
+    // A key with "@" was already split off for one book.
+    fixFor.set(c.book_id && !c.place_key.includes("@") ? `${c.place_key}@${c.book_id}` : c.place_key, c);
+  }
+}
+// A place fixed in only one book becomes a place of its own there.
+const finalKey = (r) => { const k = mergedKey(r), own = `${k}@${r.book_id}`; return fixFor.has(own) ? own : k; };
 
 // ---- Counts: each chunk counts once per place, under its strongest label ----
 const STRENGTH = ["primary", "scene", "backstory", "passing"];
@@ -151,13 +167,31 @@ const book_places = [...pairs.values()].map(({ book_id, place_key, chunks, chapt
 });
 
 // ---- Output ----
+const stateShapes = feature(atlas, atlas.objects.states).features;
+const countryNames = new Map(Object.values(matches).filter((m) => m.country && m.country_name).map((m) => [m.country, m.country_name]));
+const countryName = (code) => countryNames.get(code) ?? new Intl.DisplayNames(["en"], { type: "region" }).of(code);
+
+/** Applies a correction to a place that's otherwise ready for the app. */
+function correct(place, c) {
+  const { lat, lng, approx, whole, country, ...rest } = place;
+  if (c.kind === "not_real") return { ...rest, states: statesIn(place.canonical), fictional: true, corrected: true };
+  const at = stateShapes.find((s) => geoContains(s, [c.lng, c.lat]))?.properties.name
+    ?? (c.country_code === "US" && stateNames.has(c.admin1) ? c.admin1 : undefined);
+  const abroad = !at && (c.country_code && c.country_code !== "US" ? countryName(c.country_code) : country);
+  return { ...rest, states: at ? [at] : [], fictional: false, lat: c.lat, lng: c.lng, approx: false, corrected: true,
+    ...(abroad && { country: abroad }), ...(c.modern_name && { modern_name: c.modern_name }) };
+}
+
+const rowOf = new Map();
+for (const r of used) if (!rowOf.has(r.place_key)) rowOf.set(r.place_key, r);
 const places = [...new Set(book_places.map((bp) => bp.place_key))].map((key) => {
-  const row = used.find((r) => r.place_key === key);
-  const m = matches[key], ok = verdicts.get(key);
+  const rawKey = key.replace(/@[^@]*$/, "");
+  const row = rowOf.get(rawKey);
+  const m = matches[rawKey], ok = verdicts.get(rawKey);
   let states = statesIn(row.canonical);
   if (!states.length && ok && stateNames.has(m.state)) states = [m.state];
   const name = parse(row.canonical).name;
-  return {
+  const place = {
     place_key: key, name: isVague(name) ? row.place : name, canonical: row.canonical, place_type: row.place_type, states,
     fictional: isVague(row.canonical) && !ok,
     ...(ok && { lat: m.lat, lng: m.lng, approx: ok.approx }),
@@ -165,6 +199,7 @@ const places = [...new Set(book_places.map((bp) => bp.place_key))].map((key) => 
     // Whole states, countries and continents are counted, not drawn as a dot.
     ...(ok && (/^A\.(ADM1|PCL)/.test(m.feature) || /^(Africa|Asia|Europe|North America|South America|Central America)$/i.test(m.matched_name)) && { whole: true }),
   };
+  return fixFor.has(key) ? correct(place, fixFor.get(key)) : place;
 });
 const totals = new Map(bookList.map((b) => [b.book_id, b.chunks_total]));
 const books = [...kept].map((file) => {
@@ -178,6 +213,28 @@ const json = JSON.stringify({ books, places, book_places });
 writeFileSync(new URL("public/data/books.json", root), json + "\n");
 // Book text stays out of git and out of the public build. Only the local dev server reads this file.
 writeFileSync(new URL("data/quotes.json", root), JSON.stringify(quotes) + "\n");
+
+// ---- Training data: the extraction rows each correction covers, with the label they should have had ----
+const placeOf = new Map(places.map((p) => [p.place_key, p]));
+const examples = used.filter((r) => fixFor.has(finalKey(r))).map((r) => {
+  const c = fixFor.get(finalKey(r)), p = placeOf.get(finalKey(r)), m = matches[r.place_key];
+  const name = parse(p.canonical).name || r.place;
+  const region = p.states[0] ? [p.states[0], "USA"] : [c.admin1, p.country].filter(Boolean);
+  return {
+    chunk_id: r.chunk_id, book_id: r.book_id, chapter_no: r.chapter_no, place: r.place, place_type: r.place_type, mention_type: r.mention_type, quote: r.quote,
+    before: { place_key: r.place_key, canonical: r.canonical, lat: m?.lat ?? null, lng: m?.lng ?? null, source: m?.source ?? null, source_id: m?.source_id ?? null },
+    after: c.kind === "not_real" ? { canonical: `${name}, unknown/fictional`, lat: null, lng: null, modern_name: null }
+      : { canonical: [isVague(name) ? r.place : name, ...region].join(", "), lat: c.lat, lng: c.lng, modern_name: c.modern_name ?? null,
+          source: c.source, source_id: c.source_id ?? null, matched_name: c.found_name ?? null },
+    correction: { id: c.id, kind: c.kind, from: c.from, note: c.note ?? null }, human_verified: true,
+  };
+});
+mkdirSync(new URL("data/training/", root), { recursive: true });
+writeFileSync(new URL("data/training/corrections.jsonl", root), examples.map((x) => JSON.stringify(x) + "\n").join(""));
+const usedFixes = new Set(book_places.map((bp) => bp.place_key));
+for (const [key, c] of fixFor) if (!usedFixes.has(key)) console.warn(`Correction ${c.id.slice(0, 8)} has no matching place: ${key}`);
+if (fixFor.size) console.log(`${fixFor.size} corrections applied, ${examples.length} training examples`);
+
 const pts = places.filter((p) => p.lat != null);
 console.log(`${books.length} books (${files.length - kept.size} files skipped), ${places.length} places, ${book_places.length} book/place pairs, ${(json.length / 1e6).toFixed(1)} MB`);
 console.log(`${pts.length} places have a point (${pts.filter((p) => p.approx).length} approximate); ${rows.filter((r) => kept.has(fileOf(r))).length - used.length} foreword/afterword rows dropped`);

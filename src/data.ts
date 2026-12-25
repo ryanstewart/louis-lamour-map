@@ -11,6 +11,10 @@ export interface Place {
   country?: string;
   /** Missing when no trustworthy match was found. Many local and fictional places never will be. */
   lat?: number; lng?: number; approx?: boolean;
+  /** Today's name, when the book uses an older one. */
+  modern_name?: string;
+  /** Fixed by hand through a correction. */
+  corrected?: boolean;
   /** A whole state, country or continent: counted, but not drawn as a dot. */
   whole?: boolean;
 }
@@ -75,6 +79,6 @@ export function visibleMentions(data: Dataset, { passing, backstory, query }: Fi
     if ((m.type === "passing" && !passing) || (m.type === "backstory" && !backstory)) return false;
     if (!q) return true;
     const p = places.get(m.place_key);
-    return [books.get(m.book_id)?.title, p?.name, p?.canonical].some((s) => s?.toLowerCase().includes(q));
+    return [books.get(m.book_id)?.title, p?.name, p?.canonical, p?.modern_name].some((s) => s?.toLowerCase().includes(q));
   });
 }

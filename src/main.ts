@@ -9,6 +9,8 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./style.css";
 import { loadData, visibleMentions, type Book, type Mention, type MentionType, type Place } from "./data";
 import { blank, themes } from "./themes";
+import { el } from "./dom";
+import { isReporting, openReport } from "./report";
 
 // Below STATE_MAX: state counts. Above it: places. Above COVERS_MIN: covers.
 const STATE_MAX = 5.5;
@@ -106,24 +108,24 @@ const hasPoint = (p?: Place): p is Place & { lat: number; lng: number } => p?.la
 /** Drawn as a dot. Whole states and countries are only counted, in the badges. */
 const isDot = (p?: Place): p is Place & { lat: number; lng: number } => hasPoint(p) && !p.whole;
 
-function el(tag: string, className: string, ...children: (Node | string)[]): HTMLElement {
-  const node = document.createElement(tag);
-  node.className = className;
-  node.append(...children);
-  return node;
-}
-
 function mentionRow(m: Mention, showPlace: boolean): HTMLElement {
   const row = el("div", "mention", el("span", `tag ${m.type}`, TYPE_LABELS[m.type]));
   const place = places.get(m.place_key);
   const more = m.chapters.length > 5 ? ` +${m.chapters.length - 5}` : "";
   const where = el("span", "where", [
-    showPlace && place?.name, m.chapters.length && `Ch. ${m.chapters.slice(0, 5).join(", ")}${more}`,
+    showPlace && place?.name, showPlace && place?.modern_name && `now ${place.modern_name}`, m.chapters.length && `Ch. ${m.chapters.slice(0, 5).join(", ")}${more}`,
     showPlace && !hasPoint(place) && "no map point",
     place?.approx && "approximate location",
   ].filter(Boolean).join(" · "));
-  if (place) where.title = place.canonical;
   row.append(where);
+  if (place) {
+    where.title = place.canonical;
+    const fix = el("button", "fix", "Fix");
+    fix.title = `Report a problem with ${place.name}`;
+    fix.setAttribute("aria-label", fix.title);
+    fix.onclick = () => openReport(map, panel, place, books.get(m.book_id), () => { panel.hidden = true; renderPanel(); });
+    row.append(fix);
+  }
   if (m.quote) row.append(el("blockquote", "", m.quote));
   return row;
 }
@@ -131,18 +133,18 @@ function mentionRow(m: Mention, showPlace: boolean): HTMLElement {
 const MENTIONS_SHOWN = 3;
 
 /** What the panel is showing, so it can be redrawn when the filters change. */
-let selection: { title: string; showPlace: boolean; matches: (m: Mention) => boolean } | undefined;
+let selection: { title: string; subtitle?: string; showPlace: boolean; matches: (m: Mention) => boolean } | undefined;
 
 function renderPanel() {
-  if (!selection) return;
-  const { title, showPlace, matches } = selection;
+  if (!selection || isReporting()) return;
+  const { title, subtitle, showPlace, matches } = selection;
   const shown = mentions.filter(matches).sort(byStrength);
   const list = unique(shown); // keeps the order, so main settings come first
   const byBook = Map.groupBy(shown, (m) => m.book_id);
-  const close = el("button", "close", "×") as HTMLButtonElement;
+  const close = el("button", "close", "×");
   close.setAttribute("aria-label", "Close");
   close.onclick = () => { selection = undefined; panel.hidden = true; };
-  panel.replaceChildren(close, el("h2", "", `${title} (${list.length})`), ...list.map((b) => {
+  panel.replaceChildren(close, el("h2", "", `${title} (${list.length})`), ...(subtitle ? [el("p", "subtitle", subtitle)] : []), ...list.map((b) => {
     const rows = byBook.get(b.book_id)!;
     const series = b.series ? [el("div", "series", `${b.series}${b.series_no ? ` #${b.series_no}` : ""}`)] : [];
     const details = el("div", "details", el("strong", "", b.title), ...series,
@@ -171,7 +173,8 @@ function showCountry(name: string) {
 }
 
 function showPlace(id: string) {
-  selection = { title: places.get(id)!.name, showPlace: false, matches: (m) => m.place_key === id };
+  const { name, modern_name } = places.get(id)!;
+  selection = { title: name, subtitle: modern_name && `Known today as ${modern_name}`, showPlace: false, matches: (m) => m.place_key === id };
   renderPanel();
 }
 
@@ -190,7 +193,7 @@ function placeFeatures() {
     type: "FeatureCollection" as const,
     features: data.places.filter(isDot).filter((p) => used.has(p.place_key)).map((p) => ({
       type: "Feature" as const,
-      properties: { place_key: p.place_key, name: p.name, approx: !!p.approx, ...used.get(p.place_key) },
+      properties: { place_key: p.place_key, name: p.name, now: p.modern_name ? `\n(now ${p.modern_name})` : "", approx: !!p.approx, ...used.get(p.place_key) },
       geometry: { type: "Point" as const, coordinates: [p.lng, p.lat] },
     })),
   };
@@ -219,7 +222,8 @@ function addOverlays() {
     paint: { "text-opacity": 0 } });
   map.addLayer({ id: "place-labels", type: "symbol", source: "places", minzoom: STATE_MAX,
     layout: {
-      "text-field": ["case", ["has", "point_count"], ["to-string", clusterBookCount as any], ["get", "name"]],
+      "text-field": ["case", ["has", "point_count"], ["format", ["to-string", clusterBookCount as any], {}],
+        ["format", ["get", "name"], {}, ["get", "now"], { "font-scale": 0.85 }]],
       "text-font": ["Noto Sans Regular"], "text-size": 12,
       "text-offset": ["case", ["has", "point_count"], ["literal", [0, 0]], ["literal", [0, 1.4]]],
     },
@@ -298,6 +302,7 @@ function drawMarkers() {
 map.on("style.load", addOverlays);
 map.on("moveend", drawMarkers);
 map.on("click", "places", async (e) => {
+  if (isReporting()) return; // the click is choosing a spot
   const f = e.features![0] as any;
   if (f.properties.cluster) {
     const zoom = await (map.getSource("places") as GeoJSONSource).getClusterExpansionZoom(f.properties.cluster_id);
