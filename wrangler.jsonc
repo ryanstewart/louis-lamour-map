@@ -1,0 +1,6 @@
+{
+  // Cloudflare Workers, static files only: serves the output of `npm run build`.
+  "name": "louis-lamour-map",
+  "compatibility_date": "2026-06-01",
+  "assets": { "directory": "./dist" }
+}

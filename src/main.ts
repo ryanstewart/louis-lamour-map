@@ -36,11 +36,7 @@ const foldOptions = () => { options.open = !phone.matches; };
 foldOptions();
 phone.addEventListener("change", foldOptions);
 
-for (const [id, t] of Object.entries(themes)) {
-  const option = new Option(t.label, id);
-  option.disabled = !!t.disabled;
-  select.add(option);
-}
+for (const [id, t] of Object.entries(themes)) select.add(new Option(t.label, id));
 
 const status = $("status");
 /** Loads a theme's style, or reports the failure and returns undefined. */
@@ -60,7 +56,7 @@ async function loadTheme(id: string) {
 const hashParams = () => new URLSearchParams(location.hash.slice(1));
 function themeFromUrl(): string {
   const id = hashParams().get("theme") ?? "";
-  return Object.hasOwn(themes, id) && !themes[id].disabled ? id : "frontier";
+  return Object.hasOwn(themes, id) ? id : "frontier";
 }
 function saveTheme(id: string) {
   const parts = location.hash.slice(1).split("&").filter((p) => p && !p.startsWith("theme="));

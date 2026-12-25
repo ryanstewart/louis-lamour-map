@@ -2,7 +2,6 @@ import type { StyleSpecification, LayerSpecification } from "maplibre-gl";
 
 const OFM = "https://tiles.openfreemap.org";
 const DEM = "pmtiles://https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/mapterhorn/mapterhorn/planet.pmtiles";
-const key: string = import.meta.env.VITE_ARCGIS_KEY ?? "";
 
 async function ofm(name: string): Promise<StyleSpecification> {
   const res = await fetch(`${OFM}/styles/${name}`);
@@ -58,21 +57,6 @@ function withHillshade(style: StyleSpecification, exaggeration: number): StyleSp
   };
 }
 
-function satellite(): StyleSpecification {
-  return {
-    version: 8,
-    glyphs: `${OFM}/fonts/{fontstack}/{range}.pbf`,
-    sources: {
-      imagery: {
-        type: "raster", tileSize: 256,
-        tiles: [`https://ibasemaps-api.arcgis.com/arcgis/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}?token=${key}`],
-        attribution: "Powered by Esri | Source: Esri, Vantor, Earthstar Geographics, and the GIS User Community",
-      },
-    },
-    layers: [{ id: "imagery", type: "raster", source: "imagery" }],
-  };
-}
-
 /** Plain background, so the books still show when a base map can't be loaded. */
 export const blank: StyleSpecification = {
   version: 8,
@@ -81,10 +65,9 @@ export const blank: StyleSpecification = {
   layers: [{ id: "background", type: "background", paint: { "background-color": "#e9e2d0" } }],
 };
 
-export const themes: Record<string, { label: string; load: () => Promise<StyleSpecification>; disabled?: boolean }> = {
+export const themes: Record<string, { label: string; load: () => Promise<StyleSpecification> }> = {
   frontier: { label: "Frontier (RDR2-inspired)", load: async () => withHillshade(frontier(await ofm("liberty")), 0.35) },
   minimal: { label: "Minimal", load: () => ofm("positron") },
   road: { label: "Road", load: () => ofm("liberty") },
   terrain: { label: "Terrain", load: async () => withHillshade(await ofm("liberty"), 0.6) },
-  satellite: { label: key ? "Satellite" : "Satellite (needs API key)", load: async () => satellite(), disabled: !key },
 };

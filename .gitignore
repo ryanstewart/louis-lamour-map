@@ -9,3 +9,4 @@ dist
 /data/quotes.json
 /data/app_sample/*.json
 /data/app_sample/*.jsonl
+.wrangler

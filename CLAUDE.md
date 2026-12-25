@@ -25,7 +25,11 @@ MapLibre GL JS, TypeScript, Vite. Static site, no backend. OpenStreetMap vector 
 - Places can have no coordinates. `whole` places (states, countries) are counted in badges, not drawn as dots
 - Map counts use main and scene unless passing or backstory is ticked
 
+## Hosting
+Cloudflare Workers static assets (wrangler.jsonc), deployed from GitHub `main`. The site is public.
+
 ## Open items
+- Satellite theme: removed for now, because it needed an ArcGIS key
 - Minimal theme: waiting on the owner's reference pictures (currently stock Positron)
 - Frontier theme: first pass recolor; needs original textures, fonts and icons (no game assets)
 - Places outside the US get country badges but no shading
