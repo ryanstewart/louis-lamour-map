@@ -17,7 +17,7 @@ export const addCorrection = (c) => appendFileSync(file, JSON.stringify(c) + "\n
 export const rebuild = () => execFileSync(process.execPath, [`${root}scripts/build-data.mjs`], { cwd: root, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" });
 
 function show(c) {
-  const at = c.lat == null ? "" : `\n    to: ${c.found_name ?? "a spot picked on the map"} (${c.lat}, ${c.lng})  http://localhost:5173/#map=10/${c.lat}/${c.lng}`;
+  const at = c.lat == null ? "" : `\n    to: ${c.found_name ?? (c.source === "coordinates" ? "typed coordinates" : "a spot picked on the map")} (${c.lat}, ${c.lng})  http://localhost:5173/#map=10/${c.lat}/${c.lng}`;
   console.log(`${c.id.slice(0, 8)}  ${c.canonical}${c.book_id ? `  [only ${c.book_id}]` : ""}\n    ${KINDS[c.kind]}${c.modern_name ? `: now ${c.modern_name}` : ""}${at}${c.note ? `\n    note: ${c.note}` : ""}`);
 }
 
