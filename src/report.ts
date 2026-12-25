@@ -2,6 +2,7 @@
 import * as maplibregl from "maplibre-gl";
 import { checkCorrection, KINDS, needsPoint, type Correction, type Kind } from "./corrections";
 import { describeSpot, searchPlaces, type FoundPlace } from "./geocode";
+import { formatLatLng, parseCoordinates, westernTwin, type LatLng } from "./coordinates";
 import type { Book, Place } from "./data";
 import { el } from "./dom";
 
@@ -40,13 +41,14 @@ export function openReport(map: maplibregl.Map, panel: HTMLElement, place: Place
   const modernField = field("Name today", modern);
   const location = el("fieldset", "", el("legend", "", "Where is it?"),
     el("div", "search-row", query, find), results,
-    el("p", "hint", "Or click the right spot on the map. You can drag the pin."), chosen,
+    el("p", "hint", "You can paste GPS coordinates or a map link here too. Or click the right spot on the map, and drag the pin to adjust it."), chosen,
     credit);
-  query.setAttribute("aria-label", "Search for the right place");
+  query.placeholder = "Place name or coordinates";
+  query.setAttribute("aria-label", "Place name or coordinates");
 
   function setSpot(next: Spot, label: string) {
     spot = next;
-    chosen.textContent = `Chosen: ${label} (${next.lat!.toFixed(3)}, ${next.lng!.toFixed(3)})`;
+    chosen.textContent = `Chosen: ${label} (${formatLatLng(next as LatLng)})`;
     if (!marker) {
       marker = new maplibregl.Marker({ color: "#1f6f8b", draggable: true });
       marker.on("dragend", () => pickOnMap(marker!.getLngLat()));
@@ -59,32 +61,59 @@ export function openReport(map: maplibregl.Map, panel: HTMLElement, place: Place
     modern.value = f.name;
     map.flyTo({ center: [f.lng, f.lat], zoom: Math.max(map.getZoom(), 9) });
   }
-  async function pickOnMap(at: maplibregl.LngLat) {
-    const mine = ++pick, { lat, lng } = at.wrap();
-    setSpot({ lat, lng, source: "map" }, "spot on the map");
+  /** Uses an exact point, then looks up what's nearby to fill in the state or country. */
+  async function choosePoint({ lat, lng }: LatLng, source: "map" | "coordinates", label: string) {
+    const mine = ++pick;
+    setSpot({ lat, lng, source }, label);
     const near = await describeSpot(lat, lng);
     if (near && mine === pick) {
-      setSpot({ lat, lng, source: "map", admin1: near.admin1, country_code: near.country_code }, `near ${near.name}`);
+      setSpot({ lat, lng, source, admin1: near.admin1, country_code: near.country_code }, `near ${near.name}`);
     }
+  }
+  const pickOnMap = (at: maplibregl.LngLat) => {
+    results.querySelector(".picked")?.classList.remove("picked");
+    return choosePoint(at.wrap(), "map", "spot on the map");
+  };
+
+  /** A row in the results list. */
+  function option(title: string, detail: string, use: () => void) {
+    const b = el("button", "result", el("strong", "", title), el("span", "", detail));
+    b.type = "button";
+    b.onclick = () => {
+      results.querySelector(".picked")?.classList.remove("picked");
+      b.classList.add("picked");
+      use();
+    };
+    return b;
+  }
+  function offerPoint(point: LatLng, detail: string) {
+    return option(`Use ${formatLatLng(point)}`, detail, () => {
+      void choosePoint(point, "coordinates", "these coordinates");
+      map.flyTo({ center: [point.lng, point.lat], zoom: Math.max(map.getZoom(), 9) });
+    });
   }
   const onMapClick = (e: maplibregl.MapMouseEvent) => { if (needsPoint(kind())) void pickOnMap(e.lngLat); };
 
   async function runSearch() {
     if (!query.value.trim()) return;
+    const point = parseCoordinates(query.value);
+    if (point === "invalid") {
+      results.replaceChildren(/^https?:/i.test(query.value.trim())
+        ? "There are no coordinates in that link. Short links hide them: open it, then copy the full address or the coordinates."
+        : "Those look like coordinates, but they don't add up. Try a form like 35.687, -105.938 or 35°41'13\"N 105°56'16\"W.");
+      return;
+    }
+    if (point) {
+      const west = westernTwin(query.value, point);
+      results.replaceChildren(offerPoint(point, west ? "As typed: east of Greenwich, in Asia" : "Set the location to exactly this point"),
+        ...(west ? [offerPoint(west, "West, in North America. Is the minus sign missing?")] : []));
+      return;
+    }
     find.disabled = true;
     results.replaceChildren("Searching…");
     try {
       const { found, failed } = await searchPlaces(query.value.trim());
-      results.replaceChildren(...found.map((f) => {
-        const b = el("button", "result", el("strong", "", f.name), el("span", "", f.detail));
-        b.type = "button";
-        b.onclick = () => {
-          results.querySelector(".picked")?.classList.remove("picked");
-          b.classList.add("picked");
-          choose(f);
-        };
-        return b;
-      }));
+      results.replaceChildren(...found.map((f) => option(f.name, f.detail, () => choose(f))));
       if (failed) results.append(el("p", "hint", "Some search services didn't answer, so this may be incomplete."));
       else if (!found.length) results.replaceChildren("Nothing found. Try another spelling, or click the map.");
     } catch {

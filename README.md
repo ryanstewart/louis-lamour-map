@@ -14,7 +14,7 @@ The raw extraction files are not in git, so a fresh clone uses the built file as
 
 ## Fixing places
 
-Click **Fix** next to any place. On the local dev server the fix applies right away. On the public site it's stored for review:
+Click **Fix** next to any place. Search by name, paste GPS coordinates or a map link, or click the map. On the local dev server the fix applies right away. On the public site it's stored for review:
 
     npx wrangler login                     # once
     npm run corrections -- pull            # fetch new reports

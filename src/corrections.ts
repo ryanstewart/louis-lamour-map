@@ -19,8 +19,8 @@ export interface Correction {
   /** Today's name, for a renamed place. The map keeps the book's name. */
   modern_name?: string;
   lat?: number; lng?: number;
-  /** Where the point came from: a search result, or a click on the map. */
-  source?: "usgs" | "openstreetmap" | "geonames" | "map";
+  /** Where the point came from: a search result, typed coordinates, or a click on the map. */
+  source?: "usgs" | "openstreetmap" | "geonames" | "coordinates" | "map";
   source_id?: string; found_name?: string; admin1?: string; country_code?: string;
   note?: string;
 }
@@ -56,7 +56,7 @@ export function checkCorrection(input: unknown): Correction | string {
   if (needsPoint(kind)) {
     const lat = number("lat", 90), lng = number("lng", 180);
     if (lat === undefined || lng === undefined) return "Pick the right spot from the search, or on the map.";
-    Object.assign(out, { lat, lng, source: ["usgs", "openstreetmap", "geonames"].includes(raw.source as string) ? raw.source : "map" });
+    Object.assign(out, { lat, lng, source: ["usgs", "openstreetmap", "geonames", "coordinates"].includes(raw.source as string) ? raw.source : "map" });
     for (const [key, max] of [["source_id", 40], ["found_name", 200], ["admin1", 100]] as const) {
       const v = text(key, max);
       if (v) out[key] = v;
