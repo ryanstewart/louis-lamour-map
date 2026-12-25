@@ -3,6 +3,7 @@
 //   data/book_places.json      book list with chunk totals
 //   data/places.json           gazetteer matches by place_key
 //   data/book_fixes.json       hand edits: titles, and editions to leave out
+//   data/covers.json           Open Library cover number for each book
 //   data/corrections.jsonl     place corrections; the accepted ones win over everything else
 // Also writes data/training/corrections.jsonl: every raw mention an accepted correction covers, before and after.
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
@@ -17,6 +18,7 @@ const rows = read("data/place_mentions.jsonl").split("\n").filter(Boolean).map((
 const bookList = JSON.parse(read("data/book_places.json")).books;
 const matches = JSON.parse(read("data/places.json")).places;
 const fixes = JSON.parse(read("data/book_fixes.json"));
+const covers = JSON.parse(read("data/covers.json"));
 
 // Same state names as the map's shapes, so the two always line up.
 const atlas = createRequire(import.meta.url)("us-atlas/states-10m.json");
@@ -209,7 +211,8 @@ const totals = new Map(bookList.map((b) => [b.book_id, b.chunks_total]));
 const books = [...kept].map((file) => {
   const { title, series, series_no } = describe(file);
   const { book_id } = rows.find((r) => fileOf(r) === file);
-  return { book_id, title, series, series_no, chunks_total: totals.get(book_id), chunks_labeled: totals.get(book_id) };
+  if (covers[book_id] === undefined) console.warn(`covers.json: no entry for "${book_id}"`);
+  return { book_id, title, series, series_no, ...(covers[book_id] && { cover: covers[book_id] }), chunks_total: totals.get(book_id), chunks_labeled: totals.get(book_id) };
 }).sort((a, b) => a.title.localeCompare(b.title));
 if (new Set(books.map((b) => b.book_id)).size !== books.length) throw new Error("Two kept files share a book_id");
 

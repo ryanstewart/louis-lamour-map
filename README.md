@@ -24,6 +24,11 @@ Click **Fix** next to any place. Search by name, paste GPS coordinates or a map 
 Then commit `data/corrections.jsonl` and `public/data/books.json`. `npm run data` also writes `data/training/corrections.jsonl`
 with the before and after of every affected mention.
 
+## Book covers
+
+Covers load from [Open Library](https://openlibrary.org/dev/docs/api/covers). To change one, find a better cover there, put its number in
+`data/covers.json`, and run `npm run data`. `null` shows a plain rectangle.
+
 ## Hosting
 
 Cloudflare Workers serves `dist/` as a static site, set up in `wrangler.jsonc`.

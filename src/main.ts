@@ -15,6 +15,7 @@ import { isReporting, openReport } from "./report";
 // Below STATE_MAX: state counts. Above it: places. Above COVERS_MIN: covers.
 const STATE_MAX = 5.5;
 const COVERS_MIN = 8;
+const BIG_COVERS_MIN = 10;
 
 maplibregl.setWorkerUrl(workerUrl);
 maplibregl.addProtocol("pmtiles", new Protocol().tile);
@@ -82,19 +83,27 @@ let markers: maplibregl.Marker[] = [];
 const unique = (ms: Mention[]): Book[] =>
   [...new Set(ms.map((m) => m.book_id))].map((id) => books.get(id)!).filter(Boolean);
 
+const coverUrl = (id: number) => `https://covers.openlibrary.org/b/id/${id}-M.jpg`;
+// Loaded covers are kept, so the ones on the map don't blink when it redraws after a move.
+const loadedCovers = new Map<number, HTMLImageElement>();
+const failedCovers = new Set<number>();
+
+/** The cover image over a rectangle with initials, which shows while it loads or if there isn't one. */
 function cover(book: Book): HTMLElement {
-  if (book.cover) {
-    const img = document.createElement("img");
-    img.className = "cover";
-    img.src = book.cover;
-    img.alt = book.title;
-    return img;
-  }
-  const div = document.createElement("div");
-  div.className = "cover";
-  div.textContent = book.title.split(" ").pop()!.slice(0, 2);
-  div.title = book.title;
-  return div;
+  const box = el("div", "cover", book.title.split(" ").pop()!.slice(0, 2));
+  box.title = book.title;
+  const id = book.cover;
+  if (!id || failedCovers.has(id)) return box;
+  const img = document.createElement("img");
+  img.alt = "";
+  img.decoding = loadedCovers.has(id) ? "sync" : "async";
+  img.loading = loadedCovers.has(id) ? "eager" : "lazy"; // a state's panel can list 100 books
+  img.onload = () => { img.classList.add("loaded"); loadedCovers.set(id, img); };
+  img.onerror = () => { failedCovers.add(id); img.remove(); };
+  img.src = coverUrl(id);
+  if (img.complete && img.naturalWidth) img.classList.add("loaded");
+  box.append(img);
+  return box;
 }
 
 // Strongest first: this is also the sort order in the panel.
@@ -280,6 +289,7 @@ function drawMarkers() {
   markers.forEach((m) => m.remove());
   markers = [];
   const zoom = map.getZoom();
+  map.getContainer().classList.toggle("close-up", zoom >= BIG_COVERS_MIN);
   if (zoom < STATE_MAX) {
     for (const [country, b] of countryBooks) {
       addMarker(el("div", "count abroad", String(b.size)), countryPoints.get(country)!, () => showCountry(country));

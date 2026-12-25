@@ -1,7 +1,9 @@
 export type MentionType = "main" | "scene" | "backstory" | "passing";
 
 export interface Book {
-  book_id: string; title: string; series?: string | null; series_no?: number | null; cover?: string;
+  book_id: string; title: string; series?: string | null; series_no?: number | null; 
+  /** Cover number at covers.openlibrary.org. */
+  cover?: number;
   chunks_total: number; chunks_labeled: number;
 }
 export interface Place {

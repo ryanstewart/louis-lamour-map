@@ -18,6 +18,8 @@ MapLibre GL JS, TypeScript, Vite. Static site, no backend. OpenStreetMap vector 
 - data/place_mentions.jsonl, book_places.json, places.json: full extraction output and gazetteer matches.
   Gitignored: they exist only on the owner's machine, so `npm run data` only works there
 - data/book_fixes.json: hand edits by source file: titles, and files to skip (duplicate editions etc.)
+- data/covers.json: Open Library cover number per book. Images load from covers.openlibrary.org, not from this repo;
+  their covers API is for showing covers on sites, not bulk download: https://openlibrary.org/dev/docs/api/covers
 - data/app_sample/HANDOFF.md: the label rubric and row formats
 - `npm run data` (scripts/build-data.mjs) builds public/data/books.json. It recounts from the raw mentions,
   drops forewords/afterwords, merges place name variants, and keeps only trustworthy gazetteer matches.
