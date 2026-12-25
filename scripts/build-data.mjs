@@ -178,7 +178,11 @@ function correct(place, c) {
   const at = stateShapes.find((s) => geoContains(s, [c.lng, c.lat]))?.properties.name
     ?? (c.country_code === "US" && stateNames.has(c.admin1) ? c.admin1 : undefined);
   const abroad = !at && (c.country_code && c.country_code !== "US" ? countryName(c.country_code) : country);
-  return { ...rest, states: at ? [at] : [], fictional: false, lat: c.lat, lng: c.lng, approx: false, corrected: true,
+  // Rewrite the full name only when it disagrees with where the place turned out to be.
+  const agrees = !isVague(place.canonical) && (at ? statesIn(place.canonical).includes(at) : abroad && place.canonical.includes(abroad));
+  const region = at ? [at, "USA"] : [c.admin1, abroad];
+  const canonical = agrees ? place.canonical : [...new Set([place.name, ...region].filter(Boolean))].join(", ");
+  return { ...rest, canonical, states: at ? [at] : [], fictional: false, lat: c.lat, lng: c.lng, approx: false, corrected: true,
     ...(abroad && { country: abroad }), ...(c.modern_name && { modern_name: c.modern_name }) };
 }
 
