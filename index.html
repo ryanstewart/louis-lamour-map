@@ -3,16 +3,21 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Browse Louis L'Amour books by the places they're set." />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>L'Amour Book Map</title>
   </head>
   <body>
     <div id="map"></div>
     <div id="controls">
-      <label>Theme <select id="theme"></select></label>
-      <label><input type="checkbox" id="passing" /> Include passing mentions</label>
-      <label><input type="checkbox" id="backstory" /> Include backstory</label>
-      <input type="search" id="search" placeholder="Search book or place" />
-      <button type="button" id="unplaced"></button>
+      <input type="search" id="search" placeholder="Search book or place" aria-label="Search book or place" />
+      <details id="options" open>
+        <summary>Theme and filters</summary>
+        <label>Theme <select id="theme"></select></label>
+        <label><input type="checkbox" id="passing" /> Include passing mentions</label>
+        <label><input type="checkbox" id="backstory" /> Include backstory</label>
+        <button type="button" id="unplaced"></button>
+      </details>
       <p id="status" role="status" hidden></p>
     </div>
     <aside id="panel" hidden></aside>

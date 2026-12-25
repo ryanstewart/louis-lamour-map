@@ -28,6 +28,13 @@ const backstory = $<HTMLInputElement>("backstory");
 const unplaced = $<HTMLButtonElement>("unplaced");
 const search = $<HTMLInputElement>("search");
 const panel = $("panel");
+const options = $<HTMLDetailsElement>("options");
+
+// Phones start with the options folded away; wider screens always show them.
+const phone = window.matchMedia("(max-width: 640px)");
+const foldOptions = () => { options.open = !phone.matches; };
+foldOptions();
+phone.addEventListener("change", foldOptions);
 
 for (const [id, t] of Object.entries(themes)) {
   const option = new Option(t.label, id);
@@ -320,6 +327,7 @@ window.addEventListener("hashchange", () => {
   switchTheme();
 });
 unplaced.onclick = () => {
+  foldOptions();
   selection = { title: "No map point", showPlace: true, matches: (m) => !hasPoint(places.get(m.place_key)) };
   renderPanel();
 };
