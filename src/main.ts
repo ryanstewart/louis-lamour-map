@@ -71,6 +71,7 @@ const map = new maplibregl.Map({
 map.addControl(new maplibregl.NavigationControl(), "bottom-left");
 
 let mentions: Mention[] = [];
+let byPlace = new Map<string, Mention[]>();
 let markers: maplibregl.Marker[] = [];
 
 const unique = (ms: Mention[]): Book[] =>
@@ -99,6 +100,8 @@ const TYPE_ORDER = Object.keys(TYPE_LABELS) as MentionType[];
 const byStrength = (a: Mention, b: Mention) =>
   TYPE_ORDER.indexOf(a.type) - TYPE_ORDER.indexOf(b.type) || b.n_primary - a.n_primary || b.n_scene - a.n_scene;
 const hasPoint = (p?: Place): p is Place & { lat: number; lng: number } => p?.lat != null && p.lng != null;
+/** Drawn as a dot. Whole states and countries are only counted, in the badges. */
+const isDot = (p?: Place): p is Place & { lat: number; lng: number } => hasPoint(p) && !p.whole;
 
 function el(tag: string, className: string, ...children: (Node | string)[]): HTMLElement {
   const node = document.createElement(tag);
@@ -114,12 +117,15 @@ function mentionRow(m: Mention, showPlace: boolean): HTMLElement {
   const where = el("span", "where", [
     showPlace && place?.name, m.chapters.length && `Ch. ${m.chapters.slice(0, 5).join(", ")}${more}`,
     showPlace && !hasPoint(place) && "no map point",
+    place?.approx && "approximate location",
   ].filter(Boolean).join(" · "));
   if (place) where.title = place.canonical;
   row.append(where);
   if (m.quote) row.append(el("blockquote", "", m.quote));
   return row;
 }
+
+const MENTIONS_SHOWN = 3;
 
 /** What the panel is showing, so it can be redrawn when the filters change. */
 let selection: { title: string; showPlace: boolean; matches: (m: Mention) => boolean } | undefined;
@@ -129,9 +135,24 @@ function renderPanel() {
   const { title, showPlace, matches } = selection;
   const shown = mentions.filter(matches).sort(byStrength);
   const list = unique(shown); // keeps the order, so main settings come first
-  panel.replaceChildren(el("h2", "", `${title} (${list.length})`), ...list.map((b) =>
-    el("div", "book", cover(b), el("div", "details", el("strong", "", b.title),
-      ...shown.filter((m) => m.book_id === b.book_id).map((m) => mentionRow(m, showPlace))))));
+  const byBook = Map.groupBy(shown, (m) => m.book_id);
+  const close = el("button", "close", "×") as HTMLButtonElement;
+  close.setAttribute("aria-label", "Close");
+  close.onclick = () => { selection = undefined; panel.hidden = true; };
+  panel.replaceChildren(close, el("h2", "", `${title} (${list.length})`), ...list.map((b) => {
+    const rows = byBook.get(b.book_id)!;
+    const series = b.series ? [el("div", "series", `${b.series}${b.series_no ? ` #${b.series_no}` : ""}`)] : [];
+    const details = el("div", "details", el("strong", "", b.title), ...series,
+      ...rows.slice(0, MENTIONS_SHOWN).map((m) => mentionRow(m, showPlace)));
+    const rest = rows.slice(MENTIONS_SHOWN);
+    if (rest.length) {
+      const more = el("details", "more", el("summary", "", `${rest.length} more`));
+      // Built on first open: a state can have hundreds of these.
+      more.addEventListener("toggle", () => more.append(...rest.map((m) => mentionRow(m, showPlace))), { once: true });
+      details.append(more);
+    }
+    return el("div", "book", cover(b), details);
+  }));
   if (!list.length) panel.append("No books match the current filters.");
   panel.hidden = false;
 }
@@ -141,14 +162,16 @@ function showState(name: string) {
   renderPanel();
 }
 
+function showCountry(name: string) {
+  selection = { title: name, showPlace: true, matches: (m) => places.get(m.place_key)?.country === name };
+  renderPanel();
+}
+
 function showPlace(id: string) {
   selection = { title: places.get(id)!.name, showPlace: false, matches: (m) => m.place_key === id };
   renderPanel();
 }
 
-const inState = (name: string) => {
-  return unique(mentions.filter((m) => places.get(m.place_key)?.states.includes(name)));
-};
 
 // Each place carries a 1 for every book that uses it. A cluster keeps the max per book, so a
 // book found at several of its places counts once, and the sum is the number of different books.
@@ -162,9 +185,9 @@ function placeFeatures() {
   for (const m of mentions) used.set(m.place_key, { ...used.get(m.place_key), [bookFlag(m.book_id)]: 1 });
   return {
     type: "FeatureCollection" as const,
-    features: data.places.filter(hasPoint).filter((p) => used.has(p.place_key)).map((p) => ({
+    features: data.places.filter(isDot).filter((p) => used.has(p.place_key)).map((p) => ({
       type: "Feature" as const,
-      properties: { place_key: p.place_key, name: p.name, ...used.get(p.place_key) },
+      properties: { place_key: p.place_key, name: p.name, approx: !!p.approx, ...used.get(p.place_key) },
       geometry: { type: "Point" as const, coordinates: [p.lng, p.lat] },
     })),
   };
@@ -181,8 +204,9 @@ function addOverlays() {
   map.addLayer({ id: "state-line", type: "line", source: "states",
     paint: { "line-color": "#7a3b1d", "line-width": 1, "line-opacity": 0.5 } });
   map.addLayer({ id: "places", type: "circle", source: "places", minzoom: STATE_MAX,
-    paint: { "circle-color": "#7a3b1d", "circle-radius": ["case", ["has", "point_count"], 16, 7],
-             "circle-stroke-color": "#fffdf7", "circle-stroke-width": 2 } });
+    paint: { "circle-color": ["case", ["==", ["get", "approx"], true], "#c79a72", "#7a3b1d"], "circle-radius": ["case", ["has", "point_count"], 16, 7],
+             // Lighter dot with a dark ring: the location is approximate.
+             "circle-stroke-color": ["case", ["==", ["get", "approx"], true], "#7a3b1d", "#fffdf7"], "circle-stroke-width": 2 } });
   // Invisible text on each dot. MapLibre places labels from the top layer down and drops any
   // that collide, so this hides the base map's own label for the same town.
   map.addLayer({ id: "place-label-mask", type: "symbol", source: "places", minzoom: STATE_MAX,
@@ -198,50 +222,78 @@ function addOverlays() {
     },
     paint: { "text-color": ["case", ["has", "point_count"], "#ffffff", "#2b2118"],
              "text-halo-color": "#fffdf7", "text-halo-width": ["case", ["has", "point_count"], 0, 1.5] } });
-  render();
+  applyFilters();
 }
 
-function render() {
-  mentions = visibleMentions(data, { passing: passing.checked, backstory: backstory.checked, query: search.value });
-  const missing = new Set(mentions.map((m) => m.place_key).filter((k) => !hasPoint(places.get(k))));
-  unplaced.textContent = `Places with no map point (${missing.size})`;
-  (map.getSource("places") as GeoJSONSource | undefined)?.setData(placeFeatures());
+/** Where each country's badge goes: the country's own point, or the middle of its places. */
+const countryPoints = new Map<string, [number, number]>();
+for (const [country, list] of Map.groupBy(data.places.filter(hasPoint).filter((p) => p.country), (p) => p.country!)) {
+  const own = list.filter((p) => p.whole && p.name === country);
+  const from = own.length ? own : list;
+  const mean = (get: (p: (typeof list)[number]) => number) => from.reduce((sum, p) => sum + get(p), 0) / from.length;
+  countryPoints.set(country, [mean((p) => p.lng), mean((p) => p.lat)]);
+}
 
+let stateBooks = new Map<string, Set<string>>();
+let countryBooks = new Map<string, Set<string>>();
+
+/** Recounts everything. Runs when a filter or the theme changes. */
+function applyFilters() {
+  mentions = visibleMentions(data, { passing: passing.checked, backstory: backstory.checked, query: search.value });
+  byPlace = Map.groupBy(mentions, (m) => m.place_key);
+  stateBooks = new Map();
+  countryBooks = new Map();
+  const add = (map: Map<string, Set<string>>, key: string, book: string) =>
+    map.set(key, (map.get(key) ?? new Set()).add(book));
+  for (const m of mentions) {
+    const p = places.get(m.place_key);
+    p?.states.forEach((state) => add(stateBooks, state, m.book_id));
+    if (p?.country) add(countryBooks, p.country, m.book_id);
+  }
+  const missing = [...byPlace.keys()].filter((k) => !hasPoint(places.get(k))).length;
+  unplaced.textContent = `Places with no map point (${missing.toLocaleString()})`;
+
+  (map.getSource("places") as GeoJSONSource | undefined)?.setData(placeFeatures());
+  if (map.getLayer("state-fill")) {
+    // Shade relative to the busiest state, so the differences stay visible at any count.
+    const most = Math.max(1, ...[...stateBooks.values()].map((b) => b.size));
+    const steps = [...stateBooks].flatMap(([name, b]) => [name, 0.1 + 0.5 * (b.size / most)]);
+    map.setPaintProperty("state-fill", "fill-opacity", (steps.length ? ["match", ["get", "name"], ...steps, 0] : 0) as any);
+  }
+  drawMarkers();
+}
+
+function addMarker(element: HTMLElement, at: [number, number], onclick: () => void, options = {}) {
+  element.onclick = onclick;
+  markers.push(new maplibregl.Marker({ element, ...options }).setLngLat(at).addTo(map));
+}
+
+/** Badges when zoomed out, covers when zoomed in. Runs after every move. */
+function drawMarkers() {
   markers.forEach((m) => m.remove());
   markers = [];
   const zoom = map.getZoom();
-  const opacity: any[] = ["match", ["get", "name"]];
-
-  for (const f of states.features) {
-    const name: string = f.properties.name;
-    const list = inState(name);
-    if (!list.length) continue;
-    opacity.push(name, Math.min(0.15 + list.length * 0.1, 0.6));
-    if (zoom >= STATE_MAX) continue;
-    const el = document.createElement("div");
-    el.className = "count";
-    el.textContent = String(list.length);
-    el.onclick = () => showState(name);
-    markers.push(new maplibregl.Marker({ element: el }).setLngLat(geoCentroid(f)).addTo(map));
+  if (zoom < STATE_MAX) {
+    for (const [country, b] of countryBooks) {
+      addMarker(el("div", "count abroad", String(b.size)), countryPoints.get(country)!, () => showCountry(country));
+    }
+    for (const f of states.features) {
+      const b = stateBooks.get(f.properties.name);
+      if (b) addMarker(el("div", "count", String(b.size)), geoCentroid(f), () => showState(f.properties.name));
+    }
   }
-  if (map.getLayer("state-fill")) {
-    map.setPaintProperty("state-fill", "fill-opacity", (opacity.length > 2 ? [...opacity, 0] : 0) as any);
-  }
-
   if (zoom < COVERS_MIN) return;
-  for (const p of data.places.filter(hasPoint)) {
-    const list = unique(mentions.filter((m) => m.place_key === p.place_key));
-    if (!list.length || !map.getBounds().contains([p.lng, p.lat])) continue;
-    const el = document.createElement("div");
-    el.className = "stack";
-    el.append(...list.slice(0, 3).map(cover));
-    el.onclick = () => showPlace(p.place_key);
-    markers.push(new maplibregl.Marker({ element: el, anchor: "bottom", offset: [0, -10] }).setLngLat([p.lng, p.lat]).addTo(map));
+  const bounds = map.getBounds();
+  for (const [key, list] of byPlace) {
+    const p = places.get(key);
+    if (!isDot(p) || !bounds.contains([p.lng, p.lat])) continue;
+    addMarker(el("div", "stack", ...unique(list).slice(0, 3).map(cover)), [p.lng, p.lat], () => showPlace(key),
+      { anchor: "bottom", offset: [0, -10] });
   }
 }
 
 map.on("style.load", addOverlays);
-map.on("moveend", render);
+map.on("moveend", drawMarkers);
 map.on("click", "places", async (e) => {
   const f = e.features![0] as any;
   if (f.properties.cluster) {
@@ -271,5 +323,5 @@ unplaced.onclick = () => {
   selection = { title: "No map point", showPlace: true, matches: (m) => !hasPoint(places.get(m.place_key)) };
   renderPanel();
 };
-passing.onchange = backstory.onchange = search.oninput = () => { render(); renderPanel(); };
+passing.onchange = backstory.onchange = search.oninput = () => { applyFilters(); renderPanel(); };
 if (map.isStyleLoaded()) addOverlays();

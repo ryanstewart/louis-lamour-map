@@ -7,8 +7,12 @@ export interface Book {
 export interface Place {
   place_key: string; name: string; canonical: string; place_type: string;
   states: string[]; fictional: boolean;
-  /** Missing until the place is matched to coordinates. Some never will be. */
-  lat?: number; lng?: number; match_quality?: string;
+  /** Set for places outside the US. */
+  country?: string;
+  /** Missing when no trustworthy match was found. Many local and fictional places never will be. */
+  lat?: number; lng?: number; approx?: boolean;
+  /** A whole state, country or continent: counted, but not drawn as a dot. */
+  whole?: boolean;
 }
 /** How many of a book's chunks use a place in each way. */
 export interface BookPlace {
@@ -23,12 +27,14 @@ export interface Dataset { books: Book[]; places: Place[]; mentions: Mention[] }
 // Guesses to tune on real data. A place is a main setting if it's primary in at least
 // MAIN_MIN chunks and MAIN_SHARE of the book's labeled chunks, up to MAIN_CAP per book.
 export const MAIN_MIN = 2;
-export const MAIN_SHARE = 0.1;
+// (Only a quarter of chunks have any primary place, so 10% left most books with no main setting.)
+export const MAIN_SHARE = 0.05;
 export const MAIN_CAP = 5;
 
 export function deriveMentions(books: Book[], bookPlaces: BookPlace[]): Mention[] {
+  const byBook = Map.groupBy(bookPlaces, (bp) => bp.book_id);
   return books.flatMap((book) => {
-    const own = bookPlaces.filter((bp) => bp.book_id === book.book_id);
+    const own = byBook.get(book.book_id) ?? [];
     const needed = Math.max(MAIN_MIN, Math.ceil(MAIN_SHARE * book.chunks_labeled));
     const main = new Set(own.filter((bp) => bp.n_primary >= needed)
       .sort((a, b) => b.n_primary - a.n_primary || b.n_scene - a.n_scene).slice(0, MAIN_CAP));

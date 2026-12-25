@@ -18,3 +18,8 @@ body { font: 14px/1.4 system-ui, sans-serif; }
 .tag.main { background: #7a3b1d; color: #fff; }
 .tag.scene { background: #ead9bd; }
 .tag.backstory { border-style: dashed; }
+.count.abroad { background: #4f6b6a; min-width: 24px; height: 24px; font-size: 12px; }
+.series { font-size: 12px; color: #6b5a48; }
+.more { margin-top: 6px; }
+.more summary { cursor: pointer; font-size: 12px; color: #7a3b1d; }
+.close { float: right; border: 0; background: none; font-size: 20px; line-height: 1; cursor: pointer; color: inherit; }
