@@ -130,11 +130,18 @@ function mentionRow(m: Mention, showPlace: boolean): HTMLElement {
   const row = el("div", "mention", el("span", `tag ${m.type}`, TYPE_LABELS[m.type]));
   const place = places.get(m.place_key);
   const more = m.chapters.length > 5 ? ` +${m.chapters.length - 5}` : "";
+  // A place with a point is a button that flies there; the rest are plain text.
+  const jump = showPlace && hasPoint(place) ? el("button", "jump", place.name) : undefined;
+  if (jump && hasPoint(place)) {
+    jump.title = `Show ${place.name} on the map`;
+    jump.onclick = () => jumpTo(place);
+  }
   const where = el("span", "where", [
-    showPlace && place?.name, showPlace && place?.modern_name && `now ${place.modern_name}`, m.chapters.length && `Ch. ${m.chapters.slice(0, 5).join(", ")}${more}`,
+    showPlace && !jump && place?.name, showPlace && place?.modern_name && `now ${place.modern_name}`, m.chapters.length && `Ch. ${m.chapters.slice(0, 5).join(", ")}${more}`,
     showPlace && !hasPoint(place) && "no map point",
     place?.approx && "approximate location",
   ].filter(Boolean).join(" · "));
+  if (jump) row.append(jump);
   row.append(where);
   if (place) {
     where.title = place.canonical;
@@ -154,6 +161,8 @@ const MENTIONS_SHOWN = 3;
 let selection: { title: string; subtitle?: string; showPlace: boolean; book?: string; matches: (m: Mention) => boolean } | undefined;
 
 function renderPanel() {
+  ring?.remove(); // it marks a place in the old list
+  ring = undefined;
   if (!selection || isReporting()) return;
   const { title, subtitle, showPlace, book, matches } = selection;
   const rowsShown = book ? Infinity : MENTIONS_SHOWN;
@@ -162,7 +171,7 @@ function renderPanel() {
   const byBook = Map.groupBy(shown, (m) => m.book_id);
   const close = el("button", "close", "×");
   close.setAttribute("aria-label", "Close");
-  close.onclick = () => { selection = undefined; panel.hidden = true; };
+  close.onclick = () => { selection = undefined; panel.hidden = true; ring?.remove(); };
   panel.replaceChildren(close, el("h2", "", book ? title : `${title} (${list.length})`), ...(subtitle ? [el("p", "subtitle", subtitle)] : []), ...list.map((b) => {
     const rows = byBook.get(b.book_id)!;
     const series = b.series ? [el("div", "series", `${b.series}${b.series_no ? ` #${b.series_no}` : ""}`)] : [];
@@ -221,9 +230,34 @@ function showAllBooks(query = searchBefore) {
   onlyBook = undefined;
   search.value = query;
   saveToUrl("book");
-  if (selection?.book) { selection = undefined; if (!isReporting()) panel.hidden = true; }
+  if (selection?.book) { selection = undefined; ring?.remove(); if (!isReporting()) panel.hidden = true; }
   applyFilters();
   renderPanel();
+}
+
+/** How much of the map the controls and the panel cover, in pixels. */
+function covered() {
+  const controls = $("controls"), open = !panel.hidden;
+  return phone.matches
+    ? { top: controls.offsetHeight + 8, bottom: open ? panel.offsetHeight : 0, left: 0, right: 0 }
+    : { top: 0, bottom: 0, left: controls.offsetWidth + 10, right: open ? panel.offsetWidth + 10 : 0 };
+}
+
+let ring: maplibregl.Marker | undefined;
+/** Flies to a place and rings it, leaving the list open. */
+function jumpTo(place: Place & { lat: number; lng: number }) {
+  const c = covered();
+  ring?.remove();
+  ring = undefined;
+  if (!place.whole) {
+    ring = new maplibregl.Marker({ element: el("div", "ring") }).setLngLat([place.lng, place.lat]).addTo(map);
+  }
+  map.flyTo({
+    center: [place.lng, place.lat],
+    zoom: place.whole ? 5 : Math.max(map.getZoom(), 9),
+    offset: [(c.left - c.right) / 2, (c.top - c.bottom) / 2], // the middle of the part you can see
+    maxDuration: 3000,
+  });
 }
 
 /** Moves the map to hold all of the book's dots, clear of the panels. */
@@ -231,10 +265,8 @@ function fitBook() {
   const bounds = new maplibregl.LngLatBounds();
   for (const key of byPlace.keys()) { const p = places.get(key); if (isDot(p)) bounds.extend([p.lng, p.lat]); }
   if (bounds.isEmpty()) return;
-  const controls = $("controls"), open = !panel.hidden;
-  const padding = phone.matches
-    ? { top: controls.offsetHeight + 30, bottom: (open ? panel.offsetHeight : 0) + 40, left: 40, right: 40 }
-    : { top: 50, bottom: 60, left: controls.offsetWidth + 40, right: (open ? panel.offsetWidth : 0) + 50 };
+  const c = covered();
+  const padding = { top: c.top + 40, bottom: c.bottom + 45, left: c.left + 40, right: c.right + 40 };
   map.fitBounds(bounds, { padding, maxZoom: 10 });
 }
 

@@ -58,6 +58,12 @@ body { font: 14px/1.4 system-ui, sans-serif; }
 .book-title:hover { text-decoration: underline; }
 .cover.clickable { cursor: pointer; }
 
+.jump { margin-left: 6px; padding: 0; border: 0; background: none; font: inherit; font-size: 12px; font-weight: 600; text-align: left; text-decoration: underline; text-underline-offset: 2px; color: #7a3b1d; cursor: pointer; }
+.ring { width: 30px; height: 30px; box-sizing: border-box; border: 3px solid #1f6f8b; border-radius: 50%; pointer-events: none; }
+.ring::after { content: ""; position: absolute; inset: -3px; border: 3px solid #1f6f8b; border-radius: 50%; animation: ping 1.2s ease-out 4; opacity: 0; }
+@keyframes ping { from { transform: scale(1); opacity: 0.8; } to { transform: scale(2.4); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .ring::after { animation: none; } }
+
 /* Fixing a place */
 .fix { margin-left: 6px; padding: 0 6px; border: 0; background: none; font: inherit; font-size: 12px; text-decoration: underline; color: #1f6f8b; cursor: pointer; }
 .subtitle { margin: -4px 0 10px; color: #6b5a48; }
@@ -87,5 +93,6 @@ body { font: 14px/1.4 system-ui, sans-serif; }
 
 @media (max-width: 640px) {
   .fix { padding: 8px; }
+  .jump { padding: 8px 0; font-size: 14px; }
   .report input:not([type="radio"]), .report textarea { font-size: 16px; }
 }

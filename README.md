@@ -14,7 +14,8 @@ The raw extraction files are not in git, so a fresh clone uses the built file as
 
 ## Showing one book
 
-Click a cover on the map, or a book in the side panel, to see only that book's places. Click a dot to see every book set there.
+Click a cover on the map, or a book in the side panel, to see only that book's places. Click a dot to see every book set there,
+or a place name in the panel to fly to it.
 The choice is in the URL (`&book=hondo`), so a link opens the same view.
 
 ## Fixing places
