@@ -47,6 +47,17 @@ body { font: 14px/1.4 system-ui, sans-serif; }
   .maplibregl-ctrl-bottom-left { display: none; } /* the map credits need the room, and phones can pinch */
 }
 
+/* Showing one book */
+#only-book { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; padding: 8px; border-radius: 6px; background: #ead9bd; }
+#only-book[hidden] { display: none; }
+#only-book div { flex: 1 0 100%; }
+#only-count { display: block; font-size: 12px; color: #6b5a48; }
+#only-book button { font: inherit; font-size: 13px; padding: 4px 10px; border: 1px solid #7a3b1d; border-radius: 6px; background: #fffdf7; color: #7a3b1d; cursor: pointer; }
+#only-book button:disabled { opacity: 0.5; cursor: default; }
+.book-title { display: block; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; text-align: left; color: inherit; cursor: pointer; }
+.book-title:hover { text-decoration: underline; }
+.cover.clickable { cursor: pointer; }
+
 /* Fixing a place */
 .fix { margin-left: 6px; padding: 0 6px; border: 0; background: none; font: inherit; font-size: 12px; text-decoration: underline; color: #1f6f8b; cursor: pointer; }
 .subtitle { margin: -4px 0 10px; color: #6b5a48; }

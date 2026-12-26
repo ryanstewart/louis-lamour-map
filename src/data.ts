@@ -71,14 +71,15 @@ export async function loadData(): Promise<Dataset> {
   return { books, places, mentions: deriveMentions(books, book_places) };
 }
 
-export interface Filters { passing: boolean; backstory: boolean; query: string }
+export interface Filters { passing: boolean; backstory: boolean; query: string; /** Only this book_id. Overrides the search text. */ book?: string }
 
-export function visibleMentions(data: Dataset, { passing, backstory, query }: Filters): Mention[] {
+export function visibleMentions(data: Dataset, { passing, backstory, query, book }: Filters): Mention[] {
   const q = query.trim().toLowerCase();
   const books = new Map(data.books.map((b) => [b.book_id, b]));
   const places = new Map(data.places.map((p) => [p.place_key, p]));
   return data.mentions.filter((m) => {
     if ((m.type === "passing" && !passing) || (m.type === "backstory" && !backstory)) return false;
+    if (book) return m.book_id === book;
     if (!q) return true;
     const p = places.get(m.place_key);
     return [books.get(m.book_id)?.title, p?.name, p?.canonical, p?.modern_name].some((s) => s?.toLowerCase().includes(q));

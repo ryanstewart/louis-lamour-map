@@ -12,6 +12,11 @@ The raw extraction files are not in git, so a fresh clone uses the built file as
 
 `npm run dev` shows book quotes if `data/quotes.json` exists. `npm run build` makes the public site in `dist/`, without quotes.
 
+## Showing one book
+
+Click a cover on the map, or a book in the side panel, to see only that book's places. Click a dot to see every book set there.
+The choice is in the URL (`&book=hondo`), so a link opens the same view.
+
 ## Fixing places
 
 Click **Fix** next to any place. Search by name, paste GPS coordinates or a map link, or click the map. On the local dev server the fix applies right away. On the public site it's stored for review:

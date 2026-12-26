@@ -11,6 +11,11 @@
     <div id="map"></div>
     <div id="controls">
       <input type="search" id="search" placeholder="Search book or place" aria-label="Search book or place" />
+      <div id="only-book" hidden>
+        <div><strong id="only-title"></strong><span id="only-count"></span></div>
+        <button type="button" id="only-fit">Zoom to fit</button>
+        <button type="button" id="only-clear">Show all books</button>
+      </div>
       <details id="options" open>
         <summary>Theme and filters</summary>
         <label>Theme <select id="theme"></select></label>

@@ -55,15 +55,20 @@ async function loadTheme(id: string) {
   }
 }
 
-// The URL looks like #map=6.5/37.3/-5.5&theme=road. MapLibre keeps the "map" part up to date.
+// The URL looks like #map=6.5/37.3/-5.5&theme=road&book=hondo. MapLibre keeps the "map" part up to date.
 const hashParams = () => new URLSearchParams(location.hash.slice(1));
 function themeFromUrl(): string {
   const id = hashParams().get("theme") ?? "";
   return Object.hasOwn(themes, id) ? id : "frontier";
 }
-function saveTheme(id: string) {
-  const parts = location.hash.slice(1).split("&").filter((p) => p && !p.startsWith("theme="));
-  history.replaceState(history.state, "", `#${[...parts, `theme=${id}`].join("&")}`);
+function bookFromUrl(): string | undefined {
+  const id = hashParams().get("book") ?? "";
+  return books.has(id) ? id : undefined;
+}
+function saveToUrl(key: "theme" | "book", value?: string) {
+  const parts = location.hash.slice(1).split("&").filter((p) => p && !p.startsWith(`${key}=`));
+  if (value) parts.push(`${key}=${value}`);
+  history.replaceState(history.state, "", `#${parts.join("&")}`);
 }
 select.value = themeFromUrl();
 
@@ -75,6 +80,10 @@ const map = new maplibregl.Map({
   zoom: 3.8,
 });
 map.addControl(new maplibregl.NavigationControl(), "bottom-left");
+
+/** The one book being shown, if any. */
+let onlyBook = bookFromUrl();
+let searchBefore = "";
 
 let mentions: Mention[] = [];
 let byPlace = new Map<string, Mention[]>();
@@ -142,32 +151,39 @@ function mentionRow(m: Mention, showPlace: boolean): HTMLElement {
 const MENTIONS_SHOWN = 3;
 
 /** What the panel is showing, so it can be redrawn when the filters change. */
-let selection: { title: string; subtitle?: string; showPlace: boolean; matches: (m: Mention) => boolean } | undefined;
+let selection: { title: string; subtitle?: string; showPlace: boolean; book?: string; matches: (m: Mention) => boolean } | undefined;
 
 function renderPanel() {
   if (!selection || isReporting()) return;
-  const { title, subtitle, showPlace, matches } = selection;
+  const { title, subtitle, showPlace, book, matches } = selection;
+  const rowsShown = book ? Infinity : MENTIONS_SHOWN;
   const shown = mentions.filter(matches).sort(byStrength);
   const list = unique(shown); // keeps the order, so main settings come first
   const byBook = Map.groupBy(shown, (m) => m.book_id);
   const close = el("button", "close", "×");
   close.setAttribute("aria-label", "Close");
   close.onclick = () => { selection = undefined; panel.hidden = true; };
-  panel.replaceChildren(close, el("h2", "", `${title} (${list.length})`), ...(subtitle ? [el("p", "subtitle", subtitle)] : []), ...list.map((b) => {
+  panel.replaceChildren(close, el("h2", "", book ? title : `${title} (${list.length})`), ...(subtitle ? [el("p", "subtitle", subtitle)] : []), ...list.map((b) => {
     const rows = byBook.get(b.book_id)!;
     const series = b.series ? [el("div", "series", `${b.series}${b.series_no ? ` #${b.series_no}` : ""}`)] : [];
-    const details = el("div", "details", el("strong", "", b.title), ...series,
-      ...rows.slice(0, MENTIONS_SHOWN).map((m) => mentionRow(m, showPlace)));
-    const rest = rows.slice(MENTIONS_SHOWN);
+    const name = book ? [] : [el("button", "book-title", b.title)];
+    const image = cover(b);
+    if (!book) {
+      for (const n of [...name, image]) { n.title = `Show only ${b.title}`; n.onclick = () => showBook(b.book_id); }
+      image.classList.add("clickable");
+    }
+    const details = el("div", "details", ...name, ...series,
+      ...rows.slice(0, rowsShown).map((m) => mentionRow(m, showPlace)));
+    const rest = rows.slice(rowsShown);
     if (rest.length) {
       const more = el("details", "more", el("summary", "", `${rest.length} more`));
       // Built on first open: a state can have hundreds of these.
       more.addEventListener("toggle", () => more.append(...rest.map((m) => mentionRow(m, showPlace))), { once: true });
       details.append(more);
     }
-    return el("div", "book", cover(b), details);
+    return el("div", "book", image, details);
   }));
-  if (!list.length) panel.append("No books match the current filters.");
+  if (!list.length) panel.append(book ? "No places match the current filters. Try including passing mentions or backstory." : "No books match the current filters.");
   panel.hidden = false;
 }
 
@@ -187,6 +203,40 @@ function showPlace(id: string) {
   renderPanel();
 }
 
+/** Shows one book's places and hides everything else. */
+function showBook(id: string) {
+  if (!onlyBook) searchBefore = search.value;
+  onlyBook = id;
+  search.value = "";
+  selectBook(id);
+  saveToUrl("book", id);
+  applyFilters();
+  renderPanel();
+  panel.scrollTop = 0;
+}
+function selectBook(id: string) {
+  selection = { title: books.get(id)!.title, showPlace: true, book: id, matches: (m) => m.book_id === id };
+}
+function showAllBooks(query = searchBefore) {
+  onlyBook = undefined;
+  search.value = query;
+  saveToUrl("book");
+  if (selection?.book) { selection = undefined; if (!isReporting()) panel.hidden = true; }
+  applyFilters();
+  renderPanel();
+}
+
+/** Moves the map to hold all of the book's dots, clear of the panels. */
+function fitBook() {
+  const bounds = new maplibregl.LngLatBounds();
+  for (const key of byPlace.keys()) { const p = places.get(key); if (isDot(p)) bounds.extend([p.lng, p.lat]); }
+  if (bounds.isEmpty()) return;
+  const controls = $("controls"), open = !panel.hidden;
+  const padding = phone.matches
+    ? { top: controls.offsetHeight + 30, bottom: (open ? panel.offsetHeight : 0) + 40, left: 40, right: 40 }
+    : { top: 50, bottom: 60, left: controls.offsetWidth + 40, right: (open ? panel.offsetWidth : 0) + 50 };
+  map.fitBounds(bounds, { padding, maxZoom: 10 });
+}
 
 // Each place carries a 1 for every book that uses it. A cluster keeps the max per book, so a
 // book found at several of its places counts once, and the sum is the number of different books.
@@ -255,7 +305,7 @@ let countryBooks = new Map<string, Set<string>>();
 
 /** Recounts everything. Runs when a filter or the theme changes. */
 function applyFilters() {
-  mentions = visibleMentions(data, { passing: passing.checked, backstory: backstory.checked, query: search.value });
+  mentions = visibleMentions(data, { passing: passing.checked, backstory: backstory.checked, query: search.value, book: onlyBook });
   byPlace = Map.groupBy(mentions, (m) => m.place_key);
   stateBooks = new Map();
   countryBooks = new Map();
@@ -269,11 +319,25 @@ function applyFilters() {
   const missing = [...byPlace.keys()].filter((k) => !hasPoint(places.get(k))).length;
   unplaced.textContent = `Places with no map point (${missing.toLocaleString()})`;
 
-  (map.getSource("places") as GeoJSONSource | undefined)?.setData(placeFeatures());
+  $("only-book").hidden = !onlyBook;
+  if (onlyBook) {
+    const dots = [...byPlace.keys()].filter((k) => isDot(places.get(k))).length;
+    $("only-title").textContent = `Only ${books.get(onlyBook)!.title}`;
+    $("only-count").textContent = `${dots} ${dots === 1 ? "place" : "places"} on the map`;
+    $<HTMLButtonElement>("only-fit").disabled = !dots;
+  }
+
+  const source = map.getSource("places") as GeoJSONSource | undefined;
+  if (source) {
+    // For one book, draw every place at every zoom: a cluster could only ever say "1".
+    source.setClusterOptions({ cluster: !onlyBook, clusterRadius: 45, clusterMaxZoom: COVERS_MIN - 1 });
+    source.setData(placeFeatures());
+    for (const id of ["places", "place-label-mask", "place-labels"]) map.setLayerZoomRange(id, onlyBook ? 0 : STATE_MAX, 24);
+  }
   if (map.getLayer("state-fill")) {
     // Shade relative to the busiest state, so the differences stay visible at any count.
     const most = Math.max(1, ...[...stateBooks.values()].map((b) => b.size));
-    const steps = [...stateBooks].flatMap(([name, b]) => [name, 0.1 + 0.5 * (b.size / most)]);
+    const steps = [...stateBooks].flatMap(([name, b]) => [name, onlyBook ? 0.2 : 0.1 + 0.5 * (b.size / most)]);
     map.setPaintProperty("state-fill", "fill-opacity", (steps.length ? ["match", ["get", "name"], ...steps, 0] : 0) as any);
   }
   drawMarkers();
@@ -290,6 +354,7 @@ function drawMarkers() {
   markers = [];
   const zoom = map.getZoom();
   map.getContainer().classList.toggle("close-up", zoom >= BIG_COVERS_MIN);
+  if (onlyBook) return; // the dots say it all: every badge would be 1 and every cover the same
   if (zoom < STATE_MAX) {
     for (const [country, b] of countryBooks) {
       addMarker(el("div", "count abroad", String(b.size)), countryPoints.get(country)!, () => showCountry(country));
@@ -304,7 +369,13 @@ function drawMarkers() {
   for (const [key, list] of byPlace) {
     const p = places.get(key);
     if (!isDot(p) || !bounds.contains([p.lng, p.lat])) continue;
-    addMarker(el("div", "stack", ...unique(list).slice(0, 3).map(cover)), [p.lng, p.lat], () => showPlace(key),
+    const covers = unique(list).slice(0, 3).map((b) => {
+      const c = cover(b);
+      c.title = `Show only ${b.title}`;
+      c.onclick = (e) => { e.stopPropagation(); showBook(b.book_id); };
+      return c;
+    });
+    addMarker(el("div", "stack", ...covers), [p.lng, p.lat], () => showPlace(key),
       { anchor: "bottom", offset: [0, -10] });
   }
 }
@@ -328,11 +399,13 @@ async function switchTheme() {
   // Skip if another theme was picked while this one was loading.
   if (!style || select.value !== id) return;
   map.setStyle(style, { diff: false });
-  saveTheme(id);
+  saveToUrl("theme", id);
 }
 select.onchange = switchTheme;
 // Back, forward, or a link pasted into this tab.
 window.addEventListener("hashchange", () => {
+  const book = bookFromUrl();
+  if (book !== onlyBook) book ? showBook(book) : showAllBooks();
   if (themeFromUrl() === select.value) return;
   select.value = themeFromUrl();
   switchTheme();
@@ -342,5 +415,13 @@ unplaced.onclick = () => {
   selection = { title: "No map point", showPlace: true, matches: (m) => !hasPoint(places.get(m.place_key)) };
   renderPanel();
 };
-passing.onchange = backstory.onchange = search.oninput = () => { applyFilters(); renderPanel(); };
+passing.onchange = backstory.onchange = () => { applyFilters(); renderPanel(); };
+search.oninput = () => {
+  if (onlyBook) return showAllBooks(search.value); // a new search is over all books
+  applyFilters();
+  renderPanel();
+};
+$("only-clear").onclick = () => showAllBooks();
+$("only-fit").onclick = fitBook;
 if (map.isStyleLoaded()) addOverlays();
+if (onlyBook) { selectBook(onlyBook); applyFilters(); renderPanel(); }
