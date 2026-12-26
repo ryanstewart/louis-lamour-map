@@ -67,6 +67,36 @@ async function searchGeoNames(name: string, state?: string): Promise<FoundPlace[
     source: "geonames", source_id: String(r.id), admin1: r.admin1, country_code: r.country_code }));
 }
 
+/** GeoNames' own public record, which covers every feature but comes as XML. Undefined if the ID doesn't exist. */
+async function geoNamesRecord(id: string) {
+  const res = await fetch(`https://sws.geonames.org/${id}/about.rdf`, { signal: AbortSignal.timeout(10_000) });
+  if (res.status === 404) return undefined;
+  if (!res.ok) throw new Error(`geonames.org answered ${res.status}`);
+  const xml = new DOMParser().parseFromString(await res.text(), "text/xml");
+  const tag = (name: string) => xml.getElementsByTagNameNS("*", name)[0];
+  const name = tag("name")?.textContent, lat = parseFloat(tag("lat")?.textContent ?? ""), lng = parseFloat(tag("long")?.textContent ?? "");
+  if (!name || Number.isNaN(lat) || Number.isNaN(lng)) return undefined;
+  return { name, lat, lng, country_code: tag("countryCode")?.textContent ?? undefined,
+    parent: tag("parentADM1")?.getAttribute("rdf:resource")?.match(/\d+/)?.[0] };
+}
+
+/** One GeoNames place by its ID. Throws if the lookup failed, which includes most unknown IDs. */
+export async function lookUpGeoName(id: string): Promise<FoundPlace | undefined> {
+  const quick = (n: string) => getJson(`https://geocoding-api.open-meteo.com/v1/get?language=en&id=${n}`).catch(() => undefined);
+  const r = await quick(id);
+  if (r?.name && typeof r.latitude === "number") {
+    return { name: r.name, lat: r.latitude, lng: r.longitude, detail: join(r.admin2, r.admin1, r.country), source: "geonames", source_id: id,
+      admin1: r.admin1, country_code: r.country_code };
+  }
+  const record = await geoNamesRecord(id);
+  if (!record) return undefined;
+  const { parent, ...place } = record;
+  const admin1: string | undefined = !parent || parent === id ? undefined
+    : (await quick(parent))?.name ?? (await geoNamesRecord(parent).catch(() => undefined))?.name;
+  const country = place.country_code && new Intl.DisplayNames(["en"], { type: "region" }).of(place.country_code);
+  return { ...place, admin1, detail: join(admin1, country), source: "geonames", source_id: id };
+}
+
 // Layers of the USGS service: towns, landforms, streams, other water, crossings, and historical places.
 const USGS_LAYERS = [3, 5, 6, 7, 10, 12];
 async function searchUsgs(name: string, state?: string): Promise<FoundPlace[]> {

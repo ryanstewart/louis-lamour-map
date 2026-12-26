@@ -1,8 +1,9 @@
 // The "Fix this place" form. It takes over the side panel, so the map stays usable for picking a spot.
 import * as maplibregl from "maplibre-gl";
 import { checkCorrection, KINDS, needsPoint, type Correction, type Kind } from "./corrections";
-import { describeSpot, searchPlaces, type FoundPlace } from "./geocode";
+import { describeSpot, lookUpGeoName, searchPlaces, type FoundPlace } from "./geocode";
 import { formatLatLng, parseCoordinates, westernTwin, type LatLng } from "./coordinates";
+import { isGeoNamesLink, parseGeoNamesId } from "./geonames";
 import type { Book, Place } from "./data";
 import { el } from "./dom";
 
@@ -11,6 +12,7 @@ type Spot = Pick<Correction, "lat" | "lng" | "source" | "source_id" | "found_nam
 let closeForm: (() => void) | undefined;
 export const isReporting = () => !!closeForm;
 
+const join = (...parts: string[]) => parts.filter(Boolean).join(" · ");
 function field(label: string, control: HTMLElement): HTMLElement {
   return el("label", "field", el("span", "", label), control);
 }
@@ -41,7 +43,7 @@ export function openReport(map: maplibregl.Map, panel: HTMLElement, place: Place
   const modernField = field("Name today", modern);
   const location = el("fieldset", "", el("legend", "", "Where is it?"),
     el("div", "search-row", query, find), results,
-    el("p", "hint", "You can paste GPS coordinates or a map link here too. Or click the right spot on the map, and drag the pin to adjust it."), chosen,
+    el("p", "hint", "You can also paste GPS coordinates, a map link, or a GeoNames ID or link. Or click the right spot on the map, and drag the pin to adjust it."), chosen,
     credit);
   query.placeholder = "Place name or coordinates";
   query.setAttribute("aria-label", "Place name or coordinates");
@@ -60,6 +62,34 @@ export function openReport(map: maplibregl.Map, panel: HTMLElement, place: Place
     setSpot({ lat: f.lat, lng: f.lng, source: f.source, source_id: f.source_id, found_name: f.name, admin1: f.admin1, country_code: f.country_code }, f.name);
     modern.value = f.name;
     map.flyTo({ center: [f.lng, f.lat], zoom: Math.max(map.getZoom(), 9) });
+  }
+  /** Fills the form from one GeoNames record. If its name isn't the book's, it's offered as today's name. */
+  async function useGeoName(id: string) {
+    const mine = ++pick;
+    find.disabled = true;
+    results.replaceChildren("Looking up GeoNames…");
+    try {
+      const f = await lookUpGeoName(id);
+      if (mine !== pick) { results.replaceChildren(); return; } // a spot was picked on the map meanwhile
+      if (!f) { results.replaceChildren(`GeoNames has no place with the ID ${id}.`); return; }
+      const use = () => {
+        choose(f);
+        const plain = (s: string) => s.normalize("NFD").toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+        if (kind() !== "wrong_location" || plain(f.name) === plain(place.name)) return;
+        form.querySelector<HTMLInputElement>("input[value=renamed]")!.checked = true;
+        refresh();
+        results.append(el("p", "hint", `The name is different, so this will show as "${place.name} (now ${f.name})". To fix only the location, choose "${KINDS.wrong_location}" above.`));
+      };
+      const row = option(f.name, join(f.detail, `GeoNames ${id}`), () => { results.querySelector(".hint")?.remove(); use(); });
+      results.replaceChildren(row);
+      row.classList.add("picked");
+      use();
+    } catch {
+      // GeoNames' "not found" answer is blocked by the browser (no CORS header), so it can't be told from an outage.
+      results.replaceChildren(`Couldn't get GeoNames ${id}. Check the ID, or try again in a moment.`);
+    } finally {
+      find.disabled = false;
+    }
   }
   /** Uses an exact point, then looks up what's nearby to fill in the state or country. */
   async function choosePoint({ lat, lng }: LatLng, source: "map" | "coordinates", label: string) {
@@ -96,6 +126,12 @@ export function openReport(map: maplibregl.Map, panel: HTMLElement, place: Place
 
   async function runSearch() {
     if (!query.value.trim()) return;
+    const id = parseGeoNamesId(query.value);
+    if (id) return useGeoName(id);
+    if (isGeoNamesLink(query.value)) {
+      results.replaceChildren("That GeoNames link isn't for one place. Open the place there, then copy its address, like geonames.org/5490263.");
+      return;
+    }
     const point = parseCoordinates(query.value);
     if (point === "invalid") {
       results.replaceChildren(/^https?:/i.test(query.value.trim())
@@ -122,6 +158,8 @@ export function openReport(map: maplibregl.Map, panel: HTMLElement, place: Place
     find.disabled = false;
   }
   find.onclick = runSearch;
+  // Pasting a whole ID or link is enough: no need to press Search.
+  query.onpaste = () => setTimeout(() => { if (parseGeoNamesId(query.value)) void runSearch(); });
   query.onkeydown = (e) => { if (e.key === "Enter") { e.preventDefault(); void runSearch(); } };
 
   const form = el("form", "report");

@@ -20,7 +20,8 @@ The choice is in the URL (`&book=hondo`), so a link opens the same view.
 
 ## Fixing places
 
-Click **Fix** next to any place. Search by name, paste GPS coordinates or a map link, or click the map. On the local dev server the fix applies right away. On the public site it's stored for review:
+Click **Fix** next to any place. Search by name, paste GPS coordinates or a map link, or click the map.
+Paste a GeoNames ID or geonames.org link to fill in the name and coordinates. On the local dev server the fix applies right away. On the public site it's stored for review:
 
     npx wrangler login                     # once
     npm run corrections -- pull            # fetch new reports
