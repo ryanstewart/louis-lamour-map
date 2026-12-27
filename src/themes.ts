@@ -1,5 +1,6 @@
 import type { StyleSpecification, LayerSpecification } from "maplibre-gl";
 import { peakNames, topographic } from "./topographic";
+import { ink } from "./ink";
 import { withRoutes } from "./trails";
 
 const OFM = "https://tiles.openfreemap.org";
@@ -72,7 +73,7 @@ export const blank: StyleSpecification = {
 
 export const themes: Record<string, { label: string; load: () => Promise<StyleSpecification> }> = {
   frontier: { label: "Frontier (RDR2-inspired)", load: async () => withHillshade(frontier(await ofm("liberty")), 0.35) },
-  minimal: { label: "Minimal", load: () => ofm("positron") },
+  minimal: { label: "Minimal", load: ink },
   road: { label: "Road", load: () => ofm("liberty") },
   terrain: { label: "Terrain", load: async () => topographic(await ofm("liberty")) },
   trails: { label: "Historic Trails", load: async () => withRoutes("trails", await topographic(await ofm("liberty"))) },

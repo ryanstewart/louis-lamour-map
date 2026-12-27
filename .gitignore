@@ -13,3 +13,6 @@ dist
 .wrangler
 # USGS place names (160 MB of downloads) and the evidence used to match against them.
 /data/gnis/
+
+# The owner's reference photos: they carry GPS positions, and the maps in them are copyrighted.
+/assets/

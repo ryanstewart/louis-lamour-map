@@ -11,6 +11,8 @@ MapLibre GL JS, TypeScript, Vite. Static site, no backend. OpenStreetMap vector 
 - src/themes.ts: one loader per theme
 - src/topographic.ts: the Terrain theme. Contours are traced in the browser by maplibre-contour from Mapterhorn elevation tiles;
   canyon, ridge, spring and small lake names come from the USGS names service (US only) for the area on screen
+- src/ink.ts: the Minimal theme: black ink on cream, after Alan McKnight's maps in the books. Built from scratch, not from a base style.
+  Fonts are Tinos and Arimo (@fontsource, OFL), loaded through the style's font-faces. Overlay colors for it are in addOverlays in main.ts
 - src/data.ts: data types and filtering
 - src/trails.ts: the Historic Trails and Exploration themes: Terrain plus routes, legend and popups. Trail names, dates and colors are here
 - src/expeditions.ts: names, dates and colors for the Exploration theme, grouped by country
@@ -38,6 +40,7 @@ MapLibre GL JS, TypeScript, Vite. Static site, no backend. OpenStreetMap vector 
 - Goodnight-Loving and Bozeman aren't published by the Park Service: they're hand-drawn through known points in that script, marked approx
 - `npm run expeditions` (scripts/build-expeditions.mjs) builds public/data/expeditions.json for the Exploration theme.
   Lewis and Clark and Anza are copied from trails.json. The rest are drawn through the stops listed in scripts/expeditions.mjs, all approx
+- `npm run ranges` (scripts/build-ranges.mjs) builds public/data/ranges.json, the range names on the Minimal theme
 
 ## Corrections
 - Fixes made on the local dev server are saved to data/corrections.jsonl as accepted, and the map data is rebuilt
@@ -60,7 +63,6 @@ Cloudflare Workers static assets (wrangler.jsonc), deployed from GitHub `main`. 
 
 ## Open items
 - Satellite theme: removed for now, because it needed an ArcGIS key
-- Minimal theme: waiting on the owner's reference pictures (currently stock Positron)
 - Frontier theme: first pass recolor; needs original textures, fonts and icons (no game assets)
 - Places outside the US get country badges but no shading
 @HANDOFF.md

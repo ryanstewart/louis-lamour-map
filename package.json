@@ -14,11 +14,14 @@
     "data": "node scripts/build-data.mjs",
     "corrections": "node scripts/corrections.mjs",
     "trails": "node scripts/build-trails.mjs",
+    "ranges": "node scripts/build-ranges.mjs",
     "gnis": "node scripts/match-gnis.mjs",
     "gnis:check": "node scripts/check-gnis.mjs",
     "expeditions": "node scripts/build-expeditions.mjs"
   },
   "dependencies": {
+    "@fontsource/arimo": "^6.0.1",
+    "@fontsource/tinos": "^6.0.1",
     "d3-geo": "^3.1.2",
     "maplibre-contour": "^0.2.0",
     "maplibre-gl": "^6.23.1",

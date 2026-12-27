@@ -15,10 +15,10 @@ import type contourLibrary from "maplibre-contour";
 
 type DemSource = InstanceType<typeof contourLibrary.DemSource>;
 
-const DEM_TILES = "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp";
-const DEM_CREDIT = '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>';
-const DEM_MAX = 14; // the US has this much detail; the contours fall back where a region doesn't
-const FEET = 3.28084;
+export const DEM_TILES = "https://tiles.mapterhorn.com/{z}/{x}/{y}.webp";
+export const DEM_CREDIT = '<a href="https://mapterhorn.com/attribution">© Mapterhorn</a>';
+export const DEM_MAX = 14; // the US has this much detail; the contours fall back where a region doesn't
+export const FEET = 3.28084;
 
 /** Feet between contour lines at each zoom: [every line, the heavier labeled lines]. */
 export const CONTOURS: Record<number, [number, number]> = {
@@ -37,8 +37,8 @@ const TINTS: [number, string][] = [
 ];
 
 let demSource: Promise<DemSource> | undefined;
-/** Loaded only when the Terrain theme is first used. */
-function contourSource() {
+/** Loaded only when a theme with contours is first used. */
+export function contourSource() {
   demSource ??= import("maplibre-contour").then(({ default: contour }) => {
     const source = new contour.DemSource({ url: DEM_TILES, encoding: "terrarium", maxzoom: DEM_MAX, sparse: true, worker: true });
     source.setupMaplibre(maplibregl);

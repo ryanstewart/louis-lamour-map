@@ -2,7 +2,7 @@ import * as maplibregl from "maplibre-gl";
 import type { GeoJSONSource } from "maplibre-gl";
 import { Protocol } from "pmtiles";
 import { feature } from "topojson-client";
-import { geoCentroid } from "d3-geo";
+import { geoCentroid, geoContains } from "d3-geo";
 import statesTopo from "us-atlas/states-10m.json";
 import "maplibre-gl/dist/maplibre-gl.css";
 import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
@@ -10,6 +10,7 @@ import "./style.css";
 import { loadData, visibleMentions, type Book, type Mention, type MentionType, type Place } from "./data";
 import { blank, themes } from "./themes";
 import { showFeatureNames } from "./topographic";
+import { INK, PAPER, isInk, setupInk } from "./ink";
 import { setupRoutes } from "./trails";
 import { el } from "./dom";
 import { isReporting, openReport } from "./report";
@@ -295,17 +296,22 @@ function placeFeatures() {
 /** Re-added after every theme change, because setStyle drops custom layers. */
 function addOverlays() {
   if (map.getSource("states")) return;
+  // The Minimal theme is drawn in ink: exact places are circled dots, approximate ones open circles.
+  const inked = isInk(map), brown = inked ? INK : "#7a3b1d", light = inked ? PAPER : "#c79a72", paper = inked ? PAPER : "#fffdf7";
+  const font = [inked ? "Arimo" : "Noto Sans Regular"], cluster: any = ["has", "point_count"], approx: any = ["==", ["get", "approx"], true];
   map.addSource("states", { type: "geojson", data: states });
   map.addSource("places", { type: "geojson", data: placeFeatures(), cluster: true, clusterRadius: 45, clusterMaxZoom: COVERS_MIN - 1,
     clusterProperties: clusterBooks });
   map.addLayer({ id: "state-fill", type: "fill", source: "states", maxzoom: STATE_MAX,
-    paint: { "fill-color": "#7a3b1d", "fill-opacity": 0 } }, map.getLayer("trail-halo") && "trail-halo"); // shading goes under the trails
+    paint: { "fill-color": brown, "fill-opacity": 0 } }, map.getLayer("trail-halo") && "trail-halo"); // shading goes under the trails
   map.addLayer({ id: "state-line", type: "line", source: "states",
-    paint: { "line-color": "#7a3b1d", "line-width": 1, "line-opacity": 0.5 } });
+    paint: { "line-color": brown, "line-width": 1, "line-opacity": inked ? 0 : 0.5 } });
   map.addLayer({ id: "places", type: "circle", source: "places", minzoom: STATE_MAX,
-    paint: { "circle-color": ["case", ["==", ["get", "approx"], true], "#c79a72", "#7a3b1d"], "circle-radius": ["case", ["has", "point_count"], 16, 7],
+    paint: { "circle-color": ["case", approx, light, inked ? ["case", cluster, INK, PAPER] : brown] as any, "circle-radius": ["case", cluster, 16, 7],
              // Lighter dot with a dark ring: the location is approximate.
-             "circle-stroke-color": ["case", ["==", ["get", "approx"], true], "#7a3b1d", "#fffdf7"], "circle-stroke-width": 2 } });
+             "circle-stroke-color": ["case", approx, brown, inked ? ["case", cluster, PAPER, INK] : paper] as any, "circle-stroke-width": 2 } });
+  if (inked) map.addLayer({ id: "place-centers", type: "circle", source: "places", minzoom: STATE_MAX, filter: ["all", ["!", cluster], ["!", approx]],
+    paint: { "circle-color": INK, "circle-radius": 3.5 } });
   // Invisible text on each dot. MapLibre places labels from the top layer down and drops any
   // that collide, so this hides the base map's own label for the same town.
   map.addLayer({ id: "place-label-mask", type: "symbol", source: "places", minzoom: STATE_MAX,
@@ -317,11 +323,11 @@ function addOverlays() {
     layout: {
       "text-field": ["case", ["has", "point_count"], ["format", ["to-string", clusterBookCount as any], {}],
         ["format", ["get", "name"], {}, ["get", "now"], { "font-scale": 0.85 }]],
-      "text-font": ["Noto Sans Regular"], "text-size": 12,
+      "text-font": font, "text-size": inked ? 13 : 12,
       "text-offset": ["case", ["has", "point_count"], ["literal", [0, 0]], ["literal", [0, 1.4]]],
     },
-    paint: { "text-color": ["case", ["has", "point_count"], "#ffffff", "#2b2118"],
-             "text-halo-color": "#fffdf7", "text-halo-width": ["case", ["has", "point_count"], 0, 1.5] } });
+    paint: { "text-color": ["case", ["has", "point_count"], inked ? PAPER : "#ffffff", inked ? INK : "#2b2118"],
+             "text-halo-color": paper, "text-halo-width": ["case", ["has", "point_count"], 0, 1.5] } });
   applyFilters();
 }
 
@@ -366,15 +372,16 @@ function applyFilters() {
     // For one book, draw every place at every zoom: a cluster could only ever say "1".
     source.setClusterOptions({ cluster: !onlyBook, clusterRadius: 45, clusterMaxZoom: COVERS_MIN - 1 });
     source.setData(placeFeatures());
-    for (const id of ["places", "place-label-mask", "place-labels"]) map.setLayerZoomRange(id, onlyBook ? 0 : STATE_MAX, 24);
+    for (const id of ["places", "place-centers", "place-label-mask", "place-labels"]) if (map.getLayer(id)) map.setLayerZoomRange(id, onlyBook ? 0 : STATE_MAX, 24);
   }
   if (map.getLayer("state-fill")) {
     // Shade relative to the busiest state, so the differences stay visible at any count.
     const most = Math.max(1, ...[...stateBooks.values()].map((b) => b.size));
-    const steps = [...stateBooks].flatMap(([name, b]) => [name, onlyBook ? 0.2 : 0.1 + 0.5 * (b.size / most)]);
+    const steps = [...stateBooks].flatMap(([name, b]) => [name, isInk(map) ? (onlyBook ? 0.06 : 0) : onlyBook ? 0.2 : 0.1 + 0.5 * (b.size / most)]);
     map.setPaintProperty("state-fill", "fill-opacity", (steps.length ? ["match", ["get", "name"], ...steps, 0] : 0) as any);
   }
   drawMarkers();
+  drawTitle();
 }
 
 function addMarker(element: HTMLElement, at: [number, number], onclick: () => void, options = {}) {
@@ -414,6 +421,12 @@ function drawMarkers() {
   }
 }
 
+/** The Minimal theme's title: the book being shown, or the state in the middle of the map. */
+const drawTitle = setupInk(map, () => {
+  if (onlyBook) return books.get(onlyBook)!.title;
+  const { lng, lat } = map.getCenter();
+  return (map.getZoom() >= STATE_MAX && states.features.find((f: any) => geoContains(f, [lng, lat]))?.properties.name) || "Louis L'Amour Country";
+});
 map.on("style.load", addOverlays);
 showFeatureNames(map);
 setupRoutes(map, $<HTMLDetailsElement>("trail-legend"), isReporting);
