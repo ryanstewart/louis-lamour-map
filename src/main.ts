@@ -9,6 +9,8 @@ import workerUrl from "maplibre-gl/dist/maplibre-gl-worker.mjs?worker&url";
 import "./style.css";
 import { loadData, visibleMentions, type Book, type Mention, type MentionType, type Place } from "./data";
 import { blank, themes } from "./themes";
+import { showFeatureNames } from "./topographic";
+import { setupRoutes } from "./trails";
 import { el } from "./dom";
 import { isReporting, openReport } from "./report";
 
@@ -297,7 +299,7 @@ function addOverlays() {
   map.addSource("places", { type: "geojson", data: placeFeatures(), cluster: true, clusterRadius: 45, clusterMaxZoom: COVERS_MIN - 1,
     clusterProperties: clusterBooks });
   map.addLayer({ id: "state-fill", type: "fill", source: "states", maxzoom: STATE_MAX,
-    paint: { "fill-color": "#7a3b1d", "fill-opacity": 0 } });
+    paint: { "fill-color": "#7a3b1d", "fill-opacity": 0 } }, map.getLayer("trail-halo") && "trail-halo"); // shading goes under the trails
   map.addLayer({ id: "state-line", type: "line", source: "states",
     paint: { "line-color": "#7a3b1d", "line-width": 1, "line-opacity": 0.5 } });
   map.addLayer({ id: "places", type: "circle", source: "places", minzoom: STATE_MAX,
@@ -413,6 +415,8 @@ function drawMarkers() {
 }
 
 map.on("style.load", addOverlays);
+showFeatureNames(map);
+setupRoutes(map, $<HTMLDetailsElement>("trail-legend"), isReporting);
 map.on("moveend", drawMarkers);
 map.on("click", "places", async (e) => {
   if (isReporting()) return; // the click is choosing a spot

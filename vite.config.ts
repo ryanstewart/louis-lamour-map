@@ -44,5 +44,6 @@ export default defineConfig({
   worker: { format: "es" },
   build: { target: "es2022" },
   // Saving a fix writes here; the page reloads itself once the rebuild is done.
-  server: { watch: { ignored: ["**/data/**"] } },
+  // Only these two are ignored: Vite can't serve a new file in public/ unless it sees it appear.
+  server: { watch: { ignored: [`${import.meta.dirname}/data/**`, `${import.meta.dirname}/public/data/books.json`] } },
 });

@@ -1,4 +1,6 @@
 import type { StyleSpecification, LayerSpecification } from "maplibre-gl";
+import { peakNames, topographic } from "./topographic";
+import { withRoutes } from "./trails";
 
 const OFM = "https://tiles.openfreemap.org";
 const DEM = "pmtiles://https://s3.us-west-2.amazonaws.com/us-west-2.opendata.source.coop/mapterhorn/mapterhorn/planet.pmtiles";
@@ -36,6 +38,9 @@ function frontier(style: StyleSpecification): StyleSpecification {
     }
     layers.push(l);
   }
+  // Below the town names, which win when labels collide.
+  const towns = layers.findIndex((l) => l.id.startsWith("label_"));
+  layers.splice(towns < 0 ? layers.length : towns, 0, peakNames({ text: ink, halo: "#e6d8b8" }));
   return { ...style, layers };
 }
 
@@ -69,5 +74,7 @@ export const themes: Record<string, { label: string; load: () => Promise<StyleSp
   frontier: { label: "Frontier (RDR2-inspired)", load: async () => withHillshade(frontier(await ofm("liberty")), 0.35) },
   minimal: { label: "Minimal", load: () => ofm("positron") },
   road: { label: "Road", load: () => ofm("liberty") },
-  terrain: { label: "Terrain", load: async () => withHillshade(await ofm("liberty"), 0.6) },
+  terrain: { label: "Terrain", load: async () => topographic(await ofm("liberty")) },
+  trails: { label: "Historic Trails", load: async () => withRoutes("trails", await topographic(await ofm("liberty"))) },
+  exploration: { label: "Exploration", load: async () => withRoutes("exploration", await topographic(await ofm("liberty"))) },
 };
