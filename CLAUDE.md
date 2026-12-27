@@ -46,6 +46,15 @@ MapLibre GL JS, TypeScript, Vite. Static site, no backend. OpenStreetMap vector 
 - Nominatim allows one search a second, started by a person, and no search-as-you-type:
   https://operations.osmfoundation.org/policies/nominatim/
 
+## GNIS matching (US places with no point)
+- `npm run gnis` matches unmapped places to the USGS place names and writes data/gnis_matches.json (sure ones, used by `npm run data`)
+  and data/gnis/review.json (the rest). It downloads 160 MB to data/gnis/ (gitignored) the first time. Rerun it after fixing places: every known point helps
+- scripts/gnis.mjs has the rules, scripts/match-context.mjs finds what's named near each place
+- `npm run gnis:check` measures the rules: hides known points and rematches them, and tries names against the wrong book. Run it after changing a rule
+- /review.html on the dev server (review.html, src/review.ts, scripts/review-server.mjs): decide the unsure ones. Yes and Fictional are saved to
+  data/corrections.jsonl, None of these to data/gnis_review.json. It shows quotes, so it must never be in the public build
+- Fixes beat GNIS matches. A fix or match right beside a place of the same name is joined to it (sameAs in build-data.mjs)
+
 ## Hosting
 Cloudflare Workers static assets (wrangler.jsonc), deployed from GitHub `main`. The site is public.
 

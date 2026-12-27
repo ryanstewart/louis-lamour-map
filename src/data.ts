@@ -17,6 +17,8 @@ export interface Place {
   modern_name?: string;
   /** Fixed by hand through a correction. */
   corrected?: boolean;
+  /** Found by name in the USGS list, without anyone checking it. */
+  matched?: boolean;
   /** A whole state, country or continent: counted, but not drawn as a dot. */
   whole?: boolean;
 }

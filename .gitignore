@@ -11,3 +11,5 @@ dist
 /data/app_sample/*.json
 /data/app_sample/*.jsonl
 .wrangler
+# USGS place names (160 MB of downloads) and the evidence used to match against them.
+/data/gnis/

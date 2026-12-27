@@ -1,0 +1,1512 @@
+{
+ "animas-river-colorado-usa": {
+  "id": "900284",
+  "name": "Animas River",
+  "cls": "Stream",
+  "county": "San Juan",
+  "state": "New Mexico",
+  "lat": 37.9313848,
+  "lng": -107.5695038,
+  "approx": true
+ },
+ "beverwyck-new-york-usa": {
+  "id": "977310",
+  "name": "Albany",
+  "cls": "Populated Place",
+  "county": "Albany",
+  "state": "New York",
+  "lat": 42.6525793,
+  "lng": -73.7562317
+ },
+ "brown-town-oregon-usa": {
+  "id": "1164107",
+  "name": "La Grande",
+  "cls": "Populated Place",
+  "county": "Union",
+  "state": "Oregon",
+  "lat": 45.3245771,
+  "lng": -118.0877188
+ },
+ "burnt-camp-texas-usa": {
+  "id": "1331708",
+  "name": "Burnt Camp",
+  "cls": "Locale",
+  "county": "Presidio",
+  "state": "Texas",
+  "lat": 29.448247,
+  "lng": -103.840748
+ },
+ "camp-cady-california-usa": {
+  "id": "240074",
+  "name": "Camp Cady",
+  "cls": "Locale",
+  "county": "San Bernardino",
+  "state": "California",
+  "lat": 34.9460962,
+  "lng": -116.589473
+ },
+ "castlegate-utah-usa": {
+  "id": "1426382",
+  "name": "Castle Gate",
+  "cls": "Populated Place",
+  "county": "Carbon",
+  "state": "Utah",
+  "lat": 39.7277408,
+  "lng": -110.8673835
+ },
+ "chuckawalla-spring-california-usa": {
+  "id": "240610",
+  "name": "Chuckwalla Spring",
+  "cls": "Spring",
+  "county": "Riverside",
+  "state": "California",
+  "lat": 33.4765572,
+  "lng": -115.2126288
+ },
+ "cipriano-well-arizona-usa": {
+  "id": "2955",
+  "name": "Cipriano Well",
+  "cls": "Well",
+  "county": "Pima",
+  "state": "Arizona",
+  "lat": 32.0014518,
+  "lng": -113.0268325
+ },
+ "coldwater-creek": {
+  "id": "755905",
+  "name": "Coldwater Creek",
+  "cls": "Stream",
+  "county": "St. Louis",
+  "state": "Missouri",
+  "lat": 38.699496,
+  "lng": -90.3795608
+ },
+ "coldwater-creek-north-carolina-usa": {
+  "id": "983360",
+  "name": "Coldwater Branch",
+  "cls": "Stream",
+  "county": "Stanly",
+  "state": "North Carolina",
+  "lat": 35.1765359,
+  "lng": -80.321452
+ },
+ "cook-s-well-california-usa": {
+  "id": "240882",
+  "name": "Cooks Well",
+  "cls": "Well",
+  "county": "San Bernardino",
+  "state": "California",
+  "lat": 34.9427693,
+  "lng": -115.5024909
+ },
+ "dolores-river-colorado-usa": {
+  "id": "1440517",
+  "name": "Dolores River",
+  "cls": "Stream",
+  "county": "Grand",
+  "state": "Utah",
+  "lat": 37.7216628,
+  "lng": -107.8797896,
+  "approx": true
+ },
+ "dry-diggin-s-california-usa": {
+  "id": "277577",
+  "name": "Placerville",
+  "cls": "Populated Place",
+  "county": "El Dorado",
+  "state": "California",
+  "lat": 38.7296252,
+  "lng": -120.798546
+ },
+ "elizabeth-town-pennsylvania-usa": {
+  "id": "1174100",
+  "name": "Elizabeth",
+  "cls": "Populated Place",
+  "county": "Allegheny",
+  "state": "Pennsylvania",
+  "lat": 40.2692367,
+  "lng": -79.8897706
+ },
+ "fictional:bendigo-shafter:bear-peak": {
+  "id": "1585274",
+  "name": "Bear Peak",
+  "cls": "Summit",
+  "county": "Fremont",
+  "state": "Wyoming",
+  "lat": 43.0713294,
+  "lng": -109.2184121
+ },
+ "fictional:bendigo-shafter:bull-lake": {
+  "id": "1586105",
+  "name": "Bull Lake",
+  "cls": "Reservoir",
+  "county": "Fremont",
+  "state": "Wyoming",
+  "lat": 43.1918889,
+  "lng": -109.1067897
+ },
+ "fictional:bendigo-shafter:crowheart-butte": {
+  "id": "1587266",
+  "name": "Crowheart Butte",
+  "cls": "Summit",
+  "county": "Fremont",
+  "state": "Wyoming",
+  "lat": 43.3100249,
+  "lng": -109.0953128
+ },
+ "fictional:bendigo-shafter:moccasin-lake": {
+  "id": "1591671",
+  "name": "Moccasin Lake",
+  "cls": "Lake",
+  "county": "Fremont",
+  "state": "Wyoming",
+  "lat": 42.9157887,
+  "lng": -109.1012404
+ },
+ "fictional:bendigo-shafter:sage-creek-basin": {
+  "id": "1593754",
+  "name": "Sage Creek Basin",
+  "cls": "Basin",
+  "county": "Fremont",
+  "state": "Wyoming",
+  "lat": 43.1074567,
+  "lng": -109.2304114
+ },
+ "fictional:callaghen:columbia-mountain": {
+  "id": "240817",
+  "name": "Columbia Mountain",
+  "cls": "Summit",
+  "county": "San Bernardino",
+  "state": "California",
+  "lat": 35.083388,
+  "lng": -115.4726261
+ },
+ "fictional:callaghen:fort-baker": {
+  "id": "1680401",
+  "name": "Fort Baker",
+  "cls": "Military",
+  "county": "Clark",
+  "state": "Nevada",
+  "lat": 36.1666667,
+  "lng": -115.1666667
+ },
+ "fictional:callaghen:gold-valley": {
+  "id": "242807",
+  "name": "Gold Valley",
+  "cls": "Valley",
+  "county": "San Bernardino",
+  "state": "California",
+  "lat": 35.1123529,
+  "lng": -115.4055298
+ },
+ "fictional:callaghen:kessler-peak": {
+  "id": "244282",
+  "name": "Kessler Peak",
+  "cls": "Summit",
+  "county": "San Bernardino",
+  "state": "California",
+  "lat": 35.3150826,
+  "lng": -115.529385
+ },
+ "fictional:callaghen:lanfair-valley": {
+  "id": "244576",
+  "name": "Lanfair Valley",
+  "cls": "Valley",
+  "county": "San Bernardino",
+  "state": "California",
+  "lat": 35.3180764,
+  "lng": -115.1860736
+ },
+ "fictional:callaghen:wild-horse-canyon": {
+  "id": "251533",
+  "name": "Wild Horse Canyon",
+  "cls": "Valley",
+  "county": "San Bernardino",
+  "state": "California",
+  "lat": 35.0483193,
+  "lng": -115.4371291
+ },
+ "fictional:collection-the-collected-short-stories-vol-1-2003:rawhide-draw": {
+  "id": "910030",
+  "name": "Rawhide Draw",
+  "cls": "Valley",
+  "county": "Eddy",
+  "state": "New Mexico",
+  "lat": 32.226343,
+  "lng": -104.8680769
+ },
+ "fictional:collection-the-collected-short-stories-vol-2-2004:burro-mesa": {
+  "id": "1377838",
+  "name": "Burro Mesa",
+  "cls": "Summit",
+  "county": "Brewster",
+  "state": "Texas",
+  "lat": 29.2471772,
+  "lng": -103.4126099
+ },
+ "fictional:collection-the-collected-short-stories-vol-2-2004:oak-spring": {
+  "id": "1377800",
+  "name": "Oak Spring",
+  "cls": "Spring",
+  "county": "Brewster",
+  "state": "Texas",
+  "lat": 29.2821465,
+  "lng": -103.3366551
+ },
+ "fictional:collection-the-collected-short-stories-vol-2-2004:rough-run": {
+  "id": "1345652",
+  "name": "Rough Run",
+  "cls": "Stream",
+  "county": "Brewster",
+  "state": "Texas",
+  "lat": 29.4310292,
+  "lng": -103.3937896
+ },
+ "fictional:collection-the-collected-short-stories-vol-3-2005:eagle-nest-arroyo": {
+  "id": "888612",
+  "name": "Eagle Nest Arroyo",
+  "cls": "Stream",
+  "county": "San Juan",
+  "state": "New Mexico",
+  "lat": 36.9161091,
+  "lng": -108.4825852
+ },
+ "fictional:collection-the-collected-short-stories-vol-3-2005:old-mormon-trail": {
+  "id": "892878",
+  "name": "Old Mormon Trail",
+  "cls": "Trail",
+  "county": "San Juan",
+  "state": "New Mexico",
+  "lat": 36.9297184,
+  "lng": -108.6656462
+ },
+ "fictional:collection-the-collected-short-stories-vol-3-2005:popping-rock": {
+  "id": "899856",
+  "name": "Popping Rock",
+  "cls": "Summit",
+  "county": "San Juan",
+  "state": "New Mexico",
+  "lat": 36.9736795,
+  "lng": -108.5587664
+ },
+ "fictional:collection-the-collected-short-stories-vol-3-2005:salt-creek-wash": {
+  "id": "201755",
+  "name": "Salt Creek Wash",
+  "cls": "Stream",
+  "county": "San Juan",
+  "state": "New Mexico",
+  "lat": 36.97379,
+  "lng": -108.50862
+ },
+ "fictional:collection-the-collected-short-stories-vol-5-2007:boardinghouse-canyon": {
+  "id": "1761",
+  "name": "Boardinghouse Canyon",
+  "cls": "Valley",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 34.2246597,
+  "lng": -111.5112404
+ },
+ "fictional:collection-the-collected-short-stories-vol-5-2007:deadman-mesa": {
+  "id": "28337",
+  "name": "Deadman Mesa",
+  "cls": "Summit",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 34.3778069,
+  "lng": -111.6348672
+ },
+ "fictional:collection-the-collected-short-stories-vol-5-2007:fossil-creek": {
+  "id": "29132",
+  "name": "Fossil Creek",
+  "cls": "Stream",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 34.3058642,
+  "lng": -111.6754237
+ },
+ "fictional:collection-the-collected-short-stories-vol-5-2007:hardscrabble-canyon": {
+  "id": "39491",
+  "name": "Hardscrabble Canyon",
+  "cls": "Valley",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 34.3172946,
+  "lng": -111.6630896
+ },
+ "fictional:collection-the-collected-short-stories-vol-5-2007:hardscrabble-creek": {
+  "id": "29746",
+  "name": "Hardscrabble Creek",
+  "cls": "Stream",
+  "county": "Yavapai",
+  "state": "Arizona",
+  "lat": 34.3164196,
+  "lng": -111.6657013
+ },
+ "fictional:collection-the-collected-short-stories-vol-5-2007:polles-mesa": {
+  "id": "33090",
+  "name": "Polles Mesa",
+  "cls": "Summit",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 34.2727041,
+  "lng": -111.5355902
+ },
+ "fictional:collection-the-collected-short-stories-vol-5-2007:skeleton-ridge": {
+  "id": "34487",
+  "name": "Skeleton Ridge",
+  "cls": "Ridge",
+  "county": "Yavapai",
+  "state": "Arizona",
+  "lat": 34.2945879,
+  "lng": -111.7717337
+ },
+ "fictional:collection-the-collected-short-stories-vol-7-2009:dillon-mountain": {
+  "id": "905767",
+  "name": "Dillon Mountain",
+  "cls": "Summit",
+  "county": "Catron",
+  "state": "New Mexico",
+  "lat": 33.8512239,
+  "lng": -108.7982249
+ },
+ "fictional:collection-the-collected-short-stories-vol-7-2009:polk-mesa": {
+  "id": "909776",
+  "name": "Polk Mesa",
+  "cls": "Bench",
+  "county": "Catron",
+  "state": "New Mexico",
+  "lat": 33.7381101,
+  "lng": -108.6442282
+ },
+ "fictional:collection-the-collected-short-stories-vol-7-2009:secret-pass": {
+  "id": "861302",
+  "name": "Secret Pass",
+  "cls": "Gap",
+  "county": "Elko",
+  "state": "Nevada",
+  "lat": 40.8154798,
+  "lng": -115.1983838
+ },
+ "fictional:comstock-lode:bailey-canyon": {
+  "id": "838565",
+  "name": "Bailey Canyon",
+  "cls": "Valley",
+  "county": "Washoe",
+  "state": "Nevada",
+  "lat": 39.3087294,
+  "lng": -119.7119876
+ },
+ "fictional:comstock-lode:mexican": {
+  "id": "848390",
+  "name": "Mexican Mine",
+  "cls": "Mine",
+  "county": "Storey",
+  "state": "Nevada",
+  "lat": 39.3146345,
+  "lng": -119.646568
+ },
+ "fictional:comstock-lode:monument-peak": {
+  "id": "228994",
+  "name": "Monument Peak",
+  "cls": "Summit",
+  "county": "Alpine",
+  "state": "California",
+  "lat": 38.9228302,
+  "lng": -119.8976229
+ },
+ "fictional:comstock-lode:pipe-spring": {
+  "id": "842869",
+  "name": "Pipe Spring",
+  "cls": "Spring",
+  "county": "Douglas",
+  "state": "Nevada",
+  "lat": 39.057967,
+  "lng": -119.5907261
+ },
+ "fictional:dutchmans-flat:dillon-mountain": {
+  "id": "905767",
+  "name": "Dillon Mountain",
+  "cls": "Summit",
+  "county": "Catron",
+  "state": "New Mexico",
+  "lat": 33.8512239,
+  "lng": -108.7982249
+ },
+ "fictional:grub-line-rider:deadman-mesa": {
+  "id": "28337",
+  "name": "Deadman Mesa",
+  "cls": "Summit",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 34.3778069,
+  "lng": -111.6348672
+ },
+ "fictional:grub-line-rider:fossil-creek": {
+  "id": "29132",
+  "name": "Fossil Creek",
+  "cls": "Stream",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 34.3058642,
+  "lng": -111.6754237
+ },
+ "fictional:grub-line-rider:fossil-springs": {
+  "id": "29134",
+  "name": "Fossil Springs",
+  "cls": "Spring",
+  "county": "Yavapai",
+  "state": "Arizona",
+  "lat": 34.4233613,
+  "lng": -111.5740327
+ },
+ "fictional:grub-line-rider:hardscrabble-canon": {
+  "id": "39491",
+  "name": "Hardscrabble Canyon",
+  "cls": "Valley",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 34.3172946,
+  "lng": -111.6630896
+ },
+ "fictional:grub-line-rider:hardscrabble-creek": {
+  "id": "29746",
+  "name": "Hardscrabble Creek",
+  "cls": "Stream",
+  "county": "Yavapai",
+  "state": "Arizona",
+  "lat": 34.3164196,
+  "lng": -111.6657013
+ },
+ "fictional:grub-line-rider:skeleton-ridge": {
+  "id": "34487",
+  "name": "Skeleton Ridge",
+  "cls": "Ridge",
+  "county": "Yavapai",
+  "state": "Arizona",
+  "lat": 34.2945879,
+  "lng": -111.7717337
+ },
+ "fictional:hanging-woman-creek:pumpkin-creek": {
+  "id": "789231",
+  "name": "Pumpkin Creek",
+  "cls": "Stream",
+  "county": "Custer",
+  "state": "Montana",
+  "lat": 46.251669,
+  "lng": -105.7547181,
+  "approx": true
+ },
+ "fictional:hanging-woman-creek:tooley-creek": {
+  "id": "792271",
+  "name": "Tooley Creek",
+  "cls": "Stream",
+  "county": "Powder River",
+  "state": "Montana",
+  "lat": 45.2044372,
+  "lng": -106.2941949
+ },
+ "fictional:kilkenny:clifton-house": {
+  "id": "902217",
+  "name": "Clifton House",
+  "cls": "Locale",
+  "county": "Colfax",
+  "state": "New Mexico",
+  "lat": 36.8158597,
+  "lng": -104.4544318
+ },
+ "fictional:kiowa-trail:christmas-spring": {
+  "id": "1332811",
+  "name": "Christmas Spring",
+  "cls": "Spring",
+  "county": "Brewster",
+  "state": "Texas",
+  "lat": 29.388065,
+  "lng": -103.426344
+ },
+ "fictional:kiowa-trail:rough-run": {
+  "id": "1345652",
+  "name": "Rough Run",
+  "cls": "Stream",
+  "county": "Brewster",
+  "state": "Texas",
+  "lat": 29.4310292,
+  "lng": -103.3937896
+ },
+ "fictional:law-of-the-desert-born:deadman-mesa": {
+  "id": "28337",
+  "name": "Deadman Mesa",
+  "cls": "Summit",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 34.3778069,
+  "lng": -111.6348672
+ },
+ "fictional:law-of-the-desert-born:hardscrabble-creek": {
+  "id": "29746",
+  "name": "Hardscrabble Creek",
+  "cls": "Stream",
+  "county": "Yavapai",
+  "state": "Arizona",
+  "lat": 34.3164196,
+  "lng": -111.6657013
+ },
+ "fictional:law-of-the-desert-born:skeleton-ridge": {
+  "id": "34487",
+  "name": "Skeleton Ridge",
+  "cls": "Ridge",
+  "county": "Yavapai",
+  "state": "Arizona",
+  "lat": 34.2945879,
+  "lng": -111.7717337
+ },
+ "fictional:matagorda:blackjack-point": {
+  "id": "1330805",
+  "name": "Blackjack Point",
+  "cls": "Cape",
+  "county": "Aransas",
+  "state": "Texas",
+  "lat": 28.1239017,
+  "lng": -96.9619335
+ },
+ "fictional:matagorda:powderhorn-lake": {
+  "id": "1375553",
+  "name": "Powderhorn Lake",
+  "cls": "Lake",
+  "county": "Calhoun",
+  "state": "Texas",
+  "lat": 28.4877789,
+  "lng": -96.5166427
+ },
+ "fictional:matagorda:pringle-lake": {
+  "id": "1344574",
+  "name": "Pringle Lake",
+  "cls": "Lake",
+  "county": "Calhoun",
+  "state": "Texas",
+  "lat": 28.3163947,
+  "lng": -96.5144224
+ },
+ "fictional:milo-talon:copper-gulch": {
+  "id": "191906",
+  "name": "Copper Gulch",
+  "cls": "Valley",
+  "county": "Fremont",
+  "state": "Colorado",
+  "lat": 38.4339145,
+  "lng": -105.380617
+ },
+ "fictional:milo-talon:elkhorn-mountain": {
+  "id": "191828",
+  "name": "Elkhorn Mountain",
+  "cls": "Summit",
+  "county": "Fremont",
+  "state": "Colorado",
+  "lat": 38.3008424,
+  "lng": -105.4926169
+ },
+ "fictional:milo-talon:gem-mountain": {
+  "id": "191812",
+  "name": "Gem Mountain",
+  "cls": "Summit",
+  "county": "Fremont",
+  "state": "Colorado",
+  "lat": 38.2847651,
+  "lng": -105.5513371
+ },
+ "fictional:milo-talon:gleason-canyon": {
+  "id": "192535",
+  "name": "Gleason Canyon",
+  "cls": "Valley",
+  "county": "Pueblo",
+  "state": "Colorado",
+  "lat": 37.9555484,
+  "lng": -104.9330107
+ },
+ "fictional:milo-talon:greenhorn": {
+  "id": "193933",
+  "name": "Greenhorn",
+  "cls": "Populated Place",
+  "county": "Pueblo",
+  "state": "Colorado",
+  "lat": 37.9069531,
+  "lng": -104.8533195
+ },
+ "fictional:milo-talon:hardscrabble-mountain": {
+  "id": "192202",
+  "name": "Hardscrabble Mountain",
+  "cls": "Summit",
+  "county": "Custer",
+  "state": "Colorado",
+  "lat": 38.1917043,
+  "lng": -105.1962002
+ },
+ "fictional:milo-talon:st-charles-peak": {
+  "id": "192381",
+  "name": "Saint Charles Peak",
+  "cls": "Summit",
+  "county": "Custer",
+  "state": "Colorado",
+  "lat": 38.020125,
+  "lng": -105.1162017
+ },
+ "fictional:milo-talon:turtle-buttes": {
+  "id": "193823",
+  "name": "Turtle Buttes",
+  "cls": "Summit",
+  "county": "Pueblo",
+  "state": "Colorado",
+  "lat": 38.0816911,
+  "lng": -104.9095061
+ },
+ "fictional:mojave-crossing:granite-well": {
+  "id": "242923",
+  "name": "Granite Well",
+  "cls": "Well",
+  "county": "San Bernardino",
+  "state": "California",
+  "lat": 35.0761013,
+  "lng": -115.4327675
+ },
+ "fictional:mojave-crossing:marl-spring": {
+  "id": "245540",
+  "name": "Marl Spring",
+  "cls": "Spring",
+  "county": "San Bernardino",
+  "state": "California",
+  "lat": 35.1692598,
+  "lng": -115.6488368
+ },
+ "fictional:monument-rock:burro-mesa": {
+  "id": "1377838",
+  "name": "Burro Mesa",
+  "cls": "Summit",
+  "county": "Brewster",
+  "state": "Texas",
+  "lat": 29.2471772,
+  "lng": -103.4126099
+ },
+ "fictional:monument-rock:eagle-nest-arroyo": {
+  "id": "888612",
+  "name": "Eagle Nest Arroyo",
+  "cls": "Stream",
+  "county": "San Juan",
+  "state": "New Mexico",
+  "lat": 36.9161091,
+  "lng": -108.4825852
+ },
+ "fictional:monument-rock:oak-spring": {
+  "id": "1377800",
+  "name": "Oak Spring",
+  "cls": "Spring",
+  "county": "Brewster",
+  "state": "Texas",
+  "lat": 29.2821465,
+  "lng": -103.3366551
+ },
+ "fictional:monument-rock:rough-run": {
+  "id": "1345652",
+  "name": "Rough Run",
+  "cls": "Stream",
+  "county": "Brewster",
+  "state": "Texas",
+  "lat": 29.4310292,
+  "lng": -103.3937896
+ },
+ "fictional:monument-rock:strawhouse-trail": {
+  "id": "1376321",
+  "name": "Strawhouse Trail",
+  "cls": "Trail",
+  "county": "Brewster",
+  "state": "Texas",
+  "lat": 29.3154797,
+  "lng": -102.955163
+ },
+ "fictional:monument-rock:valle-de-los-posos": {
+  "id": "918393",
+  "name": "Valle de los Posos",
+  "cls": "Valley",
+  "county": "Sandoval",
+  "state": "New Mexico",
+  "lat": 35.9392225,
+  "lng": -106.4125659
+ },
+ "fictional:passin-through:little-bear-trail": {
+  "id": "202418",
+  "name": "Little Bear Trail",
+  "cls": "Trail",
+  "county": "Montezuma",
+  "state": "Colorado",
+  "lat": 37.5622176,
+  "lng": -108.1347994
+ },
+ "fictional:passin-through:menefee-mountain": {
+  "id": "202639",
+  "name": "Menefee Mountain",
+  "cls": "Summit",
+  "county": "Montezuma",
+  "state": "Colorado",
+  "lat": 37.3263891,
+  "lng": -108.2487239
+ },
+ "fictional:passin-through:thompson-park": {
+  "id": "179102",
+  "name": "Thompson Park",
+  "cls": "Flat",
+  "county": "La Plata",
+  "state": "Colorado",
+  "lat": 37.3177754,
+  "lng": -108.1831334
+ },
+ "fictional:ride-the-river:big-moccasin-creek": {
+  "id": "1463386",
+  "name": "Big Moccasin Creek",
+  "cls": "Stream",
+  "county": "Scott",
+  "state": "Virginia",
+  "lat": 36.6089893,
+  "lng": -82.544319,
+  "approx": true
+ },
+ "fictional:ride-the-river:powell": {
+  "id": "1306921",
+  "name": "Powell River",
+  "cls": "Stream",
+  "county": "Campbell",
+  "state": "Tennessee",
+  "lat": 36.49963,
+  "lng": -83.6772,
+  "approx": true
+ },
+ "fictional:riders-of-the-dawn-1980:boot-hill": {
+  "id": "471674",
+  "name": "Boot Hill",
+  "cls": "Summit",
+  "county": "Ford",
+  "state": "Kansas",
+  "lat": 37.7536993,
+  "lng": -100.0214085
+ },
+ "fictional:sackett:columbine-pass": {
+  "id": "187997",
+  "name": "Columbine Pass",
+  "cls": "Gap",
+  "county": "La Plata",
+  "state": "Colorado",
+  "lat": 37.5988885,
+  "lng": -107.6033934
+ },
+ "fictional:sackett:costilla-creek": {
+  "id": "193114",
+  "name": "Costilla Creek",
+  "cls": "Stream",
+  "county": "Taos",
+  "state": "New Mexico",
+  "lat": 36.98082,
+  "lng": -105.71751,
+  "approx": true
+ },
+ "fictional:taggart:mud-springs-wash": {
+  "id": "32138",
+  "name": "Mud Springs Wash",
+  "cls": "Stream",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 33.5828296,
+  "lng": -110.8190006
+ },
+ "fictional:taggart:nugget-wash": {
+  "id": "32409",
+  "name": "Nugget Wash",
+  "cls": "Stream",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 33.4686645,
+  "lng": -110.842334
+ },
+ "fictional:the-broken-gun:cave-creek": {
+  "id": "24771",
+  "name": "Cave Creek",
+  "cls": "Populated Place",
+  "county": "Maricopa",
+  "state": "Arizona",
+  "lat": 33.8333333,
+  "lng": -111.9508333
+ },
+ "fictional:the-broken-gun:gray-gulch": {
+  "id": "29562",
+  "name": "Grays Gulch",
+  "cls": "Valley",
+  "county": "Maricopa",
+  "state": "Arizona",
+  "lat": 34.0076034,
+  "lng": -111.8997486
+ },
+ "fictional:the-burning-hills:cowboy-spring": {
+  "id": "887988",
+  "name": "Cowboy Spring",
+  "cls": "Spring",
+  "county": "Hidalgo",
+  "state": "New Mexico",
+  "lat": 31.6081566,
+  "lng": -108.636157
+ },
+ "fictional:the-first-fast-draw:willow-bluff": {
+  "id": "1371616",
+  "name": "Willow Bluff",
+  "cls": "Cliff",
+  "county": "Morris",
+  "state": "Texas",
+  "lat": 33.2887305,
+  "lng": -94.6718728
+ },
+ "fictional:the-key-lock-man:cattle-canyon": {
+  "id": "2577",
+  "name": "Cattle Canyon",
+  "cls": "Valley",
+  "county": "Navajo",
+  "state": "Arizona",
+  "lat": 36.9693202,
+  "lng": -110.5442147
+ },
+ "fictional:the-key-lock-man:echo-cliffs": {
+  "id": "4341",
+  "name": "Echo Cliffs",
+  "cls": "Cliff",
+  "county": "Coconino",
+  "state": "Arizona",
+  "lat": 36.4124889,
+  "lng": -111.525428
+ },
+ "fictional:the-key-lock-man:skeleton-mesa": {
+  "id": "11400",
+  "name": "Skeleton Mesa",
+  "cls": "Summit",
+  "county": "Navajo",
+  "state": "Arizona",
+  "lat": 36.8740135,
+  "lng": -110.46291
+ },
+ "fictional:the-man-from-skibbereen:fort-sanders": {
+  "id": "1609091",
+  "name": "Fort Sanders",
+  "cls": "Locale",
+  "county": "Albany",
+  "state": "Wyoming",
+  "lat": 41.2710896,
+  "lng": -105.5986011
+ },
+ "fictional:the-proving-trail:burro-canyon": {
+  "id": "194524",
+  "name": "Burro Canyon",
+  "cls": "Valley",
+  "county": "Las Animas",
+  "state": "Colorado",
+  "lat": 37.2653707,
+  "lng": -104.8257301
+ },
+ "fictional:the-proving-trail:lion-canyon": {
+  "id": "179214",
+  "name": "Lion Canyon",
+  "cls": "Valley",
+  "county": "Montezuma",
+  "state": "Colorado",
+  "lat": 37.1142332,
+  "lng": -108.401624
+ },
+ "fictional:the-proving-trail:reilly-canyon": {
+  "id": "194523",
+  "name": "Reilly Canyon",
+  "cls": "Valley",
+  "county": "Las Animas",
+  "state": "Colorado",
+  "lat": 37.263358,
+  "lng": -104.7595843
+ },
+ "fictional:the-proving-trail:ute-trail": {
+  "id": "179209",
+  "name": "Ute Trail",
+  "cls": "Trail",
+  "county": "Montezuma",
+  "state": "Colorado",
+  "lat": 37.2333285,
+  "lng": -108.5334237
+ },
+ "fictional:the-sackett-brand:bullfrog-ridge": {
+  "id": "2184",
+  "name": "Bullfrog Ridge",
+  "cls": "Ridge",
+  "county": "Gila",
+  "state": "Arizona",
+  "lat": 34.1983745,
+  "lng": -111.5431066
+ },
+ "fictional:the-strong-shall-live:shaver-well": {
+  "id": "249350",
+  "name": "Shavers Well",
+  "cls": "Well",
+  "county": "Riverside",
+  "state": "California",
+  "lat": 33.6197447,
+  "lng": -115.9161079
+ },
+ "fictional:the-trail-to-crazy-man:salt-creek-wash": {
+  "id": "201755",
+  "name": "Salt Creek Wash",
+  "cls": "Stream",
+  "county": "San Juan",
+  "state": "New Mexico",
+  "lat": 36.97379,
+  "lng": -108.50862
+ },
+ "fictional:treasure-mountain:cumberland-basin": {
+  "id": "178922",
+  "name": "Cumberland Basin",
+  "cls": "Basin",
+  "county": "La Plata",
+  "state": "Colorado",
+  "lat": 37.4511089,
+  "lng": -108.0189618
+ },
+ "fictional:treasure-mountain:ute-trail": {
+  "id": "179209",
+  "name": "Ute Trail",
+  "cls": "Trail",
+  "county": "Montezuma",
+  "state": "Colorado",
+  "lat": 37.2333285,
+  "lng": -108.5334237
+ },
+ "fictional:under-the-sweetwater-rim:christina-lake": {
+  "id": "1586699",
+  "name": "Christina Lake",
+  "cls": "Reservoir",
+  "county": "Fremont",
+  "state": "Wyoming",
+  "lat": 42.5856448,
+  "lng": -108.9399125
+ },
+ "fictional:under-the-sweetwater-rim:pass-creek": {
+  "id": "1602043",
+  "name": "Pass Creek",
+  "cls": "Stream",
+  "county": "Fremont",
+  "state": "Wyoming",
+  "lat": 42.5841226,
+  "lng": -108.7898374
+ },
+ "fictional:under-the-sweetwater-rim:sioux-pass": {
+  "id": "1594379",
+  "name": "Sioux Pass",
+  "cls": "Gap",
+  "county": "Fremont",
+  "state": "Wyoming",
+  "lat": 42.558566,
+  "lng": -108.8923396
+ },
+ "fictional:west-of-dodge-frontier-stories:pollock-place": {
+  "id": "183728",
+  "name": "Pollock Ranch",
+  "cls": "Locale",
+  "county": "Douglas",
+  "state": "Colorado",
+  "lat": 39.1894351,
+  "lng": -105.2308266
+ },
+ "fictional:westward-the-tide:white-rocks": {
+  "id": "1262700",
+  "name": "White Rocks",
+  "cls": "Summit",
+  "county": "Lawrence",
+  "state": "South Dakota",
+  "lat": 44.3769002,
+  "lng": -103.720304
+ },
+ "fort-belknap-texas-usa": {
+  "id": "2034575",
+  "name": "Belknap",
+  "cls": "Populated Place",
+  "county": "Young",
+  "state": "Texas",
+  "lat": 33.1508333,
+  "lng": -98.7413889
+ },
+ "fort-bowie-arizona-usa": {
+  "id": "4746",
+  "name": "Camp Bowie",
+  "cls": "Military",
+  "county": "Cochise",
+  "state": "Arizona",
+  "lat": 32.149804,
+  "lng": -109.4525624
+ },
+ "fort-cummings-new-mexico-usa": {
+  "id": "918184",
+  "name": "Fort Cummings",
+  "cls": "Military",
+  "county": "Luna",
+  "state": "New Mexico",
+  "lat": 32.4655556,
+  "lng": -107.6458333
+ },
+ "fort-keogh-montana-usa": {
+  "id": "1716881",
+  "name": "Fort Keogh",
+  "cls": "Military",
+  "county": "Custer",
+  "state": "Montana",
+  "lat": 46.3755556,
+  "lng": -105.8833333
+ },
+ "fort-orange-new-york-usa": {
+  "id": "977310",
+  "name": "Albany",
+  "cls": "Populated Place",
+  "county": "Albany",
+  "state": "New York",
+  "lat": 42.6525793,
+  "lng": -73.7562317
+ },
+ "fort-pitt-pittsburgh-pennsylvania-usa": {
+  "id": "1203607",
+  "name": "Fort Pitt",
+  "cls": "Locale",
+  "county": "Allegheny",
+  "state": "Pennsylvania",
+  "lat": 40.4411803,
+  "lng": -80.0097756
+ },
+ "fort-piute-california-usa": {
+  "id": "1660647",
+  "name": "Fort Piute",
+  "cls": "Populated Place",
+  "county": "San Bernardino",
+  "state": "California",
+  "lat": 35.1149959,
+  "lng": -114.985254
+ },
+ "fort-sumter-south-carolina-usa": {
+  "id": "1252865",
+  "name": "Fort Sumter",
+  "cls": "Military",
+  "county": "Charleston",
+  "state": "South Carolina",
+  "lat": 32.7522222,
+  "lng": -79.8747222
+ },
+ "fort-union-new-mexico-usa": {
+  "id": "915784",
+  "name": "Fort Union",
+  "cls": "Military",
+  "county": "Mora",
+  "state": "New Mexico",
+  "lat": 35.9072222,
+  "lng": -105.0116667
+ },
+ "gold-run-trail-colorado-usa": {
+  "id": "202419",
+  "name": "Gold Run Trail",
+  "cls": "Trail",
+  "county": "Montezuma",
+  "state": "Colorado",
+  "lat": 37.5147181,
+  "lng": -108.1197991
+ },
+ "golondrinos-new-mexico-usa": {
+  "id": "898324",
+  "name": "Golondrinas",
+  "cls": "Populated Place",
+  "county": "Mora",
+  "state": "New Mexico",
+  "lat": 35.889484,
+  "lng": -105.1866756
+ },
+ "greenwater-california-usa": {
+  "id": "1660699",
+  "name": "Greenwater",
+  "cls": "Populated Place",
+  "county": "Inyo",
+  "state": "California",
+  "lat": 36.1793992,
+  "lng": -116.616433
+ },
+ "hardyville-arizona-usa": {
+  "id": "24040",
+  "name": "Hardyville",
+  "cls": "Populated Place",
+  "county": "Mohave",
+  "state": "Arizona",
+  "lat": 35.0450009,
+  "lng": -114.6216325
+ },
+ "hite-utah-usa": {
+  "id": "1455095",
+  "name": "Hite",
+  "cls": "Populated Place",
+  "county": "Garfield",
+  "state": "Utah",
+  "lat": 37.8074889,
+  "lng": -110.4395858
+ },
+ "horse-springs-new-mexico-usa": {
+  "id": "909340",
+  "name": "Old Horse Springs",
+  "cls": "Populated Place",
+  "county": "Catron",
+  "state": "New Mexico",
+  "lat": 33.9244994,
+  "lng": -108.2278358
+ },
+ "jemez-new-mexico-usa": {
+  "id": "928742",
+  "name": "Jemez Pueblo",
+  "cls": "Populated Place",
+  "county": "Sandoval",
+  "state": "New Mexico",
+  "lat": 35.6139173,
+  "lng": -106.725868
+ },
+ "klamath-river-oregon-usa": {
+  "id": "266887",
+  "name": "Klamath River",
+  "cls": "Stream",
+  "county": "Del Norte",
+  "state": "California",
+  "lat": 42.1912565,
+  "lng": -121.7827807,
+  "approx": true
+ },
+ "la-plata-river-colorado-usa": {
+  "id": "897392",
+  "name": "La Plata River",
+  "cls": "Stream",
+  "county": "San Juan",
+  "state": "New Mexico",
+  "lat": 37.4563865,
+  "lng": -108.034518,
+  "approx": true
+ },
+ "laurel-canyon-los-angeles-california-usa": {
+  "id": "244649",
+  "name": "Laurel Canyon",
+  "cls": "Valley",
+  "county": "Los Angeles",
+  "state": "California",
+  "lat": 34.1008243,
+  "lng": -118.3648331
+ },
+ "little-hatchets-mountains-new-mexico-usa": {
+  "id": "920632",
+  "name": "Little Hatchet Mountains",
+  "cls": "Range",
+  "county": "Hidalgo",
+  "state": "New Mexico",
+  "lat": 31.8415714,
+  "lng": -108.4536211
+ },
+ "los-pinos-river-colorado-usa": {
+  "id": "938722",
+  "name": "Los Pinos River",
+  "cls": "Stream",
+  "county": "San Juan",
+  "state": "New Mexico",
+  "lat": 37.6775,
+  "lng": -107.3192211,
+  "approx": true
+ },
+ "lost-canyon-stock-driveway-colorado-usa": {
+  "id": "202417",
+  "name": "Lost Canyon Stock Driveway",
+  "cls": "Trail",
+  "county": "Montezuma",
+  "state": "Colorado",
+  "lat": 37.5461056,
+  "lng": -108.245359
+ },
+ "menardville-texas-usa": {
+  "id": "1362610",
+  "name": "Menard",
+  "cls": "Populated Place",
+  "county": "Menard",
+  "state": "Texas",
+  "lat": 30.9176736,
+  "lng": -99.7864587
+ },
+ "middle-fork-popo-agie-river-wyoming-usa": {
+  "id": "1601426",
+  "name": "Middle Popo Agie River",
+  "cls": "Stream",
+  "county": "Fremont",
+  "state": "Wyoming",
+  "lat": 42.6566207,
+  "lng": -109.0670693
+ },
+ "milestown-nickname-for-miles-city-montana-usa": {
+  "id": "774202",
+  "name": "Miles City",
+  "cls": "Populated Place",
+  "county": "Custer",
+  "state": "Montana",
+  "lat": 46.4083362,
+  "lng": -105.8405582
+ },
+ "mormon-station-nevada-usa": {
+  "id": "859807",
+  "name": "Genoa",
+  "cls": "Populated Place",
+  "county": "Douglas",
+  "state": "Nevada",
+  "lat": 39.0043524,
+  "lng": -119.8471238
+ },
+ "natchez-under-the-hill-mississippi-usa": {
+  "id": "709486",
+  "name": "Natchez Under the Hill",
+  "cls": "Populated Place",
+  "county": "Adams",
+  "state": "Mississippi",
+  "lat": 31.5626664,
+  "lng": -91.4084489
+ },
+ "nowood-creek-wyoming-usa": {
+  "id": "1596877",
+  "name": "Nowood River",
+  "cls": "Stream",
+  "county": "Big Horn",
+  "state": "Wyoming",
+  "lat": 43.4835702,
+  "lng": -107.5920231,
+  "approx": true
+ },
+ "ogalalla-nebraska-usa": {
+  "id": "831832",
+  "name": "Ogallala",
+  "cls": "Populated Place",
+  "county": "Keith",
+  "state": "Nebraska",
+  "lat": 41.1280481,
+  "lng": -101.7196184
+ },
+ "oro-city-colorado-usa": {
+  "id": "204683",
+  "name": "Leadville",
+  "cls": "Populated Place",
+  "county": "Lake",
+  "state": "Colorado",
+  "lat": 39.2508229,
+  "lng": -106.2925238
+ },
+ "paradise-spring-california-usa": {
+  "id": "247236",
+  "name": "Paradise Springs",
+  "cls": "Spring",
+  "county": "San Bernardino",
+  "state": "California",
+  "lat": 35.1438662,
+  "lng": -116.813923
+ },
+ "peaks-trail-colorado-usa": {
+  "id": "203634",
+  "name": "Peaks Trail",
+  "cls": "Trail",
+  "county": "Huerfano",
+  "state": "Colorado",
+  "lat": 37.3736245,
+  "lng": -105.0730578
+ },
+ "penn-creek-pennsylvania-usa": {
+  "id": "1209320",
+  "name": "Penns Creek",
+  "cls": "Stream",
+  "county": "Snyder",
+  "state": "Pennsylvania",
+  "lat": 40.7509178,
+  "lng": -76.8574729,
+  "approx": true
+ },
+ "plains-of-st-augustine-new-mexico-usa": {
+  "id": "923769",
+  "name": "Plains of San Agustin",
+  "cls": "Area",
+  "county": "Catron",
+  "state": "New Mexico",
+  "lat": 33.8753329,
+  "lng": -108.2508911
+ },
+ "red-butte-spring-california-usa": {
+  "id": "240652",
+  "name": "Clapp Spring",
+  "cls": "Spring",
+  "county": "Imperial",
+  "state": "California",
+  "lat": 33.4111407,
+  "lng": -114.8566299
+ },
+ "s-u-canyon-new-mexico-usa": {
+  "id": "910489",
+  "name": "S U Canyon",
+  "cls": "Valley",
+  "county": "Catron",
+  "state": "New Mexico",
+  "lat": 33.7290939,
+  "lng": -108.9223327
+ },
+ "santa-rita-new-mexico-usa": {
+  "id": "920698",
+  "name": "Santa Rita",
+  "cls": "Populated Place",
+  "county": "Grant",
+  "state": "New Mexico",
+  "lat": 32.8036867,
+  "lng": -108.0608745
+ },
+ "savage-mine-nevada-usa": {
+  "id": "854612",
+  "name": "Savage Mine",
+  "cls": "Mine",
+  "county": "Storey",
+  "state": "Nevada",
+  "lat": 39.3049123,
+  "lng": -119.6499011
+ },
+ "shaver-s-well-california-usa": {
+  "id": "249350",
+  "name": "Shavers Well",
+  "cls": "Well",
+  "county": "Riverside",
+  "state": "California",
+  "lat": 33.6197447,
+  "lng": -115.9161079
+ },
+ "slabtown-colorado-usa": {
+  "id": "204683",
+  "name": "Leadville",
+  "cls": "Populated Place",
+  "county": "Lake",
+  "state": "Colorado",
+  "lat": 39.2508229,
+  "lng": -106.2925238
+ },
+ "spotsylvania-court-house-virginia-usa": {
+  "id": "1500139",
+  "name": "Spotsylvania",
+  "cls": "Populated Place",
+  "county": "Spotsylvania",
+  "state": "Virginia",
+  "lat": 38.200965,
+  "lng": -77.589154
+ },
+ "squaw-creek-mesa-arizona-usa": {
+  "id": "34768",
+  "name": "Hósh Flat",
+  "cls": "Summit",
+  "county": "Yavapai",
+  "state": "Arizona",
+  "lat": 34.0697508,
+  "lng": -112.059246
+ },
+ "stovepipe-wells-california-usa": {
+  "id": "235563",
+  "name": "Stovepipe Wells",
+  "cls": "Well",
+  "county": "Inyo",
+  "state": "California",
+  "lat": 36.6591136,
+  "lng": -117.0797844
+ },
+ "sulphur-river-texas-usa": {
+  "id": "78492",
+  "name": "Sulphur River",
+  "cls": "Stream",
+  "county": "Miller",
+  "state": "Arkansas",
+  "lat": 33.3933333,
+  "lng": -95.3555556,
+  "approx": true
+ },
+ "tennessee-mine-arizona-usa": {
+  "id": "12258",
+  "name": "Tennessee Mine",
+  "cls": "Mine",
+  "county": "Mohave",
+  "state": "Arizona",
+  "lat": 35.415549,
+  "lng": -114.1855114
+ },
+ "tongue-river-wyoming-usa": {
+  "id": "792265",
+  "name": "Tongue River",
+  "cls": "Stream",
+  "county": "Custer",
+  "state": "Montana",
+  "lat": 44.8182984,
+  "lng": -107.4556413,
+  "approx": true
+ },
+ "tower-house-california-usa": {
+  "id": "236473",
+  "name": "Tower House",
+  "cls": "Locale",
+  "county": "Shasta",
+  "state": "California",
+  "lat": 40.6643146,
+  "lng": -122.6366842
+ },
+ "tres-palacios-creek-texas-usa": {
+  "id": "1372212",
+  "name": "Tres Palacios River",
+  "cls": "Stream",
+  "county": "Matagorda",
+  "state": "Texas",
+  "lat": 28.7577659,
+  "lng": -96.1727433,
+  "approx": true
+ },
+ "tuba-arizona-usa": {
+  "id": "12802",
+  "name": "Tuba City",
+  "cls": "Populated Place",
+  "county": "Coconino",
+  "state": "Arizona",
+  "lat": 36.1349928,
+  "lng": -111.2398625
+ },
+ "two-buttes-creek-colorado-usa": {
+  "id": "201785",
+  "name": "Two Butte Creek",
+  "cls": "Stream",
+  "county": "Las Animas",
+  "state": "Colorado",
+  "lat": 37.2789072,
+  "lng": -103.3452162,
+  "approx": true
+ },
+ "umatilla-landing-oregon-usa": {
+  "id": "1128399",
+  "name": "Umatilla",
+  "cls": "Populated Place",
+  "county": "Umatilla",
+  "state": "Oregon",
+  "lat": 45.9173549,
+  "lng": -119.3425179
+ },
+ "williamstadt-new-york-usa": {
+  "id": "977310",
+  "name": "Albany",
+  "cls": "Populated Place",
+  "county": "Albany",
+  "state": "New York",
+  "lat": 42.6525793,
+  "lng": -73.7562317
+ },
+ "wood-river-idaho-usa": {
+  "id": "395832",
+  "name": "Big Wood River",
+  "cls": "Stream",
+  "county": "Gooding",
+  "state": "Idaho",
+  "lat": 42.9449023,
+  "lng": -114.7956112,
+  "approx": true
+ }
+}

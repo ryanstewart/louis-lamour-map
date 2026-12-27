@@ -14,6 +14,7 @@ const file = `${root}data/corrections.jsonl`;
 export const readCorrections = () =>
   existsSync(file) ? readFileSync(file, "utf8").split("\n").filter(Boolean).map((l) => JSON.parse(l)) : [];
 export const addCorrection = (c) => appendFileSync(file, JSON.stringify(c) + "\n");
+export const removeCorrections = (which) => writeFileSync(file, readCorrections().filter((c) => !which(c)).map((c) => JSON.stringify(c) + "\n").join(""));
 export const rebuild = () => execFileSync(process.execPath, [`${root}scripts/build-data.mjs`], { cwd: root, stdio: ["ignore", "pipe", "pipe"], encoding: "utf8" });
 
 function show(c) {

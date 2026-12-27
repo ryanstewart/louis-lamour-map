@@ -5,8 +5,9 @@
 //   data/book_fixes.json       hand edits: titles, and editions to leave out
 //   data/covers.json           Open Library cover number for each book
 //   data/corrections.jsonl     place corrections; the accepted ones win over everything else
+//   data/gnis_matches.json     points found in the USGS place names by npm run gnis, used where there's nothing better
 // Also writes data/training/corrections.jsonl: every raw mention an accepted correction covers, before and after.
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { geoContains } from "d3-geo";
 import { feature } from "topojson-client";
@@ -19,6 +20,11 @@ const bookList = JSON.parse(read("data/book_places.json")).books;
 const matches = JSON.parse(read("data/places.json")).places;
 const fixes = JSON.parse(read("data/book_fixes.json"));
 const covers = JSON.parse(read("data/covers.json"));
+const optional = (path) => (existsSync(new URL(path, root)) ? JSON.parse(read(path)) : {});
+const forMatching = process.argv.includes("--for-matching");
+const refused = optional("data/gnis_review.json");
+// Matching starts from what's known without it, so its own guesses never back each other up.
+const gnis = forMatching ? new Map() : new Map(Object.entries(optional("data/gnis_matches.json")).filter(([k]) => !refused[k]));
 
 // Same state names as the map's shapes, so the two always line up.
 const atlas = createRequire(import.meta.url)("us-atlas/states-10m.json");
@@ -146,13 +152,36 @@ for (const c of readCorrections()) {
 // A place fixed in only one book becomes a place of its own there.
 const finalKey = (r) => { const k = mergedKey(r), own = `${k}@${r.book_id}`; return fixFor.has(own) ? own : k; };
 
+// ---- Duplicates: a place that a fix or a GNIS match puts right beside another of the same name is the same place ----
+const sameAs = new Map();
+if (!forMatching) {
+  const located = new Map(); // name -> [{ key, lat, lng, id }]
+  const keys = new Map(used.map((r) => [finalKey(r), r]));
+  const point = (key) => {
+    const fix = fixFor.get(key);
+    if (fix) return fix.lat == null ? null : { rank: 1, lat: fix.lat, lng: fix.lng, id: fix.source === "usgs" ? fix.source_id : null };
+    const ok = verdicts.get(key), m = matches[key];
+    if (ok) return /^A\./.test(m.feature) ? null : { rank: 0, lat: m.lat, lng: m.lng };
+    return gnis.has(key) ? { rank: 2, ...gnis.get(key) } : null;
+  };
+  const found = [...keys].map(([key, r]) => ({ key, name: baseName(r), at: point(key) })).filter((x) => x.at).sort((a, b) => a.at.rank - b.at.rank);
+  for (const { key, name, at } of found) {
+    const twins = located.get(name) ?? located.set(name, []).get(name);
+    const reach = / (river|creek|fork|wash)$/.test(name) ? 40 : 10; // sources put a stream's point at either end
+    const twin = at.rank > 0 && !key.includes("@") && !fixFor.get(key)?.modern_name
+      && twins.find((t) => (at.id && t.id === at.id) || Math.hypot((t.lat - at.lat) * 111, (t.lng - at.lng) * 111 * Math.cos((at.lat * Math.PI) / 180)) < reach);
+    if (twin) sameAs.set(key, twin.key); else twins.push({ key, ...at });
+  }
+}
+const shownKey = (r) => { const k = finalKey(r); return sameAs.get(k) ?? k; };
+
 // ---- Counts: each chunk counts once per place, under its strongest label ----
 const STRENGTH = ["primary", "scene", "backstory", "passing"];
 const CONFIDENCE = ["high", "medium", "low"];
 const pairs = new Map();
 for (const r of used) {
-  const id = `${r.book_id}|${finalKey(r)}`;
-  const pair = pairs.get(id) ?? { book_id: r.book_id, place_key: finalKey(r), chunks: new Map(), chapters: new Set(), best: r };
+  const id = `${r.book_id}|${shownKey(r)}`;
+  const pair = pairs.get(id) ?? { book_id: r.book_id, place_key: shownKey(r), chunks: new Map(), chapters: new Set(), best: r };
   pairs.set(id, pair);
   const old = pair.chunks.get(r.chunk_id);
   if (!old || STRENGTH.indexOf(r.mention_type) < STRENGTH.indexOf(old)) pair.chunks.set(r.chunk_id, r.mention_type);
@@ -205,7 +234,11 @@ const places = [...new Set(book_places.map((bp) => bp.place_key))].map((key) => 
     // Whole states, countries and continents are counted, not drawn as a dot.
     ...(ok && (/^A\.(ADM1|PCL)/.test(m.feature) || /^(Africa|Asia|Europe|North America|South America|Central America)$/i.test(m.matched_name)) && { whole: true }),
   };
-  return fixFor.has(key) ? correct(place, fixFor.get(key)) : place;
+  if (fixFor.has(key)) return correct(place, fixFor.get(key));
+  const found = place.lat == null && gnis.get(key);
+  if (!found) return place;
+  return { ...place, fictional: false, lat: found.lat, lng: found.lng, approx: !!found.approx, matched: true,
+    ...(!states.length && { states: [found.state], canonical: `${place.name}, ${found.state}, USA` }) };
 });
 const totals = new Map(bookList.map((b) => [b.book_id, b.chunks_total]));
 const books = [...kept].map((file) => {
@@ -216,6 +249,14 @@ const books = [...kept].map((file) => {
 }).sort((a, b) => a.title.localeCompare(b.title));
 if (new Set(books.map((b) => b.book_id)).size !== books.length) throw new Error("Two kept files share a book_id");
 
+// For scripts/match-gnis.mjs: the places as they stand, and every mention of each. Changes nothing else.
+if (forMatching) {
+  const mentions = used.map((r) => [finalKey(r), r.book_id, r.chunk_id, r.chapter_no, r.chapter, r.mention_type, r.place, r.quote]);
+  mkdirSync(new URL("data/gnis/", root), { recursive: true });
+  writeFileSync(new URL("data/gnis/evidence.json", root), JSON.stringify({ books, places, mentions }));
+  process.exit(0);
+}
+
 const json = JSON.stringify({ books, places, book_places });
 writeFileSync(new URL("public/data/books.json", root), json + "\n");
 // Book text stays out of git and out of the public build. Only the local dev server reads this file.
@@ -224,7 +265,7 @@ writeFileSync(new URL("data/quotes.json", root), JSON.stringify(quotes) + "\n");
 // ---- Training data: the extraction rows each correction covers, with the label they should have had ----
 const placeOf = new Map(places.map((p) => [p.place_key, p]));
 const examples = used.filter((r) => fixFor.has(finalKey(r))).map((r) => {
-  const c = fixFor.get(finalKey(r)), p = placeOf.get(finalKey(r)), m = matches[r.place_key];
+  const c = fixFor.get(finalKey(r)), p = placeOf.get(shownKey(r)), m = matches[r.place_key];
   const name = parse(p.canonical).name || r.place;
   const region = p.states[0] ? [p.states[0], "USA"] : [c.admin1, p.country].filter(Boolean);
   return {
@@ -238,13 +279,13 @@ const examples = used.filter((r) => fixFor.has(finalKey(r))).map((r) => {
 });
 mkdirSync(new URL("data/training/", root), { recursive: true });
 writeFileSync(new URL("data/training/corrections.jsonl", root), examples.map((x) => JSON.stringify(x) + "\n").join(""));
-const usedFixes = new Set(book_places.map((bp) => bp.place_key));
+const usedFixes = new Set(used.map(finalKey));
 for (const [key, c] of fixFor) if (!usedFixes.has(key)) console.warn(`Correction ${c.id.slice(0, 8)} has no matching place: ${key}`);
 if (fixFor.size) console.log(`${fixFor.size} corrections applied, ${examples.length} training examples`);
 
 const pts = places.filter((p) => p.lat != null);
 console.log(`${books.length} books (${files.length - kept.size} files skipped), ${places.length} places, ${book_places.length} book/place pairs, ${(json.length / 1e6).toFixed(1)} MB`);
-console.log(`${pts.length} places have a point (${pts.filter((p) => p.approx).length} approximate); ${rows.filter((r) => kept.has(fileOf(r))).length - used.length} foreword/afterword rows dropped`);
+console.log(`${pts.length} places have a point (${pts.filter((p) => p.approx).length} approximate, ${places.filter((p) => p.matched).length} from GNIS, ${sameAs.size} duplicates joined); ${rows.filter((r) => kept.has(fileOf(r))).length - used.length} foreword/afterword rows dropped`);
 if (process.argv.includes("--rejected")) {
   const count = new Map();
   for (const bp of book_places) if (matches[bp.place_key] && !verdicts.get(bp.place_key)) count.set(bp.place_key, (count.get(bp.place_key) ?? 0) + 1);

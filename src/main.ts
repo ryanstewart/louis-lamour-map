@@ -141,7 +141,7 @@ function mentionRow(m: Mention, showPlace: boolean): HTMLElement {
   const where = el("span", "where", [
     showPlace && !jump && place?.name, showPlace && place?.modern_name && `now ${place.modern_name}`, m.chapters.length && `Ch. ${m.chapters.slice(0, 5).join(", ")}${more}`,
     showPlace && !hasPoint(place) && "no map point",
-    place?.approx && "approximate location",
+    place?.matched && "matched by name", place?.approx && "approximate location",
   ].filter(Boolean).join(" · "));
   if (jump) row.append(jump);
   row.append(where);

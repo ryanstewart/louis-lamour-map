@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Place review</title>
+  </head>
+  <body>
+    <main id="review">
+      <header>
+        <h1>Place review</h1>
+        <a href="/">Book map</a>
+      </header>
+      <div id="tabs" role="group" aria-label="What to review"></div>
+      <div id="filters">
+        <select id="book" aria-label="Book"></select>
+        <input type="search" id="find" placeholder="Find a place" aria-label="Find a place" />
+      </div>
+      <p id="progress" role="status"></p>
+      <section id="item"></section>
+    </main>
+    <div id="map"></div>
+    <!-- Only served by `npm run dev`. The public build doesn't include this page. -->
+    <script type="module" src="/src/review.ts"></script>
+  </body>
+</html>

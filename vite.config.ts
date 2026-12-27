@@ -39,8 +39,33 @@ function localCorrections(): Plugin {
   };
 }
 
+/** Loads and saves for the GNIS review page, /review.html. */
+function gnisReview(): Plugin {
+  return {
+    name: "gnis-review",
+    apply: "serve",
+    configureServer(server) {
+      server.middlewares.use("/api/gnis-review", async (req, res) => {
+        const reply = (status: number, body: object) => { res.writeHead(status, { "Content-Type": "application/json" }).end(JSON.stringify(body)); };
+        try {
+          // @ts-expect-error plain JavaScript module
+          const { load, decide } = await import("./scripts/review-server.mjs");
+          if (req.method === "GET") return reply(200, load());
+          if (req.method !== "POST" || req.headers.origin !== `http://${req.headers.host}`) return reply(403, { error: "Not allowed." });
+          let text = "";
+          for await (const chunk of req) if ((text += chunk).length > 40_000) return reply(413, { error: "Too long." });
+          const error = decide(JSON.parse(text));
+          reply(error ? 400 : 200, error ? { error } : { saved: true });
+        } catch (err) {
+          reply(500, { error: String(err) });
+        }
+      });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [localCorrections()],
+  plugins: [localCorrections(), gnisReview()],
   worker: { format: "es" },
   build: { target: "es2022" },
   // Saving a fix writes here; the page reloads itself once the rebuild is done.

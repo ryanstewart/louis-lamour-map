@@ -14,6 +14,8 @@
     "data": "node scripts/build-data.mjs",
     "corrections": "node scripts/corrections.mjs",
     "trails": "node scripts/build-trails.mjs",
+    "gnis": "node scripts/match-gnis.mjs",
+    "gnis:check": "node scripts/check-gnis.mjs",
     "expeditions": "node scripts/build-expeditions.mjs"
   },
   "dependencies": {
